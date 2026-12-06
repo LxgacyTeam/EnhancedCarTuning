@@ -1,4 +1,4 @@
-using EnhancedCarTuning.TuneUp.Engine;
+﻿using EnhancedCarTuning.TuneUp.Engine;
 using BepInEx;
 using BepInEx.Bootstrap;
 using EnhancedCarTuning.Configuration;
@@ -13,7 +13,8 @@ using EnhancedCarTuning.Appearance.Police;
 
 namespace EnhancedCarTuning
 {
-    [BepInPlugin(Id, "EnhancedCarTuning", "1.1.1")]
+    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.4")]
+    [BepInIncompatibility("local.madout.platebodytuning")]
     [BepInDependency("com.bigcitylegacy.baseplugin", BepInDependency.DependencyFlags.HardDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -39,7 +40,9 @@ namespace EnhancedCarTuning
             {
                 TuningGraphicsSettings.Register();
                 PatchInstaller.Install(harmony);
-                Logger.LogInfo("EnhancedCarTuning loaded: TUNE-UP, wheels, body-part paint, text vinyls, symmetry and synchronized police equipment.");
+                if (!NetManager.isServer) Camera.onPreCull += Appearance.Plates.PlateState.PreparePreview;
+                if (!NetManager.isServer) gameObject.AddComponent<Appearance.Plates.PlateDebugMenu>().Initialize(Config);
+                Logger.LogInfo("EnhancedCarTuning loaded: TUNE-UP, wheels, body-part paint, text vinyls, license plates, symmetry and synchronized police equipment.");
                 if (NetManager.isServer || NetManagerTools.isCommandLineArgHaveServerStr())
                     LegacyServerConsole.LogAfterConsoleInit(
                         "EnhancedCarTuning started; vehicle tuning synchronization is active on this server.", LogType.Log);
@@ -61,8 +64,13 @@ namespace EnhancedCarTuning
 
         private void OnDestroy()
         {
+            Camera.onPreCull -= Appearance.Plates.PlateState.PreparePreview;
             foreach (var panel in UnityEngine.Resources.FindObjectsOfTypeAll<GarageTuningPanel>())
             { panel.Cancel(); Destroy(panel); }
+            foreach(var debug in GetComponents<Appearance.Plates.PlateDebugMenu>()) DestroyImmediate(debug);
+            foreach(var plate in UnityEngine.Resources.FindObjectsOfTypeAll<Appearance.Plates.PlateState>())
+            { plate.enabled=false;plate.ResetForPool();Destroy(plate); }
+            Appearance.Plates.PlateFlags.Clear();Appearance.Plates.PlateDefaults.Clear();Appearance.Plates.PlateAssets.Clear();
             foreach (var state in UnityEngine.Resources.FindObjectsOfTypeAll<VehicleTuningState>())
             { state.ResetForPool(); Destroy(state); }
             foreach (var police in UnityEngine.Resources.FindObjectsOfTypeAll<PolicePaintState>())

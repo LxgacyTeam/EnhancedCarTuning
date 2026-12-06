@@ -7,6 +7,11 @@ namespace EnhancedCarTuning.Patches
         internal static void Install(Harmony harmony)
         {
             harmony.CreateClassProcessor(typeof(CarAwakePatch)).Patch();
+            harmony.CreateClassProcessor(typeof(PlateSavePatch)).Patch();
+            harmony.CreateClassProcessor(typeof(PlateCarEnabledPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(PlatePreviewReadyPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(PlateCarMeshesReadyPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(PlateDebugEscapePatch)).Patch();
             harmony.CreateClassProcessor(typeof(BodyPartsSavePatch)).Patch();
             harmony.CreateClassProcessor(typeof(BodyPartsUpgradePatch)).Patch();
             harmony.CreateClassProcessor(typeof(BodyPartsFixPatch)).Patch();

@@ -13,6 +13,7 @@ namespace EnhancedCarTuning.Patches
         private static void Postfix(Vector2 mouseOrTouchPos, ref bool __result)
         {
             if (__result) return;
+            if (Appearance.Plates.PlateDebugMenu.BlocksPointer(mouseOrTouchPos)) { __result=true;return; }
             var garage = CarGarageUI.me;
             if (!garage || !garage.gameObject.activeInHierarchy || !garage.top_panel ||
                 garage.top_panel.cur != garage || (MenuBuy.me && MenuBuy.me.gameObject.activeInHierarchy &&

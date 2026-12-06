@@ -20,6 +20,8 @@ namespace EnhancedCarTuning.Networking
             { Plugin.Warn("Rejected tuning XML: " + error); return false; }
             if (!PolicePaintXml.TryRead(xml, out _))
             { Plugin.Warn("Rejected invalid police paint XML."); return false; }
+            if (!Appearance.Plates.PlateXml.TryRead(xml, out _))
+            { Plugin.Warn("Rejected invalid plate XML."); return false; }
             if (!EngineCatalog.IsKnown(settings.EngineId))
             { Plugin.Warn("Rejected unknown engine: " + settings.EngineId); return false; }
             if (!WheelModelCatalog.IsKnown(settings.Wheels.Front.ModelId) || !WheelModelCatalog.IsKnown(settings.Wheels.Rear.ModelId))

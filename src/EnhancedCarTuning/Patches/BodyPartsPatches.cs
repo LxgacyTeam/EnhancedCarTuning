@@ -24,5 +24,5 @@ namespace EnhancedCarTuning.Patches
     {private static void Postfix(CarDetail __instance)=>__instance.GetComponentInParent<BodyPartsState>()?.Apply(true);}
     [HarmonyPatch(typeof(MeshLoadFromResources),"Loaded")]
     internal static class BodyPartsLoadedPatch
-    {private static void Postfix(MeshLoadFromResources __instance)=>__instance.GetComponentInParent<BodyPartsState>()?.Apply(true);}
+    {private static void Postfix(MeshLoadFromResources __instance){__instance.GetComponentInParent<BodyPartsState>()?.Apply(true);__instance.GetComponentInParent<Appearance.Plates.PlateState>()?.GeometryChanged();}}
 }

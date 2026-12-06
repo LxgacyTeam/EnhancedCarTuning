@@ -8,7 +8,7 @@ namespace EnhancedCarTuning.Patches
     internal static class CarAwakePatch
     {
         private static void Postfix(CarControl __instance)
-        {VehicleTuningState.Ensure(__instance);if(Appearance.Parts.BodyPartsState.IsBedVehicle(__instance))Appearance.Parts.BodyPartsState.Ensure(__instance);}
+        {VehicleTuningState.Ensure(__instance);Appearance.Plates.PlateState.Ensure(__instance);if(Appearance.Parts.BodyPartsState.IsBedVehicle(__instance))Appearance.Parts.BodyPartsState.Ensure(__instance);}
     }
 
     [HarmonyPatch(typeof(CarControl), "OnDisable")]

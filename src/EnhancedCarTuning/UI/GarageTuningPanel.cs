@@ -14,6 +14,8 @@ namespace EnhancedCarTuning.UI
         internal GarageSession Session { get; private set; }
         internal BodyPaintSession BodyPaintSession { get; private set; }
         internal PolicePaintSession PolicePaintSession { get; private set; }
+        internal EnhancedCarTuning.Appearance.Plates.PlateSession PlateSession { get; private set; }
+        private PlatePaintGarageView platePaint;
         internal EnhancedCarTuning.Appearance.Parts.BodyPartsSession BodyPartsSession {get;private set;}
         private OtherGarageView other;
         private GarageMainMenuLayout mainLayout;
@@ -40,6 +42,7 @@ namespace EnhancedCarTuning.UI
         internal void Initialize(CarGarageUI ui)
         {
             Cancel();
+            platePaint?.Dispose();platePaint=null;PlateSession=null;
             other?.Dispose();other=null;mainLayout?.Dispose();mainLayout=null;BodyPartsSession=null;
             lampPaint?.Dispose(); lampPaint = null;
             rimPaint?.Dispose(); rimPaint = null;
@@ -57,6 +60,7 @@ namespace EnhancedCarTuning.UI
             if (!state) return;
             state.RestoreNativeTuning();
             Session = new GarageSession(state);
+            PlateSession=new EnhancedCarTuning.Appearance.Plates.PlateSession(EnhancedCarTuning.Appearance.Plates.PlateState.Ensure(ui.car),Session);
             originalWheelPaint = PaintFinish.Capture(ui.carMat.wheel);
             var police = PolicePaintState.Ensure(ui.carMat);
             if (police && police.Supported) PolicePaintSession = new PolicePaintSession(police, Session);
@@ -107,10 +111,12 @@ namespace EnhancedCarTuning.UI
             try
             {
                 BodyPartsSession=new EnhancedCarTuning.Appearance.Parts.BodyPartsSession(EnhancedCarTuning.Appearance.Parts.BodyPartsState.Ensure(ui.car),Session);
-                other=new OtherGarageView(ui,BodyPartsSession,PolicePaintSession);other.Build();
+                other=new OtherGarageView(ui,BodyPartsSession,PolicePaintSession,PlateSession);other.Build();
                 mainLayout=new GarageMainMenuLayout(ui);mainLayout.Build();
             }
             catch(Exception error){other?.Dispose();other=null;mainLayout?.Dispose();mainLayout=null;Plugin.Warn("Cannot attach body parts menu: "+error);}
+            try { platePaint=new PlatePaintGarageView(ui,PlateSession,lampPaint!=null&&lampPaint.HasParts?lampPaint.Entry:glassPaint?.Entry);platePaint.Build(); }
+            catch(Exception error){platePaint?.Dispose();platePaint=null;Plugin.Warn("Cannot attach plate paint: "+error);}
         }
 
         private void Update()
@@ -128,7 +134,7 @@ namespace EnhancedCarTuning.UI
             NativeMenuFactory.RefreshLocalizedLabels(garage.transform);
         }
 
-        internal string NativeTitle => other!=null&&other.IsOpen?EnhancedCarTuning.Localization.ECTLocalization.T("ДЕТАЛИ КУЗОВА"):lampPaint != null && lampPaint.IsOpen ? EnhancedCarTuning.Localization.ECTLocalization.T("ПОКРАСКА ФАР") :
+        internal string NativeTitle => other!=null&&other.IsPlates?EnhancedCarTuning.Localization.ECTLocalization.T("НОМЕРНЫЕ ЗНАКИ"):platePaint!=null&&platePaint.IsOpen?EnhancedCarTuning.Localization.ECTLocalization.T("ПОКРАСКА НОМЕРА"):other!=null&&other.IsOpen?EnhancedCarTuning.Localization.ECTLocalization.T("ДЕТАЛИ КУЗОВА"):lampPaint != null && lampPaint.IsOpen ? EnhancedCarTuning.Localization.ECTLocalization.T("ПОКРАСКА ФАР") :
             rimPaint != null && rimPaint.HasParts && rimPaint.IsOpen ? EnhancedCarTuning.Localization.ECTLocalization.T("ПОКРАСКА ДИСКОВ") : glassPaint != null && glassPaint.IsOpen ? EnhancedCarTuning.Localization.ECTLocalization.T("ПОКРАСКА СТЕКОЛ") :
             bodyPaint != null && bodyPaint.IsOpen ? EnhancedCarTuning.Localization.ECTLocalization.T("ПОКРАСКА КУЗОВА") :
             appearance?.Title ?? (view != null && view.IsActive ? "TUNE-UP" : null);
@@ -148,23 +154,23 @@ namespace EnhancedCarTuning.UI
                     Math.Abs(originalWheelPaint.Gloss-native.Gloss) > .001f || Math.Abs(originalWheelPaint.Metallic-native.Mettalic) > .001f)
                     originalWheelPaint = PaintFinish.Capture(native);
             }
-            vinyls?.Refresh(); bodyPaint?.Refresh(); rimPaint?.Refresh(); glassPaint?.Refresh(); lampPaint?.Refresh();
+            vinyls?.Refresh(); bodyPaint?.Refresh(); rimPaint?.Refresh(); glassPaint?.Refresh(); lampPaint?.Refresh();platePaint?.Refresh();
             other?.Refresh();mainLayout?.Refresh();
-            appearance?.SetGlassEntry(lampPaint != null && lampPaint.HasParts ? lampPaint.Entry : glassPaint != null && glassPaint.HasParts ? glassPaint.Entry : null);
+            appearance?.SetGlassEntry(platePaint!=null?platePaint.Entry:lampPaint != null && lampPaint.HasParts ? lampPaint.Entry : glassPaint != null && glassPaint.HasParts ? glassPaint.Entry : null);
             appearance?.RefreshPaintTexture();
         }
-        internal bool IsCameraInputArea(Vector2 position) => ColorPickerHex.ContainsPointer(position)||other!=null&&other.ContainsPointer()||lampPaint != null && lampPaint.ContainsPointer() || rimPaint != null && rimPaint.ContainsPointer() || glassPaint != null && glassPaint.ContainsPointer() || wheels != null && wheels.IsCameraInputArea(position);
+        internal bool IsCameraInputArea(Vector2 position) => platePaint!=null&&platePaint.ContainsPointer()||ColorPickerHex.ContainsPointer(position)||other!=null&&other.ContainsPointer()||lampPaint != null && lampPaint.ContainsPointer() || rimPaint != null && rimPaint.ContainsPointer() || glassPaint != null && glassPaint.ContainsPointer() || wheels != null && wheels.IsCameraInputArea(position);
         internal bool TryCollapseTuningList(MenuButtonGroup button, bool isMouseClick) =>
             view != null && view.TryCollapseList(button, isMouseClick);
-        internal void FlushVinyls() => vinyls?.Flush();
-        internal void FlushBodyPaint() { bodyPaint?.FlushPicker(); rimPaint?.FlushPicker(); glassPaint?.FlushPicker(); lampPaint?.FlushPicker(); }
+        internal void FlushVinyls() { vinyls?.Flush();other?.Flush(); }
+        internal void FlushBodyPaint() { bodyPaint?.FlushPicker(); rimPaint?.FlushPicker(); glassPaint?.FlushPicker(); lampPaint?.FlushPicker();platePaint?.FlushPicker(); }
         internal void CloseGlassEditors(GlassPaintGarageView keep)
-        { if (!ReferenceEquals(keep, glassPaint)) glassPaint?.CloseEditor(); if (!ReferenceEquals(keep, lampPaint)) lampPaint?.CloseEditor(); }
-        internal void RefreshImportedBodyPaint(bool preserveOther = false) { if (!preserveOther) BodyPartsSession?.RebaseImported();originalWheelPaint = PaintFinish.Capture(garage.carMat.wheel); bodyPaint?.SyncImported(); rimPaint?.SyncImported(); glassPaint?.SyncImported(); lampPaint?.SyncImported(); }
-        internal bool IsTypingVinyl => ColorPickerHex.AnyTyping||vinyls != null && vinyls.IsTyping;
+        { if (!ReferenceEquals(keep, glassPaint)) glassPaint?.CloseEditor(); if (!ReferenceEquals(keep, lampPaint)) lampPaint?.CloseEditor();if(keep!=null)platePaint?.CloseEditor(); }
+        internal void RefreshImportedBodyPaint(bool preserveOther = false) { if (!preserveOther) {BodyPartsSession?.RebaseImported();PlateSession?.RebaseImported();other?.SyncImported();}originalWheelPaint = PaintFinish.Capture(garage.carMat.wheel); bodyPaint?.SyncImported(); rimPaint?.SyncImported(); glassPaint?.SyncImported(); lampPaint?.SyncImported(); }
+        internal bool IsTypingVinyl => other!=null&&other.IsTyping||ColorPickerHex.AnyTyping||vinyls != null && vinyls.IsTyping;
         internal bool IsBodyPaint => appearance != null && appearance.IsColors;
-        internal bool ContainsPointer() => ColorPickerHex.ContainsPointer(Input.mousePosition)||other!=null&&other.ContainsPointer()||lampPaint != null && lampPaint.ContainsPointer() || rimPaint != null && rimPaint.ContainsPointer() || glassPaint != null && glassPaint.ContainsPointer() || bodyPaint != null && bodyPaint.ContainsPointer() || view != null && view.ContainsPointer() || wheels != null && wheels.ContainsPointer() || vinyls != null && vinyls.ContainsPointer();
-        internal void Cancel() { BodyPartsSession?.Cancel();lampPaint?.CloseEditor(); glassPaint?.CloseEditor(); GetComponent<EnhancedCarTuning.Appearance.Glass.GlassGaragePrototype>()?.Cancel(); PolicePaintSession?.Cancel(); BodyPaintSession?.Cancel(); Session?.Cancel(); }
-        private void OnDestroy() { other?.Dispose();other=null;mainLayout?.Dispose();mainLayout=null;lampPaint?.Dispose(); lampPaint = null; rimPaint?.Dispose(); rimPaint = null; glassPaint?.Dispose(); glassPaint = null; Cancel(); bodyPaint?.Dispose(); bodyPaint = null; wheels?.Dispose(); wheels = null; view?.Dispose(); view = null; vinyls?.Dispose(); vinyls = null; appearance?.Dispose(); appearance = null; }
+        internal bool ContainsPointer() => platePaint!=null&&platePaint.ContainsPointer()||ColorPickerHex.ContainsPointer(Input.mousePosition)||other!=null&&other.ContainsPointer()||lampPaint != null && lampPaint.ContainsPointer() || rimPaint != null && rimPaint.ContainsPointer() || glassPaint != null && glassPaint.ContainsPointer() || bodyPaint != null && bodyPaint.ContainsPointer() || view != null && view.ContainsPointer() || wheels != null && wheels.ContainsPointer() || vinyls != null && vinyls.ContainsPointer();
+        internal void Cancel() {platePaint?.CloseEditor();PlateSession?.Cancel();BodyPartsSession?.Cancel();lampPaint?.CloseEditor(); glassPaint?.CloseEditor(); GetComponent<EnhancedCarTuning.Appearance.Glass.GlassGaragePrototype>()?.Cancel(); PolicePaintSession?.Cancel(); BodyPaintSession?.Cancel(); Session?.Cancel(); }
+        private void OnDestroy() {platePaint?.Dispose();platePaint=null;other?.Dispose();other=null;mainLayout?.Dispose();mainLayout=null;lampPaint?.Dispose(); lampPaint = null; rimPaint?.Dispose(); rimPaint = null; glassPaint?.Dispose(); glassPaint = null; Cancel(); bodyPaint?.Dispose(); bodyPaint = null; wheels?.Dispose(); wheels = null; view?.Dispose(); view = null; vinyls?.Dispose(); vinyls = null; appearance?.Dispose(); appearance = null; }
     }
 }

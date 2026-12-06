@@ -19,12 +19,17 @@ namespace EnhancedCarTuning.Appearance.UI
         private readonly CarGarageUI garage;private readonly BodyPartsSession session;private readonly PolicePaintSession police;
         private readonly List<MenuButtonGroup> buttons=new List<MenuButtonGroup>();private readonly List<Row> rows=new List<Row>();
         private readonly Dictionary<GameObject,bool> hidden=new Dictionary<GameObject,bool>();private readonly Vector3[] corners=new Vector3[4];
-        private MenuButtonGroup entry,body,policeButton,bed;private RectTransform menu,left,overlay,panel;private Text bedValue;
+        private MenuButtonGroup entry,body,numbers,policeButton,bed;private RectTransform menu,left,overlay,panel;private Text bedValue;
+        private readonly Plates.PlateSession plates;private PlateGarageView plateView;private bool platesOpen;private WheelSwitchArrow plateArrow;
         private WheelSwitchArrow bodyArrow;private bool bodyOpen,ownedMenu,oldEntryActive;private RectTransform originalContent;
         private UnityEvent originalEvent;private MenuButton originalSelect;private MenuGroup group;
         private MenuButton port;private Transform portParent;private RectTransform portBackup;private int portIndex;private MenuGroup portGroup;private bool portStatic;
         private MenuGroup portManual;private MenuFocusManager leftFocus,portFocus;private bool originalHide;
-        internal OtherGarageView(CarGarageUI garage,BodyPartsSession session,PolicePaintSession police){this.garage=garage;this.session=session;this.police=police;}
+        internal OtherGarageView(CarGarageUI garage,BodyPartsSession session,PolicePaintSession police,Plates.PlateSession plates){this.garage=garage;this.session=session;this.police=police;this.plates=plates;}
+        internal bool IsTyping=>plateView!=null&&plateView.IsTyping;
+        internal bool IsPlates=>IsOpen&&platesOpen;
+        internal void Flush()=>plateView?.Flush();
+        internal void SyncImported()=>plateView?.SyncImported();
         internal bool IsOpen=>menu&&menu.gameObject.activeInHierarchy;
         private static bool Buying=>MenuBuy.me&&MenuBuy.me.gameObject.activeInHierarchy;
         internal void Build()
@@ -53,10 +58,16 @@ namespace EnhancedCarTuning.Appearance.UI
             var rightGroup=panel.gameObject.AddComponent<MenuGroup>();rightGroup.alighContent=MenuGroup.AlignType.None;rightGroup.disable_manualy=new MenuGroup[0];
             using(var factory=new NativeMenuFactory(garage,template))
             {
-                body=Button(factory,"ECT.Other.Body",left,"КУЗОВ",()=>{bodyOpen=!bodyOpen;Refresh();});body.gameObject.SetActive(true);entry.selectAfterPress=body;Prepare(body,TextAnchor.MiddleLeft);
+                body=Button(factory,"ECT.Other.Body",left,"КУЗОВ",()=>{plateView?.Flush();platesOpen=false;bodyOpen=!bodyOpen;Refresh();});body.gameObject.SetActive(true);entry.selectAfterPress=body;Prepare(body,TextAnchor.MiddleLeft);
                 Fit(body.text.ui.rectTransform,.07f,.10f,.76f,.90f);
                 body.text.ui.rectTransform.anchoredPosition+=new Vector2(15,-3);
                 var a=Box("ECT.BodyPartsArrow",body.transform,214,25,23,34);bodyArrow=a.gameObject.AddComponent<WheelSwitchArrow>();bodyArrow.raycastTarget=false;
+                if(plates!=null)
+                {
+                    numbers=Button(factory,"ECT.Other.Plates",left,"НОМЕРА",()=>{plateView?.Flush();bodyOpen=false;platesOpen=!platesOpen;Refresh();});numbers.gameObject.SetActive(true);Prepare(numbers,TextAnchor.MiddleLeft);
+                    Fit(numbers.text.ui.rectTransform,.07f,.10f,.76f,.90f);numbers.text.ui.rectTransform.anchoredPosition+=new Vector2(15,-3);
+                    var pa=Box("ECT.PlatesArrow",numbers.transform,214,25,23,34);plateArrow=pa.gameObject.AddComponent<WheelSwitchArrow>();plateArrow.raycastTarget=false;
+                }
                 foreach(var part in BodyElementNames.Specials)
                 {
                     var p=part;var button=Button(factory,"ECT.Other."+part,left,BodyElementNames.Label(part),()=>{session.Toggle(p);Refresh();});
@@ -77,6 +88,7 @@ namespace EnhancedCarTuning.Appearance.UI
                     rows.Add(new Row{Part=part,Button=button,Check=check,Marker=marker});
                 }
             }
+            if(plates!=null){plateView=new PlateGarageView(garage,plates);plateView.Build();}
             Refresh();
         }
         private MenuButtonGroup Button(NativeMenuFactory factory,string name,Transform parent,string label,Action action)
@@ -101,8 +113,10 @@ namespace EnhancedCarTuning.Appearance.UI
             if(!menu||!body)return;
             MovePort();if(GameUI.me)CanvasAspectLayout.Apply(left,menu,GameUI.me.rectUI,corners);
             overlay.gameObject.SetActive(IsOpen&&bodyOpen&&!Buying);if(overlay.gameObject.activeSelf&&GameUI.me)CanvasAspectLayout.Apply(overlay,garage.transform as RectTransform,GameUI.me.rectUI,corners);
+            plateView?.Refresh(IsOpen&&platesOpen);
             int mask=session.State.Available,visible=0;
             var leftRows=new List<MenuButtonGroup>{body};
+            if(numbers)leftRows.Add(numbers);
             foreach(var row in rows)
             {
                 bool available=(mask&(1<<(int)row.Part))!=0;row.Button.gameObject.SetActive(available);if(!available)continue;
@@ -110,11 +124,12 @@ namespace EnhancedCarTuning.Appearance.UI
                 if(row.Check){Place((RectTransform)row.Button.transform,12,106+visible++*108,388,100);row.Check.text=enabled?"☑":"☐";row.Marker.gameObject.SetActive(enabled);}
                 else{NativeMenuFactory.SetLabel(row.Button,BodyElementNames.Label(row.Part)+"\n"+(enabled?"YES":"NO"));leftRows.Add(row.Button);}
             }
-            if(policeButton){policeButton.gameObject.SetActive(police.State.Supported);policeButton.nowButtonDissabe=!police.CanEdit;NativeMenuFactory.SetLabel(policeButton,"POLICE\n"+(police.State.Active?"YES":"NO"));if(police.State.Supported)leftRows.Insert(1,policeButton);}
+            if(policeButton){policeButton.gameObject.SetActive(police.State.Supported);policeButton.nowButtonDissabe=!police.CanEdit;NativeMenuFactory.SetLabel(policeButton,"POLICE\n"+(police.State.Active?"YES":"NO"));if(police.State.Supported)leftRows.Insert(numbers?2:1,policeButton);}
             bool showBed=session.State.Beds.Length>1;bed.gameObject.SetActive(showBed);bed.nowButtonDissabe=!session.CanEdit;if(showBed){bedValue.text=session.State.CurrentBed==0?ECTLocalization.T("НЕТ"):session.State.CurrentBed.ToString();leftRows.Add(bed);}
             float step=Mathf.Min(141,670f/Mathf.Max(1,leftRows.Count-1));
-            for(int i=0;i<leftRows.Count;i++)Place((RectTransform)leftRows[i].transform,6,i==0?141:235+(i-1)*step,262,i==0?86:step-6);
+            for(int i=0;i<leftRows.Count;i++)Place((RectTransform)leftRows[i].transform,6,i==0?141:i==1&&numbers?235:329+(i-2)*step,262,i<2?86:step-6);
             bodyArrow.Left=bodyOpen;bodyArrow.SetVerticesDirty();bodyArrow.color=body.text.ui.color;
+            if(plateArrow){plateArrow.Left=platesOpen;plateArrow.SetVerticesDirty();plateArrow.color=numbers.text.ui.color;}
         }
         private void MovePort()
         {
@@ -128,12 +143,13 @@ namespace EnhancedCarTuning.Appearance.UI
             }
             var rect=(RectTransform)port.transform;rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.zero;rect.localScale=Vector3.one;rect.sizeDelta=new Vector2(262,135);rect.anchoredPosition=new Vector2(6,32);
         }
-        internal bool ContainsPointer()=>IsOpen&&menu.Find("Panel")&&((RectTransform)menu.Find("Panel")).isMouseIntersect(Input.mousePosition)||overlay&&overlay.gameObject.activeInHierarchy&&panel.isMouseIntersect(Input.mousePosition);
+        internal bool ContainsPointer()=>plateView!=null&&plateView.ContainsPointer()||IsOpen&&menu.Find("Panel")&&((RectTransform)menu.Find("Panel")).isMouseIntersect(Input.mousePosition)||overlay&&overlay.gameObject.activeInHierarchy&&panel.isMouseIntersect(Input.mousePosition);
         private static RectTransform Box(string n,Transform p,float x,float y,float w,float h){var r=NativeMenuFactory.Rect(n,p,w,h);Place(r,x,y,w,h);return r;}
         private static void Place(RectTransform r,float x,float y,float w,float h){r.sizeDelta=new Vector2(w,h);r.localScale=Vector3.one;NativeMenuFactory.Place(r,x,y);}
         private static void Fit(RectTransform r,float x,float y,float xx,float yy)=>WheelSelectorView.Fit(r,x,y,xx,yy);
         public void Dispose()
         {
+            plateView?.Dispose();plateView=null;
             if(IsOpen){menu.gameObject.SetActive(false);var main=garage.root.Find("Main");if(main&&garage.gameObject.activeInHierarchy)main.gameObject.SetActive(true);}
             if(port&&portParent){if(group)group.buttons.Remove(port);port.transform.SetParent(portParent,false);port.transform.SetSiblingIndex(portIndex);NativeMenuFactory.CopyRect(portBackup,(RectTransform)port.transform);port._focusManger=portFocus;port.isStaickPos=portStatic;if(port is MenuButtonGroup restored)restored.manualGroup=portManual;port.isInitParent=false;port.InitParent();}
             if(portBackup)DestroyOwned(portBackup.gameObject);

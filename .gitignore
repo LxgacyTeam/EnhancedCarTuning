@@ -438,4 +438,7 @@ UnityResourcesProject/Logs/
 UnityResourcesProject/Assets/Generated/
 UnityResourcesProject/Assets/Editor/QA/
 build-logs/
+PlateVerificationProject/
+verification/
+dist/
 !UnityResourcesProject/SourceModels/**/*.obj

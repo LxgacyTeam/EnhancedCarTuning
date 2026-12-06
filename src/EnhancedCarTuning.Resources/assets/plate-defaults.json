@@ -1,0 +1,6711 @@
+{
+  "schemaVersion": 1,
+  "cars": [
+    {
+      "id": "240SX",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.125,
+            2.209
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            8.792966E-12,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.125,
+            2.209
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            8.792966E-12,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0192
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.1835,
+          -0.1413
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Ambulance",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Ambulance_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Ambulance_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.165,
+            2.941
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.165,
+            2.941
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Avalanche",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Rock2_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Rock2_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.148,
+            2.775
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -8.000143E-10,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            2.36804243E-10,
+            -0.148,
+            2.775
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Rock2_Hood_Back",
+          "sourcePath": "",
+          "position": [
+            0.002692714,
+            0.337661743,
+            -2.7407186
+          ],
+          "rotation": [
+            8.29787461E-10,
+            1.0,
+            1.14303678E-10,
+            -5.10595939E-08
+          ],
+          "scale": [
+            1.00000083,
+            1.0,
+            1.00000072
+          ],
+          "carPosition": [
+            0.00269252621,
+            0.337661743,
+            -2.7407186
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            4.440892E-16,
+            -5.10595939E-08
+          ],
+          "carScale": [
+            1.00000083,
+            1.0,
+            1.00000072
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0200964138
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.1223,
+          -0.1089
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "BMW_M4",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Gaz_24_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Gaz_24_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.184,
+            2.685
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            4.83789744E-11,
+            0.184,
+            2.685
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            -1.314646E-10,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Gaz_24_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Gaz_24_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.5649999,
+            -2.181003
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            1.48554974E-10,
+            0.5649999,
+            -2.181003
+          ],
+          "carRotation": [
+            1.314646E-10,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "BMW_X5",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/BMW_X5_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/BMW_X5_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.224,
+            2.521
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.224,
+            2.521
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/BMW_X5_Hood_Back",
+          "sourcePath": "LOD1/Meshes/BMW_X5_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.642,
+            -2.392
+          ],
+          "rotation": [
+            1.86264493E-09,
+            0.999458,
+            0.0329185575,
+            -2.98023188E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.642,
+            -2.392
+          ],
+          "carRotation": [
+            1.86264493E-09,
+            0.999458,
+            0.0329185575,
+            -2.98023188E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0266
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Buggy",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Buggy_Telo",
+          "sourcePath": "LOD1/Meshes/Buggy_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.178,
+            2.49
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            1.14916644E-11,
+            0.178,
+            2.49
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            -3.22799565E-11,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "C300",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/C300_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/C300_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.129,
+            -2.071
+          ],
+          "rotation": [
+            -1.00693054E-12,
+            0.999221146,
+            0.03946129,
+            2.80314244E-11
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            7.01142529E-12,
+            0.129,
+            -2.071
+          ],
+          "carRotation": [
+            2.61479709E-11,
+            0.999221146,
+            0.03946129,
+            2.9103827E-11
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/C300_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/C300_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.057,
+            2.355
+          ],
+          "rotation": [
+            0.070541285,
+            1.91703467E-12,
+            -8.58594446E-13,
+            0.9975089
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -3.09807171E-12,
+            -0.057,
+            2.355
+          ],
+          "carRotation": [
+            0.070541285,
+            1.25739046E-20,
+            -2.79669638E-11,
+            0.9975089
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0101
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.02150209,
+          0.0,
+          -0.0283
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Camaro",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Camaro_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Camaro_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.183,
+            -2.374
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.183,
+            -2.374
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          -0.2928,
+          -0.0479
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0134
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "CayenTU",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/CayenTU_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/CayenTU_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.059,
+            2.293
+          ],
+          "rotation": [
+            0.04953907,
+            -2.98023224E-08,
+            3.7252903E-09,
+            0.998772264
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.059,
+            2.293
+          ],
+          "carRotation": [
+            0.04953907,
+            -2.98023224E-08,
+            3.7252903E-09,
+            0.998772264
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Delorian",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/240_SX_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/240_SX_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.176,
+            2.334
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            4.2899042E-11,
+            0.176,
+            2.334
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            -1.21872276E-10,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Escalade",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Escalade_Telo",
+          "sourcePath": "LOD1/Meshes/Escalade_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.185,
+            2.469
+          ],
+          "rotation": [
+            0.0567638353,
+            6.269828E-11,
+            1.53590876E-10,
+            0.998387635
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.185,
+            2.469
+          ],
+          "carRotation": [
+            0.0567638353,
+            6.269828E-11,
+            1.53590876E-10,
+            0.998387635
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Escalade_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Escalade_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.496,
+            -2.203
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.496,
+            -2.203
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0134
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.007
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "F550",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/F550_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/F550_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.176,
+            -2.125
+          ],
+          "rotation": [
+            -2.464731E-10,
+            0.9990689,
+            -0.04314348,
+            -8.73115E-11
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.176,
+            -2.125
+          ],
+          "carRotation": [
+            -2.464731E-10,
+            0.9990689,
+            -0.04314348,
+            -8.73115E-11
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/F550_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/F550_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.134,
+            2.202
+          ],
+          "rotation": [
+            -0.0177910458,
+            5.820766E-11,
+            4.802132E-10,
+            0.9998418
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.134,
+            2.202
+          ],
+          "carRotation": [
+            -0.0177910458,
+            5.820766E-11,
+            4.802132E-10,
+            0.9998418
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.015
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0136,
+          0.0028,
+          -0.0136
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Fiat",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Fiat_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Fiat_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.448,
+            -1.933
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.448,
+            -1.933
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Fiat_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Fiat_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.167,
+            2.02
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.167,
+            2.02
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0316
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0064
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Focus",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Focus_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Focus_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.412,
+            -2.099
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.412,
+            -2.099
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Focus_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Focus_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.12,
+            2.244
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.12,
+            2.244
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0181
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0227
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Ford",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Ford_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Ford_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.14,
+            2.497
+          ],
+          "rotation": [
+            0.05351294,
+            4.656613E-10,
+            -1.45519152E-11,
+            0.998567164
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.14,
+            2.497
+          ],
+          "carRotation": [
+            0.05351294,
+            4.656613E-10,
+            -1.45519152E-11,
+            0.998567164
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Ford_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            -0.000352414034,
+            0.446678132,
+            -2.48974919
+          ],
+          "rotation": [
+            -8.224592E-17,
+            1.0,
+            -3.60601E-17,
+            -3.631596E-08
+          ],
+          "scale": [
+            1.00000167,
+            1.0,
+            1.00000167
+          ],
+          "carPosition": [
+            -0.000352414034,
+            0.446678132,
+            -2.48974919
+          ],
+          "carRotation": [
+            -8.224592E-17,
+            1.0,
+            -3.60601E-17,
+            -3.631596E-08
+          ],
+          "carScale": [
+            1.00000167,
+            1.0,
+            1.00000167
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0223
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.0193,
+          -0.0410941057
+        ],
+        "angles": [
+          -10.0001,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "ForkLift",
+      "mounts": [],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "GMC",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/GMC_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/GMC_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.077,
+            2.19
+          ],
+          "rotation": [
+            0.0399604961,
+            0.0,
+            0.0,
+            0.9992013
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.077,
+            2.19
+          ],
+          "carRotation": [
+            0.0399604961,
+            0.0,
+            0.0,
+            0.9992013
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/GMC_Door_Back_L",
+          "sourcePath": "LOD1/Meshes/GMC_Door_Back_L/Base Car Number",
+          "position": [
+            -0.334979028,
+            0.2779976,
+            -2.25306177
+          ],
+          "rotation": [
+            7.22057957E-05,
+            0.9999228,
+            -0.0102369981,
+            -0.0070528565
+          ],
+          "scale": [
+            1.00000036,
+            0.99999994,
+            1.00000036
+          ],
+          "carPosition": [
+            -0.334979028,
+            0.2779976,
+            -2.25306177
+          ],
+          "carRotation": [
+            7.22057957E-05,
+            0.9999228,
+            -0.0102369981,
+            -0.0070528565
+          ],
+          "carScale": [
+            1.00000036,
+            0.99999994,
+            1.00000036
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          -0.023,
+          0.0,
+          -0.0361
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0118
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Gaz21",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Gaz_21_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Gaz_21_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.037,
+            2.592
+          ],
+          "rotation": [
+            0.142732412,
+            -5.96046377E-08,
+            -1.49011594E-08,
+            0.9897613
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.037,
+            2.592
+          ],
+          "carRotation": [
+            0.142732412,
+            -5.96046377E-08,
+            -1.49011594E-08,
+            0.9897613
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Gaz_21_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            -0.00221122219,
+            0.432449341,
+            -2.44493413
+          ],
+          "rotation": [
+            -1.61621827E-18,
+            1.0,
+            8.991048E-19,
+            -5.10595051E-08
+          ],
+          "scale": [
+            1.000001,
+            1.0,
+            1.000001
+          ],
+          "carPosition": [
+            -0.00221122219,
+            0.432449341,
+            -2.44493413
+          ],
+          "carRotation": [
+            -1.61621827E-18,
+            1.0,
+            8.991048E-19,
+            -5.10595051E-08
+          ],
+          "carScale": [
+            1.000001,
+            1.0,
+            1.000001
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0232989844
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.1441,
+          -0.1375
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Gaz24",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Gaz_24_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Gaz_24_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.156,
+            2.328
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.156,
+            2.328
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Gaz_24_Telo",
+          "sourcePath": "LOD1/Meshes/Gaz_24_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.335,
+            -2.293
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.335,
+            -2.293
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0161
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Gaz24_Original",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Gaz_24_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Gaz_24_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.203,
+            2.482
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -3.54484636E-11,
+            0.203,
+            2.482
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            8.731149E-11,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Gaz_24_Telo",
+          "sourcePath": "LOD1/Meshes/Gaz_24_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.386,
+            -2.389
+          ],
+          "rotation": [
+            1.49880748E-08,
+            0.9954523,
+            -0.0952622145,
+            -2.981064E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -6.740447E-11,
+            0.386,
+            -2.389
+          ],
+          "carRotation": [
+            1.490116E-08,
+            0.9954523,
+            -0.0952622145,
+            -2.98023224E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          -0.0208,
+          -0.0094
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0259
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Gazel_3302",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.018,
+            2.922
+          ],
+          "rotation": [
+            0.0556061976,
+            1.60071068E-10,
+            -5.020411E-10,
+            0.998452842
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.018,
+            2.922
+          ],
+          "carRotation": [
+            0.0556061976,
+            1.60071068E-10,
+            -5.020411E-10,
+            0.998452842
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Dno",
+          "sourcePath": "LOD1/Meshes/Dno/Base Car Number",
+          "position": [
+            -0.719,
+            0.201,
+            -2.676
+          ],
+          "rotation": [
+            -1.14596332E-09,
+            0.999908149,
+            -0.0135538327,
+            1.45519152E-11
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -0.719,
+            0.201,
+            -2.676
+          ],
+          "carRotation": [
+            -1.14596332E-09,
+            0.999908149,
+            -0.0135538327,
+            1.45519152E-11
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0409
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Gazel_Avtovoz_3302",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Bamper_Back/Base Car Number",
+          "position": [
+            -0.749,
+            0.062,
+            -1.727
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -0.749,
+            0.062,
+            -1.727
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.029,
+            4.388
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.029,
+            4.388
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Golf",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Golf_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Golf_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.147,
+            2.029
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.147,
+            2.029
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Golf_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Golf_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.328,
+            -1.672
+          ],
+          "rotation": [
+            -9.094948E-12,
+            0.9999336,
+            0.0115276026,
+            5.820767E-11
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.328,
+            -1.672
+          ],
+          "carRotation": [
+            -9.094948E-12,
+            0.9999336,
+            0.0115276026,
+            5.820767E-11
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0218913276
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.03570068
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "H2",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/HAM_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/HAM_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.144,
+            -2.714
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.144,
+            -2.714
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/HAM_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/HAM_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.306,
+            2.548
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.306,
+            2.548
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Impreza",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Subaru_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Subaru_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.151,
+            2.25
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.151,
+            2.25
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Subaru_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Subaru_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.522,
+            -1.916
+          ],
+          "rotation": [
+            0.0,
+            0.992885649,
+            0.119071782,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.522,
+            -1.916
+          ],
+          "carRotation": [
+            0.0,
+            0.992885649,
+            0.119071782,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0195
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Jeep_Wran",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Jeep_Wran_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Jeep_Wran_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.201,
+            2.486
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.201,
+            2.486
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Kamaz_5320",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Kamaz_5320_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Kamaz_5320_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.149,
+            3.103
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -1.85623114E-10,
+            0.149,
+            3.103
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            6.22896346E-10,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Kamaz_5320_FIreCar",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Kamaz_5320_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Kamaz_5320_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.13,
+            3.095
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -1.61953048E-10,
+            0.13,
+            3.095
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            6.22896346E-10,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Lada_Priora",
+      "mounts": [],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Lada_Vesta",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Vesta_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Vesta_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.183,
+            2.352
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.183,
+            2.352
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Vesta_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Vesta_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.548,
+            -2.286
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.548,
+            -2.286
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Lambo_Reventon",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Lambo_Reventon_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Lambo_Reventon_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.31,
+            -2.445
+          ],
+          "rotation": [
+            -9.452923E-08,
+            0.9992308,
+            0.0392147973,
+            2.98023188E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.31,
+            -2.445
+          ],
+          "carRotation": [
+            -9.452923E-08,
+            0.9992308,
+            0.0392147973,
+            2.98023188E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Lambo_Urus",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.036,
+            2.733
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.036,
+            2.733
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Hood_Back",
+          "sourcePath": "LOD1/Meshes/Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.462,
+            -2.317
+          ],
+          "rotation": [
+            -5.87897464E-09,
+            0.997956753,
+            0.06389311,
+            -2.98023259E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.462,
+            -2.317
+          ],
+          "carRotation": [
+            -5.87897464E-09,
+            0.997956753,
+            0.06389311,
+            -2.98023259E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "LandCruiser",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/LandCruiser_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/LandCruiser_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.045,
+            2.402
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.045,
+            2.402
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/LandCruiser_Hood_Back",
+          "sourcePath": "LOD1/Meshes/LandCruiser_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.275,
+            -2.483
+          ],
+          "rotation": [
+            3.72528985E-09,
+            0.9989127,
+            -0.04661961,
+            2.98023188E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.275,
+            -2.483
+          ],
+          "carRotation": [
+            3.72528985E-09,
+            0.9989127,
+            -0.04661961,
+            2.98023188E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Lexi",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Lexi_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Lexi_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.133,
+            2.366
+          ],
+          "rotation": [
+            0.02948077,
+            0.0,
+            0.0,
+            0.999565363
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.133,
+            2.366
+          ],
+          "carRotation": [
+            0.02948077,
+            0.0,
+            0.0,
+            0.999565363
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Lexi_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Lexi_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.523,
+            -2.158
+          ],
+          "rotation": [
+            0.0,
+            0.999967635,
+            0.008048163,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.523,
+            -2.158
+          ],
+          "carRotation": [
+            0.0,
+            0.999967635,
+            0.008048163,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0317
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0106
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "LexusGS350",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/LexusGS350_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/LexusGS350_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.511,
+            -2.415
+          ],
+          "rotation": [
+            -8.14907142E-10,
+            0.9974108,
+            0.07191531,
+            -2.98023188E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.511,
+            -2.415
+          ],
+          "carRotation": [
+            -8.14907142E-10,
+            0.9974108,
+            0.07191531,
+            -2.98023188E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/LexusGS350_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/LexusGS350_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.106,
+            2.323
+          ],
+          "rotation": [
+            0.0400521681,
+            5.96046448E-08,
+            3.84170562E-09,
+            0.999197662
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.106,
+            2.323
+          ],
+          "carRotation": [
+            0.0400521681,
+            5.96046448E-08,
+            3.84170562E-09,
+            0.999197662
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0247
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Mazda",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Mazda_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Mazda_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.09,
+            -2.098
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.09,
+            -2.098
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes",
+          "sourcePath": "LOD1/Meshes/Base Car Number",
+          "position": [
+            0.0,
+            0.112,
+            2.335
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.112,
+            2.335
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0256049782
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0119070932
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "MercedesGG",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            -0.132,
+            -2.076
+          ],
+          "rotation": [
+            9.313226E-10,
+            0.999721944,
+            -0.0235834438,
+            2.98023224E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.132,
+            -2.076
+          ],
+          "carRotation": [
+            9.313226E-10,
+            0.999721944,
+            -0.0235834438,
+            2.98023224E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.08,
+            2.224
+          ],
+          "rotation": [
+            0.122566447,
+            -2.98023188E-08,
+            -2.7939675E-09,
+            0.9924603
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.08,
+            2.224
+          ],
+          "carRotation": [
+            0.122566447,
+            -2.98023188E-08,
+            -2.7939675E-09,
+            0.9924603
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.1264,
+          -0.0314
+        ],
+        "angles": [
+          -14.4445,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0259,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0116003919,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0259,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "MercedesSLS2011",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/MercedesSLS2011_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/MercedesSLS2011_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.078,
+            -2.459
+          ],
+          "rotation": [
+            1.86264537E-09,
+            0.998615146,
+            -0.0526097678,
+            -5.960465E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.078,
+            -2.459
+          ],
+          "carRotation": [
+            1.86264537E-09,
+            0.998615146,
+            -0.0526097678,
+            -5.960465E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.056,
+            2.169
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.056,
+            2.169
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0247
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0399
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "MercedesSW222",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.128,
+            2.465
+          ],
+          "rotation": [
+            0.0494274162,
+            2.98023188E-08,
+            2.32830616E-10,
+            0.998777747
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.128,
+            2.465
+          ],
+          "carRotation": [
+            0.0494274162,
+            2.98023188E-08,
+            2.32830616E-10,
+            0.998777747
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/MercedesSLS2011_Hood_Back",
+          "sourcePath": "LOD1/Meshes/MercedesSLS2011_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.493,
+            -2.653
+          ],
+          "rotation": [
+            -3.259629E-09,
+            0.9977468,
+            0.067091696,
+            -8.940697E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.493,
+            -2.653
+          ],
+          "carRotation": [
+            -3.259629E-09,
+            0.9977468,
+            0.067091696,
+            -8.940697E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Mercedes_600",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Mercedes_600_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Mercedes_600_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.129,
+            2.725
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.129,
+            2.725
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Mercedes_600_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Mercedes_600_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.548,
+            -2.352
+          ],
+          "rotation": [
+            -3.72528985E-09,
+            0.9983632,
+            0.05719155,
+            -2.98023188E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.548,
+            -2.352
+          ],
+          "carRotation": [
+            -3.72528985E-09,
+            0.9983632,
+            0.05719155,
+            -2.98023188E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Mercedes_Spinneer",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Ambulance_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Ambulance_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.106,
+            2.913
+          ],
+          "rotation": [
+            0.0128815612,
+            0.0,
+            0.0,
+            0.99991703
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.106,
+            2.913
+          ],
+          "carRotation": [
+            0.0128815612,
+            0.0,
+            0.0,
+            0.99991703
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Ambulance_Door_Back_L",
+          "sourcePath": "LOD1/Meshes/Ambulance_Door_Back_L/Base Car Number",
+          "position": [
+            -0.396,
+            0.118,
+            -2.937
+          ],
+          "rotation": [
+            0.00176651636,
+            0.9982277,
+            0.0437311567,
+            -0.0403233357
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -0.396,
+            0.118,
+            -2.937
+          ],
+          "carRotation": [
+            0.00176651636,
+            0.9982277,
+            0.0437311567,
+            -0.0403233357
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "MiniCooper2009",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/MiniCooper2009_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/MiniCooper2009_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.145,
+            1.812
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.145,
+            1.812
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/MiniCooper2009_Hood_Back",
+          "sourcePath": "LOD1/Meshes/MiniCooper2009_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.516,
+            -1.78
+          ],
+          "rotation": [
+            9.31322464E-10,
+            0.996071339,
+            0.08855458,
+            -5.96046377E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.516,
+            -1.78
+          ],
+          "carRotation": [
+            9.31322464E-10,
+            0.996071339,
+            0.08855458,
+            -5.96046377E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Muscle_Ford_Mustang",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Muscle_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Muscle_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.12,
+            -2.445
+          ],
+          "rotation": [
+            -1.11758709E-08,
+            0.9960799,
+            0.08845827,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.12,
+            -2.445
+          ],
+          "carRotation": [
+            -1.11758709E-08,
+            0.9960799,
+            0.08845827,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Muscle_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Muscle_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.067,
+            2.318
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.067,
+            2.318
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0328981727
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0201
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Niva",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Niva_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Niva_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.187,
+            1.87
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.187,
+            1.87
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Niva_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Niva_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.4289,
+            -1.7726
+          ],
+          "rotation": [
+            6.12089768E-10,
+            0.9985977,
+            -0.05294102,
+            -1.30967209E-10
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.4289,
+            -1.7726
+          ],
+          "carRotation": [
+            6.12089768E-10,
+            0.9985977,
+            -0.05294102,
+            -1.30967209E-10
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0084
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Panamera",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Panamera_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Panamera_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.336,
+            -2.473
+          ],
+          "rotation": [
+            -2.095476E-09,
+            0.9953126,
+            0.09671065,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.336,
+            -2.473
+          ],
+          "carRotation": [
+            -2.095476E-09,
+            0.9953126,
+            0.09671065,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Panamera_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Panamera_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.161,
+            2.538
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.161,
+            2.538
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.013
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0153003661
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Picap",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Rock2_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Rock2_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.053,
+            -2.698
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -5.678229E-20,
+            0.053,
+            -2.698
+          ],
+          "carRotation": [
+            -5.35682E-19,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Rock2_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Rock2_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.043,
+            2.532
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -4.606865E-20,
+            0.043,
+            2.532
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            5.35682E-19,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0334
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Q7",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Q7_Telo_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Q7_Telo_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.107,
+            2.72
+          ],
+          "rotation": [
+            0.06067415,
+            -2.36468588E-11,
+            -3.510649E-10,
+            0.9981576
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.107,
+            2.72
+          ],
+          "carRotation": [
+            0.06067415,
+            -2.36468588E-11,
+            -3.510649E-10,
+            0.9981576
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Q7_Telo_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Q7_Telo_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.457,
+            -2.658
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.457,
+            -2.658
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "R8",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/R8_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/R8_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            -0.037,
+            -2.228
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.037,
+            -2.228
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/R8_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/R8_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.292,
+            2.102
+          ],
+          "rotation": [
+            0.0830147,
+            9.958967E-11,
+            3.24916982E-10,
+            0.996548355
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.292,
+            2.102
+          ],
+          "carRotation": [
+            0.0830147,
+            9.958967E-11,
+            3.24916982E-10,
+            0.996548355
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Rover",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Rover_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Rover_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.188,
+            2.431
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.188,
+            2.431
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Rover_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Rover_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.541,
+            -2.25
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.541,
+            -2.25
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "RoverLite",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Rover_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Rover_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.227,
+            2.303
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            1.95698641E-17,
+            0.227,
+            2.303
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            -4.31054273E-17,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Rover_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Rover_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.558,
+            -1.932
+          ],
+          "rotation": [
+            2.51247856E-10,
+            0.997493,
+            0.0707659,
+            3.45607952E-11
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            4.8105658E-17,
+            0.558,
+            -1.932
+          ],
+          "carRotation": [
+            2.512479E-10,
+            0.997493,
+            0.0707659,
+            3.45608E-11
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Skyline",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Sky_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Sky_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.162,
+            2.353
+          ],
+          "rotation": [
+            0.0395531319,
+            -1.59161551E-12,
+            -3.223732E-11,
+            0.999217451
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.162,
+            2.353
+          ],
+          "carRotation": [
+            0.0395531319,
+            -1.59161551E-12,
+            -3.223732E-11,
+            0.999217451
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Sky_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            -9.90265544E-05,
+            0.4010239,
+            -2.2816875
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            1.83880636E-16,
+            -4.264018E-08
+          ],
+          "scale": [
+            1.00000048,
+            1.0,
+            1.00000048
+          ],
+          "carPosition": [
+            -9.90265544E-05,
+            0.4010239,
+            -2.2816875
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            1.83880636E-16,
+            -4.264018E-08
+          ],
+          "carScale": [
+            1.00000048,
+            1.0,
+            1.00000048
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.2611,
+          -0.0351933539
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Supra",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Supra_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Supra_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.003,
+            2.236
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.003,
+            2.236
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Supra_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            0.00157375273,
+            0.3379593,
+            -2.10239
+          ],
+          "rotation": [
+            8.326673E-17,
+            1.0,
+            -6.938894E-18,
+            -3.974965E-08
+          ],
+          "scale": [
+            0.999999166,
+            1.0,
+            0.9999989
+          ],
+          "carPosition": [
+            0.00157375273,
+            0.3379593,
+            -2.10239
+          ],
+          "carRotation": [
+            8.326673E-17,
+            1.0,
+            -6.938894E-18,
+            -3.974965E-08
+          ],
+          "carScale": [
+            0.999999166,
+            1.0,
+            0.9999989
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0204
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.0564,
+          -0.0208
+        ],
+        "angles": [
+          -7.7778,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "Supra_2020",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Supra_2020_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Supra_2020_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.253,
+            -2.105
+          ],
+          "rotation": [
+            -4.889443E-09,
+            0.996673465,
+            0.08149801,
+            -5.96046377E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.253,
+            -2.105
+          ],
+          "carRotation": [
+            -4.889443E-09,
+            0.996673465,
+            0.08149801,
+            -5.96046377E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Supra_2020_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Supra_2020_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.124,
+            2.2
+          ],
+          "rotation": [
+            0.0302150287,
+            -2.98023224E-08,
+            1.16415322E-10,
+            0.9995434
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.124,
+            2.2
+          ],
+          "carRotation": [
+            0.0302150287,
+            -2.98023224E-08,
+            1.16415322E-10,
+            0.9995434
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Tahoe",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Rock_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Rock_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.321,
+            2.547
+          ],
+          "rotation": [
+            -0.00508486433,
+            1.27784E-10,
+            -3.67993636E-10,
+            0.9999871
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.321,
+            2.547
+          ],
+          "carRotation": [
+            -0.00508486433,
+            1.27784E-10,
+            -3.67993636E-10,
+            0.9999871
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Rock_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Rock_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.654,
+            -2.412
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.654,
+            -2.412
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0233
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0201
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Tesla_Cybertruck",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.159,
+            -2.906
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.159,
+            -2.906
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.08,
+            2.56
+          ],
+          "rotation": [
+            0.07966976,
+            -5.960466E-08,
+            3.725291E-09,
+            0.996821344
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.08,
+            2.56
+          ],
+          "carRotation": [
+            0.07966976,
+            -5.960466E-08,
+            3.725291E-09,
+            0.996821344
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Tesla_X",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Tesla_X_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Tesla_X_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.074,
+            2.507
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.074,
+            2.507
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Tesla_X_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Tesla_X_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.533,
+            -2.427
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.533,
+            -2.427
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Traktor",
+      "mounts": [],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "TruckMedium",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/TruckMedium_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/TruckMedium_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.054,
+            4.262
+          ],
+          "rotation": [
+            0.0302466564,
+            -2.98023188E-08,
+            9.31322464E-10,
+            0.999542534
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.054,
+            4.262
+          ],
+          "carRotation": [
+            0.0302466564,
+            -2.98023188E-08,
+            9.31322464E-10,
+            0.999542534
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/TruckMedium_Dno",
+          "sourcePath": "LOD1/Meshes/TruckMedium_Dno/Base Car Number",
+          "position": [
+            0.0,
+            0.016,
+            -3.93
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.016,
+            -3.93
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "TruckTow",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/TruckTow_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/TruckTow_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            -0.279,
+            2.852
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            -0.279,
+            2.852
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    },
+    {
+      "id": "UAZ",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/UAZ_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/UAZ_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.045,
+            2.036
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.045,
+            2.036
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0069
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          -0.3081,
+          -0.395299226
+        ],
+        "angles": [
+          7.7778,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "UAZ_452",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/GMC_Bamper_Back",
+          "sourcePath": "LOD1/Meshes/GMC_Bamper_Back/Base Car Number",
+          "position": [
+            -0.431,
+            0.117,
+            -2.145
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -0.431,
+            0.117,
+            -2.145
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/GMC_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/GMC_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.06,
+            2.227
+          ],
+          "rotation": [
+            0.0179887563,
+            0.0,
+            0.0,
+            0.999838233
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.06,
+            2.227
+          ],
+          "carRotation": [
+            0.0179887563,
+            0.0,
+            0.0,
+            0.999838233
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0111
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0254
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Vaz2104",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Vaz2104_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Vaz2104_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.139,
+            2.144
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.139,
+            2.144
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Vaz2104_Hood_Back",
+          "sourcePath": "LOD1/Meshes/Vaz2104_Hood_Back/Base Car Number",
+          "position": [
+            0.0,
+            0.462,
+            -2.006
+          ],
+          "rotation": [
+            0.0,
+            0.9808944,
+            0.194541246,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.462,
+            -2.006
+          ],
+          "carRotation": [
+            0.0,
+            0.9808944,
+            0.194541246,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0241
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0405
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Vaz2105",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Vaz2104_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Vaz2104_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.134,
+            2.14
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.134,
+            2.14
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Vaz2104_Telo",
+          "sourcePath": "LOD1/Meshes/Vaz2104_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.391,
+            -2.078
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.391,
+            -2.078
+          ],
+          "carRotation": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0125
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0152
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Vaz2106",
+      "mounts": [
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Vaz2106_Telo",
+          "sourcePath": "LOD1/Meshes/Vaz2106_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.334,
+            -2.024
+          ],
+          "rotation": [
+            0.0,
+            0.9946318,
+            -0.103477269,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.334,
+            -2.024
+          ],
+          "carRotation": [
+            0.0,
+            0.9946318,
+            -0.103477269,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Vaz2106_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Vaz2106_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.138,
+            2.016
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.138,
+            2.016
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0211
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Vaz2108",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Vaz2108_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Vaz2108_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.102,
+            1.978
+          ],
+          "rotation": [
+            0.04711941,
+            0.0,
+            0.0,
+            0.998889267
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.102,
+            1.978
+          ],
+          "carRotation": [
+            0.04711941,
+            0.0,
+            0.0,
+            0.998889267
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Vaz2108_Telo",
+          "sourcePath": "LOD1/Meshes/Vaz2108_Telo/Base Car Number",
+          "position": [
+            0.0,
+            0.322,
+            -1.8508
+          ],
+          "rotation": [
+            0.0,
+            0.9979363,
+            0.06421178,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.322,
+            -1.8508
+          ],
+          "carRotation": [
+            0.0,
+            0.9979363,
+            0.06421178,
+            0.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0078
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Vaz21099",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Vaz2108_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Vaz2108_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.077,
+            2.039
+          ],
+          "rotation": [
+            0.0640320554,
+            -1.81898923E-11,
+            2.22280483E-09,
+            0.9979478
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.077,
+            2.039
+          ],
+          "carRotation": [
+            0.0640320554,
+            -1.81898923E-11,
+            2.22280483E-09,
+            0.9979478
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "LOD1/Meshes/Vaz2108_Telo",
+          "sourcePath": "LOD1/Meshes/Vaz2108_Telo/Base Car Number",
+          "position": [
+            2.51494348E-05,
+            0.31800133,
+            -1.94600582
+          ],
+          "rotation": [
+            2.74440026E-10,
+            1.0,
+            0.0,
+            1.8189894E-12
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            2.51494348E-05,
+            0.31800133,
+            -1.94600582
+          ],
+          "carRotation": [
+            2.74440026E-10,
+            1.0,
+            0.0,
+            1.8189894E-12
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Vaz2112",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Lada_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Lada_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.17,
+            2.041
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            0.0,
+            0.17,
+            2.041
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Lada_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            -0.003729886,
+            0.397246242,
+            -1.91519272
+          ],
+          "rotation": [
+            4.489742E-12,
+            1.0,
+            5.63067371E-11,
+            -4.26409557E-08
+          ],
+          "scale": [
+            1.00000072,
+            1.00000012,
+            1.0000006
+          ],
+          "carPosition": [
+            -0.003729886,
+            0.397246242,
+            -1.91519272
+          ],
+          "carRotation": [
+            4.489742E-12,
+            1.0,
+            5.63067371E-11,
+            -4.26409557E-08
+          ],
+          "carScale": [
+            1.00000072,
+            1.00000012,
+            1.0000006
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0185
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          -0.0026,
+          -0.2524,
+          0.0
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "Zil_130",
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "LOD1/Meshes/Zil_Bamper_Front",
+          "sourcePath": "LOD1/Meshes/Zil_Bamper_Front/Base Car Number",
+          "position": [
+            0.0,
+            0.189,
+            2.801
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "carPosition": [
+            -2.67215073E-05,
+            0.189,
+            2.801
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "front": {
+        "offset": [
+          0.0,
+          0.0,
+          -0.0164
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": true
+      },
+      "rear": {
+        "offset": [
+          0.0,
+          0.0967969,
+          -0.5885
+        ],
+        "angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "shape": 0,
+        "enabled": false
+      }
+    }
+  ]
+}

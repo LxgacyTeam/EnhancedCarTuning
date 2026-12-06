@@ -1,8 +1,8 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>EnhancedCarTuning</AssemblyName>
     <RootNamespace>EnhancedCarTuning</RootNamespace>
-    <Version>1.1.1</Version>
+    <Version>1.2.4</Version>
     <Authors>LxgacyTeam</Authors>
     <OutputPath>bin\$(Configuration)\$(ResourcesPlatform)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -19,6 +19,7 @@
   <PropertyGroup>
     <BigCityLegacyDll Condition="'$(BigCityLegacyDll)' == ''">$(GameDir)\BepInEx\plugins\BigCityLegacy\BigCityLegacy.dll</BigCityLegacyDll>
     <BigCityLegacyDll Condition="!Exists('$(BigCityLegacyDll)') and Exists('$(GameDir)\BepInEx\plugins\BigCityLegacy.dll')">$(GameDir)\BepInEx\plugins\BigCityLegacy.dll</BigCityLegacyDll>
+    <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == ''">$(GameDir)\BepInEx\plugins\BigCityLegacy\LegacyUIFramework.dll</LegacyUIFrameworkDll>
 	<ResourcesDll Condition="'$(ResourcesDll)' == ''">$(OutputPath)\EnhancedCarTuning.Resources.dll</ResourcesDll>
 	<CopyToPlugins Condition="'$(CopyToPlugins)' == ''">false</CopyToPlugins>
   </PropertyGroup>
@@ -28,6 +29,8 @@
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(ManagedDir)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LegacyUIFramework"><HintPath>$(LegacyUIFrameworkDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="BigCityLegacy"><HintPath>$(BigCityLegacyDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>$(BepInExDir)\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(BepInExDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
@@ -49,6 +52,7 @@
   <Target Name="ValidateGamePaths" BeforeTargets="ResolveReferences">
     <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Unity assemblies not found. Set GameDir in Directory.Build.props, or pass -p:GameDir=..." />
     <Error Condition="!Exists('$(BigCityLegacyDll)')" Text="BigCityLegacy.dll not found. Set -p:BigCityLegacyDll=..." />
+    <Error Condition="!Exists('$(LegacyUIFrameworkDll)')" Text="LegacyUIFramework.dll not found. Set -p:LegacyUIFrameworkDll=..." />
     <Error Condition="!Exists('$(BepInExDir)\BepInEx.dll')" Text="Install BepInEx 5 in the game directory before building." />
   </Target>
 

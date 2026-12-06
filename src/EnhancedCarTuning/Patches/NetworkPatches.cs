@@ -12,9 +12,9 @@ namespace EnhancedCarTuning.Patches
     internal static class LoadedTuningPriorityPatch
     {
         private static void Prefix(CarSaveLoad __instance)
-        { if (__instance.car) VehicleTuningState.Ensure(__instance.car); }
+        { if (__instance.car) {VehicleTuningState.Ensure(__instance.car);Appearance.Plates.PlateState.Ensure(__instance.car);} }
         private static void Postfix(CarSaveLoad __instance)
-        { if (__instance.car) __instance.car.GetComponent<VehicleTuningState>()?.RestoreNativeTuning(); }
+        { if (__instance.car) {__instance.car.GetComponent<VehicleTuningState>()?.RestoreNativeTuning();Appearance.Plates.PlateState.Ensure(__instance.car)?.RefreshNow(true);} }
     }
     [HarmonyPatch(typeof(NetControl), "SetXmlDataServer")]
     internal static class ServerXmlPatch

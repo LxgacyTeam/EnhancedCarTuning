@@ -40,18 +40,20 @@ namespace EnhancedCarTuning
             panel?.FlushVinyls(); panel?.FlushBodyPaint();
             var state = garage.car.GetComponent<BodyPaintState>();
             var police = garage.car.GetComponent<PolicePaintState>();
+            var plates=garage.car.GetComponent<Appearance.Plates.PlateState>();bool oldPlates=plates&&plates.SerializePreview;
             bool previous = state && state.SerializePreview;
             bool previousPolice = police && police.SerializePreview;
             try
             {
                 if (state) state.SerializePreview = true;
                 if (police) police.SerializePreview = true;
+                if(plates)plates.SerializePreview=true;
                 var glass = garage.car.GetComponent<EnhancedCarTuning.Appearance.Glass.GlassPrototypeState>();
                 bool oldGlass = glass && glass.SerializePreview;
                 try { if (glass) glass.SerializePreview = true; return garage.car.GetComponent<CarSaveLoad>().SaveXml().OuterXml; }
                 finally { if (glass) glass.SerializePreview = oldGlass; }
             }
-            finally { if (state) state.SerializePreview = previous; if (police) police.SerializePreview = previousPolice; }
+            finally { if (state) state.SerializePreview = previous; if (police) police.SerializePreview = previousPolice;if(plates)plates.SerializePreview=oldPlates; }
         }
 
         public static void ApplyGarageXml(CarGarageUI garage, string xml)
