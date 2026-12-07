@@ -13,9 +13,8 @@ using EnhancedCarTuning.Appearance.Police;
 
 namespace EnhancedCarTuning
 {
-    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.4")]
-    [BepInIncompatibility("local.madout.platebodytuning")]
-    [BepInDependency("com.bigcitylegacy.baseplugin", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.0")]
+    [BepInDependency("com.bigcitylegacy.baseplugin", "1.4.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "com.bigcitylegacy.enhancedcartuning";

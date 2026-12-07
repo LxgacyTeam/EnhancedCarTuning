@@ -10,12 +10,13 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="assets\flags\*.png" LogicalName="EnhancedCarTuning.Resources.flags.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="assets\plate-defaults.json" LogicalName="EnhancedCarTuning.Resources.plate-defaults.json" />
-    <EmbeddedResource Include="assets\*.png;assets\fonts\*.png;assets\$(ResourcesPlatform)\*.bundle;assets\primitives\*.png" LogicalName="EnhancedCarTuning.Resources.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\*.png;assets\fonts\*.png;assets\$(ResourcesPlatform)\*.bundle;assets\primitives\*.png" Exclude="assets\$(ResourcesPlatform)\ect-plates.bundle" LogicalName="EnhancedCarTuning.Resources.%(Filename)%(Extension)" />
     <EmbeddedResource Include="assets\fonts\**\*.otf;assets\fonts\**\*.ttf" WithCulture="false" />
   </ItemGroup>
   <Target Name="ValidateResourcesPlatform" BeforeTargets="BeforeBuild">
     <Error Condition="'$(ResourcesPlatform)' != 'Windows' and '$(ResourcesPlatform)' != 'Linux'" Text="ResourcesPlatform must be Windows or Linux." />
-    <Error Condition="!Exists('assets\$(ResourcesPlatform)\ect-rims.bundle') or !Exists('assets\$(ResourcesPlatform)\ect-tires.bundle') or !Exists('assets\$(ResourcesPlatform)\glass-prototype.bundle') or !Exists('assets\$(ResourcesPlatform)\ect-plates.bundle')" Text="Build the platform asset bundles with Unity 2019.1.8f1 first." />
+    <Error Condition="!Exists('assets\$(ResourcesPlatform)\ect-rims.bundle') or !Exists('assets\$(ResourcesPlatform)\ect-tires.bundle') or !Exists('assets\$(ResourcesPlatform)\glass-prototype.bundle')" Text="Build the platform asset bundles with Unity 2019.1.8f1 first." />
   </Target>
 </Project>

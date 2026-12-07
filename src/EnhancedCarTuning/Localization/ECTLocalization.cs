@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace EnhancedCarTuning.Localization
@@ -12,7 +12,7 @@ namespace EnhancedCarTuning.Localization
             { "Номерные знаки", "License plates" },
             { "ВСЕ", "ALL" }, { "ПЕРЕДНИЙ НОМЕР", "FRONT PLATE" }, { "ЗАДНИЙ НОМЕР", "REAR PLATE" },
             { "БЕЗ ФЛАГА", "NO FLAG" }, { "ОТОБРАЖЕНИЕ:", "DISPLAY:" }, { "ВКЛЮЧЕНО", "ENABLED" }, { "ВЫКЛЮЧЕНО", "DISABLED" },
-            { "ШРИФТ:", "FONT:" }, { "ФОРМАТ:", "FORMAT:" }, { "ДЛИННЫЙ", "LONG" }, { "КВАДРАТНЫЙ", "SQUARE" },
+            { "ФОРМА:", "SHAPE:" }, { "ШРИФТ:", "FONT:" }, { "ФОРМАТ:", "FORMAT:" }, { "ДЛИННЫЙ", "LONG" }, { "КВАДРАТНЫЙ", "SQUARE" },
             { "РАМКА", "FRAME" }, { "ФОН", "BACKGROUND" }, { "СБРОСИТЬ", "RESET" },
             { "Детали кузова", "Body parts" }, { "ДЕТАЛИ КУЗОВА", "BODY PARTS" },
             { "ПЕРЕДНИЕ ДВЕРИ", "FRONT DOORS" }, { "ЗАДНИЕ ДВЕРИ", "REAR DOORS" },

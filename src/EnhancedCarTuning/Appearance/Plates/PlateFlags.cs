@@ -1,7 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using EnhancedCarTuning.Resources;
 using UnityEngine;
 
 namespace EnhancedCarTuning.Appearance.Plates
@@ -14,17 +15,16 @@ namespace EnhancedCarTuning.Appearance.Plates
     internal static class PlateFlags
     {
         private static List<PlateFlag> flags;
-        internal static string Folder => System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(Plugin).Assembly.Location),"flags");
         internal static bool ValidId(string id) => !string.IsNullOrEmpty(id) && id.Length<=80 && id.All(c=>char.IsLetterOrDigit(c)||c=='_'||c=='-');
         internal static string Region(string id) => string.Equals(id,"__noflag",StringComparison.OrdinalIgnoreCase) ? "" : (id??"").TrimStart('_','0').ToUpperInvariant();
         internal static IReadOnlyList<PlateFlag> All { get { if(flags==null) Reload(); return flags; } }
         internal static void Reload()
         {
             Clear(); flags=new List<PlateFlag> { new PlateFlag { Id="__noflag",Region="" } };
-            if(!Directory.Exists(Folder)) return;
-            foreach(var path in Directory.GetFiles(Folder).Where(p=>System.IO.Path.GetExtension(p).Equals(".png",StringComparison.OrdinalIgnoreCase)).OrderBy(p=>System.IO.Path.GetFileName(p),StringComparer.Ordinal))
+            
+            foreach(var path in ResourceContainer.GetFlagResources())
             {
-                string id=System.IO.Path.GetFileNameWithoutExtension(path);
+                string id=path.Substring("flags.".Length,path.Length-"flags.".Length-4);
                 if(!ValidId(id)) continue;
                 if(id.Equals("__noflag",StringComparison.OrdinalIgnoreCase)) { flags[0].Path=path;continue; }
                 if(flags.Any(f=>f.Id.Equals(id,StringComparison.OrdinalIgnoreCase))) continue;
@@ -38,7 +38,7 @@ namespace EnhancedCarTuning.Appearance.Plates
             try
             {
                 var texture=new Texture2D(2,2,TextureFormat.RGBA32,false) { name="ECT.Flag."+flag.Id,wrapMode=TextureWrapMode.Clamp };
-                if(!texture.LoadImage(File.ReadAllBytes(flag.Path))) { UnityEngine.Object.Destroy(texture);return null; }
+                if(!texture.LoadImage(ResourceContainer.Read(flag.Path))) { UnityEngine.Object.Destroy(texture);return null; }
                 flag.Texture=texture;
             }
             catch(Exception e) { Plugin.Warn("Cannot load flag "+flag.Id+": "+e.Message); }

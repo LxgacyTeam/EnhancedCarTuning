@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -25,6 +25,7 @@ namespace EnhancedCarTuning.Appearance.Plates
             var shader=PlateAssets.Shader;
             center=new Material(shader) { name="ECT.Plate.Face",renderQueue=2000 };
             rim=new Material(shader) { name="ECT.Plate.Frame",color=Color.black,renderQueue=2000 };
+            center.SetFloat("_Metallic",0);center.SetFloat("_Glossiness",.25f);rim.SetFloat("_Metallic",0);rim.SetFloat("_Glossiness",.25f);
             surface.sharedMaterials=new[]{center,rim};surface.shadowCastingMode=ShadowCastingMode.Off;
         }
         internal void Rebind(PlateState owner)

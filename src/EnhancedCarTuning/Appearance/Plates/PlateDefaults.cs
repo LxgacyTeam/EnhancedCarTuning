@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -30,9 +30,11 @@ namespace EnhancedCarTuning.Appearance.Plates
     [Serializable] public sealed class PlateModel
     {
         public string id;
+        [JsonIgnore] internal bool Configured=true;
+        [JsonIgnore] internal bool AllowBoundsFallback;
         public PlateMount[] mounts=new PlateMount[0];
         public PlateCalibration front=new PlateCalibration(),rear=new PlateCalibration();
-        public PlateModel Clone() => new PlateModel {id=id,mounts=mounts.Select(m=>m.Clone()).ToArray(),front=front.Clone(),rear=rear.Clone()};
+        public PlateModel Clone() => new PlateModel {id=id,Configured=Configured,AllowBoundsFallback=AllowBoundsFallback,mounts=mounts.Select(m=>m.Clone()).ToArray(),front=front.Clone(),rear=rear.Clone()};
     }
     [Serializable] public sealed class PlateDefaultsFile
     { public int schemaVersion=1; public List<PlateModel> cars=new List<PlateModel>(); }
@@ -69,11 +71,11 @@ namespace EnhancedCarTuning.Appearance.Plates
         }
         internal static PlateModel For(CarControl car)
         {
-            Load(); string id=Core.CarIdentity.Name(car);
+            Load();string id=Core.CarIdentity.Name(car);
             var model=current.cars.FirstOrDefault(c=>c.id.Equals(id,StringComparison.OrdinalIgnoreCase));
             if(model==null&&id.Equals("Subaru",StringComparison.OrdinalIgnoreCase))model=current.cars.FirstOrDefault(c=>c.id.Equals("Impreza",StringComparison.OrdinalIgnoreCase));
-            if(model!=null) { var copy=model.Clone();copy.id=id;return copy; }
-            return new PlateModel { id=id };
+            if(model!=null) { var copy=model.Clone();copy.id=id;copy.AllowBoundsFallback=true;return copy; }
+            var rig=PlateRig.Read(car,id);return rig ?? new PlateModel { id=id,Configured=false };
         }
         internal static void SaveModel(PlateModel model)
         {

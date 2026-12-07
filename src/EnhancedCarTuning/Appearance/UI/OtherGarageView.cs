@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using EnhancedCarTuning.Appearance.Parts;
@@ -113,10 +113,12 @@ namespace EnhancedCarTuning.Appearance.UI
             if(!menu||!body)return;
             MovePort();if(GameUI.me)CanvasAspectLayout.Apply(left,menu,GameUI.me.rectUI,corners);
             overlay.gameObject.SetActive(IsOpen&&bodyOpen&&!Buying);if(overlay.gameObject.activeSelf&&GameUI.me)CanvasAspectLayout.Apply(overlay,garage.transform as RectTransform,GameUI.me.rectUI,corners);
+            bool showPlates=numbers && plates.State.Supported;
+            if(numbers)numbers.gameObject.SetActive(showPlates);if(!showPlates)platesOpen=false;
             plateView?.Refresh(IsOpen&&platesOpen);
             int mask=session.State.Available,visible=0;
             var leftRows=new List<MenuButtonGroup>{body};
-            if(numbers)leftRows.Add(numbers);
+            if(showPlates)leftRows.Add(numbers);
             foreach(var row in rows)
             {
                 bool available=(mask&(1<<(int)row.Part))!=0;row.Button.gameObject.SetActive(available);if(!available)continue;
@@ -124,10 +126,10 @@ namespace EnhancedCarTuning.Appearance.UI
                 if(row.Check){Place((RectTransform)row.Button.transform,12,106+visible++*108,388,100);row.Check.text=enabled?"☑":"☐";row.Marker.gameObject.SetActive(enabled);}
                 else{NativeMenuFactory.SetLabel(row.Button,BodyElementNames.Label(row.Part)+"\n"+(enabled?"YES":"NO"));leftRows.Add(row.Button);}
             }
-            if(policeButton){policeButton.gameObject.SetActive(police.State.Supported);policeButton.nowButtonDissabe=!police.CanEdit;NativeMenuFactory.SetLabel(policeButton,"POLICE\n"+(police.State.Active?"YES":"NO"));if(police.State.Supported)leftRows.Insert(numbers?2:1,policeButton);}
+            if(policeButton){policeButton.gameObject.SetActive(police.State.Supported);policeButton.nowButtonDissabe=!police.CanEdit;NativeMenuFactory.SetLabel(policeButton,"POLICE\n"+(police.State.Active?"YES":"NO"));if(police.State.Supported)leftRows.Insert(showPlates?2:1,policeButton);}
             bool showBed=session.State.Beds.Length>1;bed.gameObject.SetActive(showBed);bed.nowButtonDissabe=!session.CanEdit;if(showBed){bedValue.text=session.State.CurrentBed==0?ECTLocalization.T("НЕТ"):session.State.CurrentBed.ToString();leftRows.Add(bed);}
             float step=Mathf.Min(141,670f/Mathf.Max(1,leftRows.Count-1));
-            for(int i=0;i<leftRows.Count;i++)Place((RectTransform)leftRows[i].transform,6,i==0?141:i==1&&numbers?235:329+(i-2)*step,262,i<2?86:step-6);
+            for(int i=0;i<leftRows.Count;i++)Place((RectTransform)leftRows[i].transform,6,i==0?141:i==1&&showPlates?235:(showPlates?329:235)+(i-(showPlates?2:1))*step,262,i==0||i==1&&showPlates?86:step-6);
             bodyArrow.Left=bodyOpen;bodyArrow.SetVerticesDirty();bodyArrow.color=body.text.ui.color;
             if(plateArrow){plateArrow.Left=platesOpen;plateArrow.SetVerticesDirty();plateArrow.color=numbers.text.ui.color;}
         }

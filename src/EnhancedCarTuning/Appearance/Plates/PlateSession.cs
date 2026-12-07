@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using EnhancedCarTuning.Core;
 
 namespace EnhancedCarTuning.Appearance.Plates
@@ -11,7 +11,7 @@ namespace EnhancedCarTuning.Appearance.Plates
         private readonly object token=new object();
         private MenuBuy buy;private MenuBuy_Item item;private bool confirmed;
         internal PlateSession(PlateState state,GarageSession tuning) { State=state;this.tuning=tuning;original=state.Committed.Clone(); }
-        internal bool CanEdit => State&&tuning.CanEdit;
+        internal bool CanEdit => State&&State.Supported&&tuning.CanEdit;
         internal void RebaseImported() { original=State.Committed.Clone();confirmed=false;buy=null;item=null; }
         internal void Edit(int target,Action<PlateLook> change)
         {

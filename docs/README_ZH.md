@@ -65,10 +65,6 @@ dotnet build -c Release -p:GameDir="path\to\game\dir" -p:CopyToPlugins=true
 
 使用 `-p:ResourcesPlatform=Windows` 或 `-p:ResourcesPlatform=Linux` 选择目标平台；默认与构建主机的操作系统一致。输出位于 `src/EnhancedCarTuning/bin/Release/Windows` 或 `Linux`，包含插件及 `EnhancedCarTuning.Resources.dll`。游戏中只安装与运行平台对应的资源版本。
 
-每个平台使用独立的 AssetBundle。重新构建资源需要 Unity **2019.1.8f1**，并安装 Windows 与 Linux Standalone 支持模块。在项目根目录运行 `Build-Resources.ps1`，可通过 `-Unity` 指定编辑器路径。详见[资源构建说明](../UnityResourcesProject/README.md)。
-
-车库尺寸以半径显示，单位为厘米。Q7、Tahoe、Jeep_Wran、H2、Picap、Zil_130、TruckMedium、Avalanche、Kamaz_5320 的最大车轮直径为 100 厘米，Traktor 为 200 厘米。原版车轮保留各自的轮胎，不提供独立轮胎选择。画布分辨率适用于所有贴花类型。新文字层默认缩放为 `0.2`。贴花不透明度滑块仍为 `0–1`，在车窗上渲染时乘以 `0.5`。
-
 > [!NOTE]
 > 在 Visual Studio 中打开项目时，**必须**在 `Directory.Build.props` 文件的 `<GameDir>` 属性中指定游戏根目录的路径。随后会自动引用所有必需的 Unity 和 BepInEx 程序集。
 

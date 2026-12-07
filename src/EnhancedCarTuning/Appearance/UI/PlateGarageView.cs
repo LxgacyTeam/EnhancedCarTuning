@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using EnhancedCarTuning.Appearance.Plates;
 using EnhancedCarTuning.UI;
@@ -36,7 +36,7 @@ namespace EnhancedCarTuning.Appearance.UI
             panel=Box("ECT.Plates",root,1508,114,412,966);NativePanelBackground.Attach(panel,garage);
             using(var factory=new NativeMenuFactory(garage,template))
             {
-                string[] tabs={"ВСЕ","ПЕРЕДНИЙ НОМЕР","ЗАДНИЙ НОМЕР"};
+                string[] tabs={"ВСЕ","ПЕРЕД","ЗАД"};
                 for(int i=0;i<3;i++)
                 {
                     int selected=i;var b=Button(factory,"Target"+i,panel,tabs[i],25+i*122,32,122,70,()=>{Flush();target=selected;Sync();});b.text.ui.fontSize=b.text.ui.resizeTextMaxSize=26;
@@ -45,18 +45,19 @@ namespace EnhancedCarTuning.Appearance.UI
                 flagButton=Button(factory,"Flag",panel,"",25,118,106,52,()=>{listOpen=!listOpen;RefreshFlags();});
                 selectedFlag=Box("FlagImage",flagButton.transform,7,8,52,36).gameObject.AddComponent<RawImage>();selectedFlag.raycastTarget=false;
                 Fit(flagButton.text.ui.rectTransform,.60f,.05f,.99f,.95f);flagButton.text.ui.fontSize=flagButton.text.ui.resizeTextMaxSize=24;
-                input=NativeTextField.Create("ECT.PlateTextInput",panel,"ТЕКСТ НОМЕРА",12);Place((RectTransform)input.transform,141,118,246,52);
+                input=NativeTextField.Create("ECT.PlateTextInput",panel,"ТЕКСТ НОМЕРА",PlateLook.TextLimit);Place((RectTransform)input.transform,141,118,246,52);
                 input.onEndEdit.AddListener(_=>Flush());
-                input.onValidateInput=(s,i,c)=>char.IsLetterOrDigit(c)||c==' '||c=='-'?char.ToUpperInvariant(c):'\0';
-                input.textComponent.font=flagButton.text.ui.font;input.textComponent.color=Color.white;input.textComponent.fontSize=32;
+                input.onValueChanged.AddListener(_=>Flush());
+                input.onValidateInput=null;
+                input.textComponent.font=UnityEngine.Resources.GetBuiltinResource<Font>("Arial.ttf");input.textComponent.color=Color.white;input.textComponent.fontSize=32;
                 if(input.targetGraphic)input.targetGraphic.color=new Color(.14f,.16f,.17f,1);
                 Label(panel,"ОТОБРАЖЕНИЕ:",25,180,360,34,flagButton.text.ui);
                 visible=Selector(factory,"Visible",218,()=>{bool next=!EffectiveVisible();session.Edit(target,p=>{p.Visible=next;p.UseModelVisibility=false;});});
                 Label(panel,"ШРИФТ:",25,282,360,34,flagButton.text.ui);
-                font=Selector(factory,"Font",322,()=>{int next=1-Look.Font;session.Edit(target,p=>p.Font=next);});
-                Label(panel,"ФОРМАТ:",25,394,360,34,flagButton.text.ui);
+                font=Selector(factory,"Font",322,()=>{int next=(Look.Font+1)%PlateFonts.Names.Length;session.Edit(target,p=>p.Font=next);});
+                Label(panel,"ФОРМА:",25,394,360,34,flagButton.text.ui);
                 shape=Selector(factory,"Shape",434,()=>{int next=1-ResolvedShape();session.Edit(target,p=>p.Shape=next);});
-                Button(factory,"Reset",panel,"СБРОСИТЬ",50,899,312,58,()=>{Flush();session.Reset(target);Sync();});
+                Button(factory,"Reset",panel,"СБРОСИТЬ",52,899,300,50,()=>{Flush();session.Reset(target);Sync();});
                 BuildFlags(factory);
             }
             Sync();
@@ -65,9 +66,9 @@ namespace EnhancedCarTuning.Appearance.UI
         private bool EffectiveVisible()=>Look.UseModelVisibility?(target==2?session.State.Model.rear.enabled:session.State.Model.front.enabled):Look.Visible;
         private MenuButtonGroup Selector(NativeMenuFactory factory,string name,float y,Action action)
         {
-            var b=Button(factory,name,panel,"",25,y,362,60,()=>{Flush();action();Sync();});
+            var b=Button(factory,name,panel,"",27,y,366,55,()=>{Flush();action();Sync();});
             foreach(bool left in new[]{true,false})
-            { var r=Box("Arrow",b.transform,left?12:338,20,16,20);var a=r.gameObject.AddComponent<WheelSwitchArrow>();a.Left=left;a.color=Color.white;a.raycastTarget=false; }
+            { var r=Box("Arrow",b.transform,left?10:340,17,16,20);var a=r.gameObject.AddComponent<WheelSwitchArrow>();a.Left=left;a.color=Color.white;a.raycastTarget=false; }
             Fit(b.text.ui.rectTransform,.12f,.1f,.88f,.9f);return b;
         }
         private void BuildFlags(NativeMenuFactory factory)
@@ -78,16 +79,16 @@ namespace EnhancedCarTuning.Appearance.UI
             content=Box("Content",viewport,0,0,202,PlateFlags.All.Count*70);
             scroll=flagPanel.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=content;scroll.horizontal=false;scroll.vertical=true;scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=42;
             scroll.onValueChanged.AddListener(_=>RefreshFlags());
-            var bar=Box("Scrollbar",flagPanel,220,4,7,904);scrollbarRect=bar;var track=bar.gameObject.AddComponent<Image>();track.color=new Color(.1f,.1f,.1f,.8f);
-            var handle=Box("Handle",bar,0,0,7,80).gameObject.AddComponent<Image>();handle.color=new Color(.7f,.7f,.7f);
-            var scrollbar=bar.gameObject.AddComponent<Scrollbar>();scrollbar.direction=Scrollbar.Direction.BottomToTop;scrollbar.handleRect=handle.rectTransform;scrollbar.targetGraphic=handle;scroll.verticalScrollbar=scrollbar;
+            var scrollbar=NativePlateScrollbar.Create(flagPanel);
+            scrollbarRect=(RectTransform)scrollbar.transform;
+            Place(scrollbarRect,217,4,9,904);scroll.verticalScrollbar=scrollbar;
             // Reuse a small row pool even when the flag directory has hundreds of entries.
             for(int i=0;i<14;i++)
             {
                 var row=new FlagRow();row.Button=Button(factory,"FlagRow"+i,content,"",0,i*70,202,68,()=>{var chosen=PlateFlags.All[row.Index];session.Edit(target,p=>p.Flag=chosen.Id);listOpen=false;Sync();});
                 row.Button.maskArea=viewport.GetComponent<MenuMaskArea>()??viewport.gameObject.AddComponent<MenuMaskArea>();
                 row.Image=Box("Image",row.Button.transform,8,8,72,48).gameObject.AddComponent<RawImage>();row.Image.raycastTarget=false;
-                Fit(row.Button.text.ui.rectTransform,.44f,.05f,.98f,.95f);row.Button.text.ui.fontSize=row.Button.text.ui.resizeTextMaxSize=27;flagRows.Add(row);
+                Fit(row.Button.text.ui.rectTransform,.44f,.05f,.98f,.95f);row.Button.text.ui.fontSize=row.Button.text.ui.resizeTextMaxSize=27;row.Button.text.ui.alignment=TextAnchor.MiddleLeft;flagRows.Add(row);
             }
             flagPanel.gameObject.SetActive(false);
         }
@@ -108,7 +109,7 @@ namespace EnhancedCarTuning.Appearance.UI
             if(syncing||!input)return;
             // An empty mixed value remains untouched until the user actually edits it.
             if(input.text==shownText)return;
-            string value=PlateLook.CleanText(input.text);session.Edit(target,p=>p.Text=value);shownText=value;input.text=value;
+            string value=PlateLook.CleanText(input.text);session.Edit(target,p=>p.Text=value);shownText=value;if(input.text!=value&&!input.isFocused)input.text=value;
         }
         private string shownText;
         private void Sync()
@@ -120,7 +121,7 @@ namespace EnhancedCarTuning.Appearance.UI
                 var flag=PlateFlags.Find(look.Flag);selectedFlag.texture=PlateFlags.Texture(flag);selectedFlag.enabled=selectedFlag.texture;
                 NativeMenuFactory.SetLabel(flagButton.text.ui,flag.Id=="__noflag"?"—":flag.Region);
                 NativeMenuFactory.SetLabel(visible.text.ui,EffectiveVisible()?"ВКЛЮЧЕНО":"ВЫКЛЮЧЕНО");
-                NativeMenuFactory.SetLabel(font.text.ui,look.Font==0?"PRIBAMBAS":"ROAD NUMBERS");NativeMenuFactory.SetLabel(shape.text.ui,ResolvedShape()==0?"ДЛИННЫЙ":"КВАДРАТНЫЙ");
+                NativeMenuFactory.SetLabel(font.text.ui,PlateFonts.Names[look.Font]);NativeMenuFactory.SetLabel(shape.text.ui,ResolvedShape()==0?"ДЛИННЫЙ":"КВАДРАТНЫЙ");
                 for(int i=0;i<markers.Count;i++)markers[i].gameObject.SetActive(i==target);
                 RefreshFlags();
             }
@@ -163,7 +164,14 @@ namespace EnhancedCarTuning.Appearance.UI
         private MenuButtonGroup Button(NativeMenuFactory factory,string name,Transform parent,string label,float x,float y,float w,float h,Action action)
         {
             var b=factory.Button("ECT.Plate."+name,parent,label,"",action:()=>{if(session.CanEdit)action();});b._focusManger=focus;b.manualGroup=group;b.isStaickPos=true;buttons.Add(b);
-            Prepare(b);Place((RectTransform)b.transform,x,y,w,h);b.gameObject.SetActive(true);return b;
+            Prepare(b);FlatBackground(b,name.StartsWith("FlagRow",StringComparison.Ordinal));Place((RectTransform)b.transform,x,y,w,h);b.gameObject.SetActive(true);return b;
+        }
+        private static void FlatBackground(MenuButtonGroup button,bool transparent)
+        {
+            var native=button.GetComponent<Graphic>();if(native)native.enabled=false;
+            var background=Box("ECT.FlatBackground",button.transform,0,0,1,1).gameObject.AddComponent<Image>();
+            background.transform.SetAsFirstSibling();Fit(background.rectTransform,0,0,1,1);
+            background.color=transparent?Color.clear:new Color(.21f,.27f,.29f,1);background.raycastTarget=false;
         }
         internal static void Prepare(MenuButtonGroup b)
         {

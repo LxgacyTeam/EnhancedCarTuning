@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.Linq;
 using System.IO;
@@ -73,7 +73,7 @@ namespace EnhancedCarTuning.Appearance.Plates
         private void Open()
         {
             var car=SelectedCar();if(!car){Plugin.Warn("Plate DEBUG: select a car in the garage or its vehicle preview first.");return;}
-            state=PlateState.Ensure(car);before=state.Model.Clone();draft=before.Clone();appearance=state.Active.Clone();parents=state.ParentPaths();side=0;filter="";parentPage=0;
+            state=PlateState.Ensure(car);before=state.Model.Clone();draft=before.Clone();appearance=state.Active.Clone();parents=state.ParentPaths();if(!draft.Configured){draft.Configured=true;draft.mounts=new[]{state.Fallback("front"),state.Fallback("rear")};}side=0;filter="";parentPage=0;
             // Start from the visible format, including a player's square override.
             // Moving it must never silently replace it with the model's long default.
             if(appearance.Front.Shape>=0)draft.front.shape=appearance.Front.Shape;

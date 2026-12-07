@@ -17,6 +17,9 @@ namespace EnhancedCarTuning.Resources
         private static readonly string[] fontResources = DiscoverFonts();
         public static int RasterFontCount => fontResources.Length;
         public static string[] GetRasterFontResources() => (string[])fontResources.Clone();
+        public static string[] GetFlagResources() => typeof(ResourceContainer).Assembly.GetManifestResourceNames()
+            .Where(name => name.StartsWith(Prefix + "flags.", StringComparison.Ordinal) && name.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(name => name, StringComparer.Ordinal).Select(name => name.Substring(Prefix.Length)).ToArray();
         private static string[] DiscoverFonts()
         {
             return typeof(ResourceContainer).Assembly.GetManifestResourceNames()

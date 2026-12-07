@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -13,6 +13,7 @@ namespace EnhancedCarTuning.Appearance.Plates
         internal PlateSettings Active { get; private set; }=new PlateSettings();
         internal PlateSettings Committed { get; private set; }=new PlateSettings();
         internal bool SerializePreview;
+        internal bool Supported => Model!=null && Model.Configured;
         private readonly List<PlateDisplay> plates=new List<PlateDisplay>();
         private readonly Dictionary<Renderer,bool> stockRenderers=new Dictionary<Renderer,bool>();
         private readonly Dictionary<MeshFilter,StockMask> masks=new Dictionary<MeshFilter,StockMask>();
@@ -40,7 +41,7 @@ namespace EnhancedCarTuning.Appearance.Plates
                 {
                     var plate=plates[i];if(!plate){plates.RemoveAt(i);continue;}
                     var mount=next.mounts.FirstOrDefault(m=>m.side==plate.Mount.side&&m.sourcePath==plate.Mount.sourcePath);
-                    if(mount==null&&!next.mounts.Any(m=>m.side==plate.Mount.side)&&Car.bounds.size.z>=.1f)mount=Fallback(plate.Mount.side);
+                    if(mount==null&&next.AllowBoundsFallback&&!next.mounts.Any(m=>m.side==plate.Mount.side)&&Car.bounds.size.z>=.1f)mount=Fallback(plate.Mount.side);
                     if(mount==null||mount.sourcePath!=plate.Mount.sourcePath){plate.gameObject.SetActive(false);ObjectTools.Destroy(plate.gameObject);plates.RemoveAt(i);continue;}
                     if(!plate.Mount.SamePose(mount))plate.BindMount(this,mount);
                 }
@@ -60,7 +61,7 @@ namespace EnhancedCarTuning.Appearance.Plates
             foreach(string side in new[]{"front","rear"})
             {
                 var mounts=Model.mounts.Where(m=>m.side==side).ToArray();
-                if(mounts.Length==0){if(Car.bounds.size.z<.1f)continue;mounts=new[]{Fallback(side)};}
+                if(mounts.Length==0){if(!Model.AllowBoundsFallback||Car.bounds.size.z<.1f)continue;mounts=new[]{Fallback(side)};}
                 foreach(var mount in mounts)
                 {
                     if(plates.Any(p=>p.Mount.side==side&&p.Mount.sourcePath==mount.sourcePath))continue;
@@ -122,6 +123,7 @@ namespace EnhancedCarTuning.Appearance.Plates
         {
             if(refreshing||!Car||!enabled||!gameObject.activeInHierarchy||NetManager.isServer)return;
             SyncIdentity();
+            if(!Supported){if(plates.Count>0||masks.Count>0||stockRenderers.Count>0)Suspend();return;}
             if(!Car.tr_view||!Car.view_LOD1||Model==null)return;
             if(rebind)GeometryChanged();
             float now=Time.unscaledTime;

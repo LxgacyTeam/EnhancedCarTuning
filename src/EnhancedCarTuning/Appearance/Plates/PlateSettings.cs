@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Xml;
 using System.IO;
@@ -14,10 +14,20 @@ namespace EnhancedCarTuning.Appearance.Plates
         internal int Shape = -1, Font;
         internal bool Visible = true;
         internal bool UseModelVisibility = true;
-        internal Color Frame = Color.black, Background = new Color(.93f,.93f,.93f), Ink = new Color(.035f,.04f,.035f);
+        internal Color Frame = Color.black, Background = new Color(205/255f,205/255f,205/255f), Ink = new Color(.035f,.04f,.035f);
         internal PlateLook Clone() => (PlateLook)MemberwiseClone();
-        internal static string CleanText(string value) => new string((value ?? "").ToUpperInvariant().Where(c => char.IsLetterOrDigit(c) || c == ' ' || c == '-').Take(12).ToArray());
-        internal bool Valid => Text != null && Text == CleanText(Text) && PlateFlags.ValidId(Flag) && Shape >= -1 && Shape <= 1 && Font >= 0 && Font <= 1;
+        internal const int TextLimit=32;
+        internal static string CleanText(string value)
+        {
+            var result=new System.Text.StringBuilder();value=value??"";
+            for(int i=0;i<value.Length && result.Length<TextLimit;i++)
+            {
+                if(char.IsSurrogatePair(value,i)){if(result.Length+2>TextLimit)break;result.Append(value[i++]);result.Append(value[i]);}
+                else if(!char.IsControl(value[i]) && XmlConvert.IsXmlChar(value[i]))result.Append(value[i]);
+            }
+            return result.ToString();
+        }
+        internal bool Valid => Text != null && Text == CleanText(Text) && PlateFlags.ValidId(Flag) && Shape >= -1 && Shape <= 1 && Font >= 0 && Font < PlateFonts.Names.Length;
         private static bool Channel(float x,float y) => Mathf.RoundToInt(x*255)==Mathf.RoundToInt(y*255);
         private static bool SameColor(Color x,Color y) => Channel(x.r,y.r)&&Channel(x.g,y.g)&&Channel(x.b,y.b);
         public bool Equals(PlateLook o) => o != null && Text == o.Text && Flag == o.Flag && Shape == o.Shape && Font == o.Font && Visible == o.Visible && UseModelVisibility==o.UseModelVisibility && SameColor(Frame,o.Frame) && SameColor(Background,o.Background) && SameColor(Ink,o.Ink);

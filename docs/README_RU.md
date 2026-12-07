@@ -57,9 +57,6 @@ dotnet build -c Release -p:GameDir="path\to\game\dir" -p:CopyToPlugins=true
 
 Для Windows используется `-p:ResourcesPlatform=Windows`, для Linux — `-p:ResourcesPlatform=Linux`. Параметр по умолчанию соответствует ОС сборки. Результат находится в `src/EnhancedCarTuning/bin/Release/Windows` или `Linux`: основной DLL и `EnhancedCarTuning.Resources.dll`. В игру устанавливается один вариант ресурсов, соответствующий платформе игры.
 
-Ресурсы содержат отдельные AssetBundle для каждой платформы. Для их пересборки нужен Unity **2019.1.8f1** с модулями Windows и Linux Standalone. Запустите `Build-Resources.ps1` из корня проекта; путь к Unity можно передать параметром `-Unity`. [Подробности подготовки ресурсов](../UnityResourcesProject/README.md).
-
-В меню размеры указаны как радиусы в сантиметрах. Для Q7, Tahoe, Jeep_Wran, H2, Picap, Zil_130, TruckMedium, Avalanche и Kamaz_5320 предел диаметра — 100 см, для Traktor — 200 см. Штатные варианты колес сохраняют собственные шины; отдельного выбора шин нет. Настройка разрешения полотна действует на все виды винилов. Новые текстовые слои создаются с масштабом `0.2`; шкала непрозрачности винила остаётся `0–1`, а на стекле применяется множитель `0.5`.
 
 > [!NOTE]
 > При открытии проекта в Visual Studio **обязательно** укажите путь к корневой папке игры в атрибуте `<GameDir>` в файле `Directory.Build.props`. После все необходимые Unity и BepInEx сборки подключатся автоматически

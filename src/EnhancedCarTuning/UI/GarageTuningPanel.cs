@@ -1,4 +1,4 @@
-using EnhancedCarTuning.TuneUp.UI;
+﻿using EnhancedCarTuning.TuneUp.UI;
 using EnhancedCarTuning.Appearance.UI;
 using EnhancedCarTuning.Appearance.Body;
 using EnhancedCarTuning.Appearance.Police;
@@ -156,7 +156,7 @@ namespace EnhancedCarTuning.UI
             }
             vinyls?.Refresh(); bodyPaint?.Refresh(); rimPaint?.Refresh(); glassPaint?.Refresh(); lampPaint?.Refresh();platePaint?.Refresh();
             other?.Refresh();mainLayout?.Refresh();
-            appearance?.SetGlassEntry(platePaint!=null?platePaint.Entry:lampPaint != null && lampPaint.HasParts ? lampPaint.Entry : glassPaint != null && glassPaint.HasParts ? glassPaint.Entry : null);
+            appearance?.SetGlassEntry(platePaint!=null&&PlateSession.State.Supported?platePaint.Entry:lampPaint != null && lampPaint.HasParts ? lampPaint.Entry : glassPaint != null && glassPaint.HasParts ? glassPaint.Entry : null);
             appearance?.RefreshPaintTexture();
         }
         internal bool IsCameraInputArea(Vector2 position) => platePaint!=null&&platePaint.ContainsPointer()||ColorPickerHex.ContainsPointer(position)||other!=null&&other.ContainsPointer()||lampPaint != null && lampPaint.ContainsPointer() || rimPaint != null && rimPaint.ContainsPointer() || glassPaint != null && glassPaint.ContainsPointer() || wheels != null && wheels.IsCameraInputArea(position);

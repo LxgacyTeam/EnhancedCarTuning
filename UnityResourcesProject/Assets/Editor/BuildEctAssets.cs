@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -179,8 +179,7 @@ public static class BuildEctAssets
         var builds = new[] {
             new AssetBundleBuild { assetBundleName = "ect-rims.bundle", assetNames = paths.ToArray(), addressableNames = addresses.ToArray() },
             new AssetBundleBuild { assetBundleName = "ect-tires.bundle", assetNames = tirePaths.ToArray(), addressableNames = tireAddresses.ToArray() },
-            new AssetBundleBuild { assetBundleName = "glass-prototype.bundle", assetNames = glass },
-            new AssetBundleBuild { assetBundleName = "ect-plates.bundle", assetNames = new[]{"Assets/PlateOpaque.shader"}, addressableNames = new[]{"plate-opaque"} }
+            new AssetBundleBuild { assetBundleName = "glass-prototype.bundle", assetNames = glass }
         };
         var manifest = BuildPipeline.BuildAssetBundles(output, builds, BuildAssetBundleOptions.ForceRebuildAssetBundle | BuildAssetBundleOptions.ChunkBasedCompression, target);
         if (!manifest) throw new Exception("Asset bundle build failed: " + platform);
