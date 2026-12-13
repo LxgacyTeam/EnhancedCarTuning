@@ -241,7 +241,7 @@ namespace EnhancedCarTuning.Appearance.UI
             var state = GlassPrototypeState.Ensure(garage.carPaint);
             bool glass = GlassPrototypeState.IsGlass(item);
             state.Scan();
-            if (!glass && (state.WindowCount == 0 || state.GlassCount >= 32)) return;
+            if (!glass && state.WindowCount == 0) return;
             GlassPrototypeState.SetGlass(item, !glass);
             garage.carPaint.needDraw = true;
             garage.carPaint.UpImage();
@@ -285,6 +285,7 @@ namespace EnhancedCarTuning.Appearance.UI
             Fit(symmetry.text.ui.rectTransform, .02f, .68f, .98f, .98f);
             UpdateNativeVinylPreview(item);
             if (manualNativeImgClick && nativeImg && nativeImg.gameObject.activeInHierarchy &&
+                (!garage.paintSprites || !garage.paintSprites.gameObject.activeInHierarchy) &&
                 Input.GetMouseButtonDown(0) && nativeImg.isMouseIntersect(Input.mousePosition))
             { Flush(); garage.PaintShowSelect(); }
             boldCheck.gameObject.SetActive((style & 1) != 0);

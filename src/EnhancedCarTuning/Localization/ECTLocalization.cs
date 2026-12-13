@@ -17,7 +17,7 @@ namespace EnhancedCarTuning.Localization
             { "Детали кузова", "Body parts" }, { "ДЕТАЛИ КУЗОВА", "BODY PARTS" },
             { "ПЕРЕДНИЕ ДВЕРИ", "FRONT DOORS" }, { "ЗАДНИЕ ДВЕРИ", "REAR DOORS" },
             { "КРЫЛЬЯ", "FENDERS" }, { "КЕНГУРЯТНИК", "BULL BAR" }, { "КАРКАС", "CAGE" },
-            { "КРЫША", "ROOF" }, { "РЕШЕТКА РАД.", "GRILLE" }, { "ЛЮК", "SUNROOF" }, { "Люк", "Sunroof" },
+            { "КРЫША", "ROOF" }, { "ТЕНТ", "CANOPY" }, { "РЕШЕТКА РАД.", "GRILLE" }, { "ЛЮК", "SUNROOF" }, { "Люк", "Sunroof" },
             { "ГРУЗОВОЙ КУЗОВ", "TRUCK BED" }, { "НЕТ", "NONE" },
             { "Полицейская окраска", "Police paint" },
             { "ПОКРАСКА", "PAINT" }, { "ПОКРАСКА АВТО", "CAR PAINT" },

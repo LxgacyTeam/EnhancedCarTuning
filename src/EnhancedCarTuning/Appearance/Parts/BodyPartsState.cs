@@ -23,6 +23,12 @@ namespace EnhancedCarTuning.Appearance.Parts
         internal int Available {get;private set;}
         internal int[] Beds {get{var variants=targets.Where(t=>t.Root&&t.Bed>0).Select(t=>t.Bed).Distinct().OrderBy(n=>n).ToArray();return variants.Length==0?variants:new[]{0}.Concat(variants).ToArray();}}
         internal static bool IsBedVehicle(CarControl car)=>string.Equals(Core.CarIdentity.Name(car),"Zil_130",StringComparison.OrdinalIgnoreCase);
+        internal string Label(BodyElement part)
+        {
+            if(part==BodyElement.Roof&&string.Equals(Core.CarIdentity.Name(car),"Gazel_3302",StringComparison.OrdinalIgnoreCase))
+                return "ТЕНТ";
+            return BodyElementNames.Label(part);
+        }
         internal static BodyPartsState Ensure(CarControl car)
         {
             if(!car)return null;

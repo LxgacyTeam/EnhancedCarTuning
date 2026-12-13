@@ -52,6 +52,11 @@ namespace EnhancedCarTuning.Patches
             harmony.CreateClassProcessor(typeof(VinylClonePatch)).Patch();
             harmony.CreateClassProcessor(typeof(VinylTypingPatch)).Patch();
             harmony.CreateClassProcessor(typeof(VinylCatalogPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(SvgVinylLookupPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(SvgVinylTexturePatch)).Patch();
+            harmony.CreateClassProcessor(typeof(SvgVinylLoadedPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(SvgVinylPickerPatch)).Patch();
+            harmony.CreateClassProcessor(typeof(SvgVinylBackClickPatch)).Patch();
             harmony.CreateClassProcessor(typeof(GarageMenuTogglePatch)).Patch();
             harmony.CreateClassProcessor(typeof(VinylTextureQualityPatch)).Patch();
             harmony.CreateClassProcessor(typeof(BodyPaintSavePatch)).Patch();

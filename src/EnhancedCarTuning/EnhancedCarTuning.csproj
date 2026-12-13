@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>EnhancedCarTuning</AssemblyName>
     <RootNamespace>EnhancedCarTuning</RootNamespace>
-    <Version>1.2.0</Version>
+    <Version>1.2.5</Version>
     <Authors>LxgacyTeam</Authors>
     <OutputPath>bin\$(Configuration)\$(ResourcesPlatform)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -25,6 +25,9 @@
   </PropertyGroup>
 	
   <ItemGroup>
+    <PackageReference Include="Svg" Version="3.4.8" />
+    <PackageReference Include="ExCSS" Version="4.2.3" ExcludeAssets="all" />
+    <ProjectReference Include="..\..\vendor\ExCSS\ExCSS.Framework.csproj" />
     <ProjectReference Include="..\EnhancedCarTuning.Resources\EnhancedCarTuning.Resources.csproj" />
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
     <Reference Include="System.Drawing" />
@@ -56,10 +59,17 @@
     <Error Condition="!Exists('$(BepInExDir)\BepInEx.dll')" Text="Install BepInEx 5 in the game directory before building." />
   </Target>
 
-  <Target Name="CopyPluginToGame" AfterTargets="Build" Condition="'$(CopyToPlugins)' == 'true'">
-	<MakeDir Directories="$(GameDir)\BepInEx\plugins\EnhancedCarTuning" />
-	<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\BepInEx\plugins\EnhancedCarTuning" />
-	<Copy SourceFiles="$(ResourcesDll)" DestinationFolder="$(GameDir)\BepInEx\plugins\EnhancedCarTuning" Condition="Exists('$(ResourcesDll)')" />
-   </Target>
+  <Target Name="StagePlugin" AfterTargets="Build" Condition="'$(PluginOutputDir)' != '' or '$(CopyToPlugins)' == 'true'">
+    <PropertyGroup>
+      <PluginOutputDir Condition="'$(PluginOutputDir)' == ''">$(GameDir)/BepInEx/plugins/EnhancedCarTuning</PluginOutputDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <PluginFile Include="$(TargetPath);$(ResourcesDll)" />
+      <PluginFile Include="$(TargetDir)Svg.dll;$(TargetDir)ExCSS.dll;$(TargetDir)System.Buffers.dll;$(TargetDir)System.Memory.dll;$(TargetDir)System.Numerics.Vectors.dll;$(TargetDir)System.Runtime.CompilerServices.Unsafe.dll" />
+      <PluginLicense Include="$(MSBuildProjectDirectory)/../../docs/THIRD-PARTY-NOTICES/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginFile)" DestinationFolder="$(PluginOutputDir)" />
+    <Copy SourceFiles="@(PluginLicense)" DestinationFolder="$(PluginOutputDir)/licenses" />
+  </Target>
 </Project>
 

@@ -17,12 +17,20 @@ namespace EnhancedCarTuning.Appearance.Glass
         { internal CarWindow Window; internal MeshFilter Filter; internal MeshRenderer Renderer; internal int Slot; internal Material Original, FinishMaterial; internal GlassGroup Group; }
         private static readonly ConditionalWeakTable<CarPaintItems.Item, Target> targets = new ConditionalWeakTable<CarPaintItems.Item, Target>();
         private readonly List<Surface> surfaces = new List<Surface>();
-        private readonly List<Material> materials = new List<Material>();
+        private struct DrawSurface
+        {
+            internal Surface Binding;
+            internal Mesh Mesh;
+            internal Matrix4x4 Matrix;
+            internal Bounds Bounds;
+            internal bool Finished;
+        }
+        private readonly List<DrawSurface> visible = new List<DrawSurface>();
+        private readonly List<Material> boundMaterials = new List<Material>();
         private readonly List<Material> shared = new List<Material>();
         private MaterialPropertyBlock tintProperties;
-        private Material tint;
-        private CommandBuffer drawingBuffer;
-        private Camera drawingCamera;
+        private Material tint, vinyl;
+        private MaterialPropertyBlock vinylProperties;
         private float nextScan;
         private bool failed;
         internal CarPaintItems Paint { get; private set; }
@@ -115,36 +123,34 @@ namespace EnhancedCarTuning.Appearance.Glass
             }
             var shader = GlassPrototypeAssets.Shader;
             if (!shader) return;
-            drawingBuffer = commands; drawingCamera = camera;
             try
             {
-                if (!tint) tint = new Material(shader) { name = "ECT.Glass.Tint", renderQueue = 3100 };
-                float inside = Paint.car.isContainUser() && Cam.me && Cam.me.isFirstPerson ? InteriorTintFactor : 1;
-                tint.SetFloat("_Projected", 0); tint.SetColor("_Color", new Color(Active.r, Active.g, Active.b, TintOpacity(Active.a) * inside));
-                if (HasTint) Draw(tint, true);
-                int index = 0, drawn = 0;
+                CollectSurfaces(camera);
+                if (visible.Count == 0) return;
+                if (HasTint) DrawTint(commands, shader);
+                if (!vinyl) vinyl = new Material(shader) { name = "ECT.Glass.Vinyl", renderQueue = 3101 };
+                if (vinylProperties == null) vinylProperties = new MaterialPropertyBlock();
+                vinylProperties.SetFloat("_Projected", 1);
+                var view = Paint.car.tr_view;
                 foreach (var item in Paint.items)
                 {
-                    if (!IsGlass(item) || item.spriteInfo == null || drawn >= 32) continue;
+                    if (!IsGlass(item) || item.spriteInfo == null || item.color.a <= 0) continue;
                     var texture = VinylSymmetryPatch.ResolveTexture(item.spriteInfo);
                     if (!texture) continue;
-                    drawn++;
-                    while (index >= materials.Count) materials.Add(new Material(shader) { name = "ECT.Glass.Vinyl", renderQueue = 3101 + materials.Count });
-                    var material = materials[index++];
-                    material.SetFloat("_Projected", 1); material.SetTexture("_MainTex", texture); material.SetColor("_Color", VinylColor(item.color));
-                    material.SetFloat("_Invert", item.spriteInfo.invert ? 1 : 0);
-                    Project(material, item.pos, item.getQuat, item.size_y, item.acpect, item.depth, false);
+                    vinylProperties.SetTexture("_MainTex", texture);
+                    vinylProperties.SetColor("_Color", VinylColor(item.color));
+                    vinylProperties.SetFloat("_Invert", item.spriteInfo.invert ? 1 : 0);
+                    var rotation = item.getQuat;
+                    Project(commands, view, item, item.pos, rotation, false);
                     if (!item.isSymetry) continue;
-                    var forward = item.getQuat * Vector3.forward; var up = item.getQuat * Vector3.up;
+                    var forward = rotation * Vector3.forward;
                     if (!VinylSymmetry.HasSecondSurface(item.pos, forward)) continue;
-                    while (index >= materials.Count) materials.Add(new Material(shader) { name = "ECT.Glass.Mirror", renderQueue = 3101 + materials.Count });
-                    var mirror = materials[index++]; mirror.CopyPropertiesFromMaterial(material);
-                    Project(mirror, VinylSymmetry.Reflect(item.pos), Quaternion.LookRotation(VinylSymmetry.Reflect(forward), VinylSymmetry.Reflect(up)),
-                        item.size_y, item.acpect, item.depth, !TextVinylData.IsText(item.spriteName));
+                    var reflected = Quaternion.LookRotation(VinylSymmetry.Reflect(forward),
+                        VinylSymmetry.Reflect(rotation * Vector3.up));
+                    Project(commands, view, item, VinylSymmetry.Reflect(item.pos), reflected, !TextVinylData.IsText(item.spriteName));
                 }
             }
             catch (Exception error) { failed = true; foreach (var surface in surfaces) Restore(surface, true); Plugin.Warn("Glass prototype renderer stopped: " + error); }
-            finally { drawingBuffer = null; drawingCamera = null; }
         }
         internal static float TintOpacity(float density)
         { float clear = 1 - Mathf.Clamp01(density); return 1 - clear * clear * clear; }
@@ -185,37 +191,68 @@ namespace EnhancedCarTuning.Appearance.Glass
             }
             if (release) { Object.Destroy(surface.FinishMaterial); surface.FinishMaterial = null; }
         }
-        private void Project(Material material, Vector3 position, Quaternion rotation, float size, float aspect, float depth, bool mirror)
+        private void CollectSurfaces(Camera camera)
         {
-            var view = Paint.car.tr_view;
-            var worldRotation = view.rotation * rotation;
-            material.SetMatrix("_WorldToDecal", Matrix4x4.TRS(view.TransformPoint(position), worldRotation, Vector3.one).inverse);
-            material.SetVector("_DecalSize", new Vector4(Mathf.Max(.001f, size * 2 * aspect), Mathf.Max(.001f, size * 2), Mathf.Max(.001f, depth), mirror ? -1 : 1));
-            material.SetVector("_DecalForward", worldRotation * Vector3.forward);
-            Draw(material);
-        }
-        private void Draw(Material material, bool nativeOnly = false)
-        {
+            visible.Clear();
             foreach (var surface in surfaces)
             {
-                if (!surface.Window || !surface.Renderer || !surface.Filter || !surface.Filter.sharedMesh ||
-                    !surface.Renderer.enabled || !surface.Renderer.gameObject.activeInHierarchy || surface.Slot >= surface.Filter.sharedMesh.subMeshCount) continue;
-                if (surface.Window.state == CarWindow.State.Destroed || !nativeOnly && GlassGroupPaint.IsLamp(surface.Group)) continue;
-                if ((drawingCamera.cullingMask & (1 << surface.Renderer.gameObject.layer)) == 0) continue;
-                var bound = surface.Renderer.sharedMaterials;
-                if (surface.Slot >= bound.Length) continue;
-                if (nativeOnly && surface.FinishMaterial && bound[surface.Slot] == surface.FinishMaterial) continue;
-                if (nativeOnly)
-                {
-                    var color = Effective(surface.Group).Tint;
-                    if (color.a <= .001f) continue;
-                    float inside = Paint.car.isContainUser() && Cam.me && Cam.me.isFirstPerson ? InteriorTintFactor : 1;
-                    if (tintProperties == null) tintProperties = new MaterialPropertyBlock();
-                    tintProperties.SetColor("_Color", new Color(color.r, color.g, color.b, TintOpacity(color.a) * inside));
-                    drawingBuffer.DrawMesh(surface.Filter.sharedMesh, surface.Filter.transform.localToWorldMatrix, material, surface.Slot, 0, tintProperties);
-                }
-                else drawingBuffer.DrawMesh(surface.Filter.sharedMesh, surface.Filter.transform.localToWorldMatrix, material, surface.Slot, 0);
+                if (!surface.Window || !surface.Renderer || !surface.Filter || !surface.Renderer.enabled ||
+                    !surface.Renderer.gameObject.activeInHierarchy || surface.Window.state == CarWindow.State.Destroed ||
+                    (camera.cullingMask & (1 << surface.Renderer.gameObject.layer)) == 0) continue;
+                var mesh = surface.Filter.sharedMesh;
+                if (!mesh || surface.Slot >= mesh.subMeshCount) continue;
+                surface.Renderer.GetSharedMaterials(boundMaterials);
+                if (surface.Slot >= boundMaterials.Count) continue;
+                visible.Add(new DrawSurface { Binding = surface, Mesh = mesh,
+                    Matrix = surface.Filter.transform.localToWorldMatrix, Bounds = surface.Renderer.bounds,
+                    Finished = surface.FinishMaterial && boundMaterials[surface.Slot] == surface.FinishMaterial });
             }
+            boundMaterials.Clear();
+        }
+
+        private void DrawTint(CommandBuffer commands, Shader shader)
+        {
+            if (!tint) tint = new Material(shader) { name = "ECT.Glass.Tint", renderQueue = 3100 };
+            if (tintProperties == null) tintProperties = new MaterialPropertyBlock();
+            float inside = Paint.car.isContainUser() && Cam.me && Cam.me.isFirstPerson ? InteriorTintFactor : 1;
+            foreach (var surface in visible)
+            {
+                if (surface.Finished) continue;
+                var color = Effective(surface.Binding.Group).Tint;
+                if (color.a <= .001f) continue;
+                tintProperties.SetColor("_Color", new Color(color.r, color.g, color.b, TintOpacity(color.a) * inside));
+                commands.DrawMesh(surface.Mesh, surface.Matrix, tint, surface.Binding.Slot, 0, tintProperties);
+            }
+        }
+
+        private void Project(CommandBuffer commands, Transform view, CarPaintItems.Item item,
+            Vector3 position, Quaternion rotation, bool mirror)
+        {
+            var worldRotation = view.rotation * rotation;
+            var worldToDecal = Matrix4x4.TRS(view.TransformPoint(position), worldRotation, Vector3.one).inverse;
+            var size = new Vector4(Mathf.Max(.001f, item.size_y * 2 * item.acpect),
+                Mathf.Max(.001f, item.size_y * 2), Mathf.Max(.001f, item.depth), mirror ? -1 : 1);
+            vinylProperties.SetMatrix("_WorldToDecal", worldToDecal);
+            vinylProperties.SetVector("_DecalSize", size);
+            vinylProperties.SetVector("_DecalForward", worldRotation * Vector3.forward);
+            foreach (var surface in visible)
+            {
+                if (GlassGroupPaint.IsLamp(surface.Binding.Group) || !Intersects(surface.Bounds, worldToDecal, size)) continue;
+                commands.DrawMesh(surface.Mesh, surface.Matrix, vinyl, surface.Binding.Slot, 0, vinylProperties);
+            }
+        }
+
+        private static bool Intersects(Bounds world, Matrix4x4 matrix, Vector4 size)
+        {
+            var center = matrix.MultiplyPoint3x4(world.center);
+            var extent = world.extents;
+            float x = Mathf.Abs(matrix.m00) * extent.x + Mathf.Abs(matrix.m01) * extent.y + Mathf.Abs(matrix.m02) * extent.z;
+            float y = Mathf.Abs(matrix.m10) * extent.x + Mathf.Abs(matrix.m11) * extent.y + Mathf.Abs(matrix.m12) * extent.z;
+            float z = Mathf.Abs(matrix.m20) * extent.x + Mathf.Abs(matrix.m21) * extent.y + Mathf.Abs(matrix.m22) * extent.z;
+            const float margin = .002f;
+            return Mathf.Abs(center.x) <= x + size.x * .5f + margin &&
+                Mathf.Abs(center.y) <= y + size.y * .5f + margin &&
+                center.z + z >= -1 - margin && center.z - z <= size.z + margin;
         }
         internal void Place(CarPaintItems.Item item, int side)
         {
@@ -254,6 +291,12 @@ namespace EnhancedCarTuning.Appearance.Glass
         private void OnDisable() { GlassOverlayRenderer.Unregister(this); Reset(); Release(); }
         private void OnDestroy() { GlassOverlayRenderer.Unregister(this); Release(); }
         private void Release()
-        { foreach (var surface in surfaces) Restore(surface, true); if (tint) Object.Destroy(tint); tint = null; foreach (var material in materials) if (material) Object.Destroy(material); materials.Clear(); }
+        {
+            foreach (var surface in surfaces) Restore(surface, true);
+            if (tint) Object.Destroy(tint);
+            if (vinyl) Object.Destroy(vinyl);
+            tint = vinyl = null;
+            visible.Clear();
+        }
     }
 }

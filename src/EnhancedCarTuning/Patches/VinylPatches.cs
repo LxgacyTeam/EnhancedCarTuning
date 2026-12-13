@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Reflection.Emit;
 using EnhancedCarTuning.Appearance.Vinyls;
 using EnhancedCarTuning.Appearance.Body;
+using EnhancedCarTuning.Appearance.Glass;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -110,19 +111,23 @@ namespace EnhancedCarTuning.Patches
             if (changed != 4) throw new InvalidOperationException("Unexpected CarPaintItems.DrawAll: expected four vinyl call sites, got " + changed);
         }
         internal static bool PrepareTexture(CarPaintItems paint) => VinylRenderTextures.Ensure(paint);
-        internal static Texture ResolveTexture(CarPaintSprites.SpriteInfo info) => TextVinylData.IsText(info.texutreName)
-            ? TextVinylTextures.Texture(info.texutreName) : info.texture;
+        internal static Texture ResolveTexture(CarPaintSprites.SpriteInfo info)
+        {
+            if (SvgVinylCatalog.Owns(info)) return SvgVinylCatalog.Texture(info);
+            return TextVinylData.IsText(info.texutreName) ? TextVinylTextures.Texture(info.texutreName) : info.texture;
+        }
         internal static bool AllLoaded(CarPaintItems paint)
         {
             bool loaded = true;
             foreach (var item in paint.items)
-                if (item.spriteInfo != null && !(TextVinylData.IsText(item.spriteName) ?
+                if (item.spriteInfo != null && !SvgVinylCatalog.Owns(item.spriteInfo) && !(TextVinylData.IsText(item.spriteName) ?
                     ResolveTexture(item.spriteInfo) != null : item.spriteInfo.isLoaded())) loaded = false;
             return loaded;
         }
         internal static void DrawLayer(CarPaintItems __instance, CarPaintItems.Item item, CommandBuffer buf, Camera cam,
             MeshLoadFromResources[] arr, Material carMat, Material mat)
         {
+            if (GlassPrototypeState.IsGlass(item) || SvgVinylXml.IsReference(item.spriteName) && !mat.mainTexture) return;
             DrawGeometry(__instance, item, buf, cam, arr, carMat, mat);
             if (!item.isSymetry || item.spriteInfo == null || item.spriteInfo.type == CarPaintSprites.TypeVinil.FillCollor) return;
             var view = __instance.car.tr_view;
