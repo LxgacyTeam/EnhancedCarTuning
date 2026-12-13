@@ -33,6 +33,8 @@ namespace EnhancedCarTuning.Appearance.UI
                 categoryTemplate=(RectTransform)existing;
                 using(var categoryFactory=new NativeMenuFactory(garage,existing.GetComponent<MenuButtonGroup>()))
                     entry=categoryFactory.Button("ECT.PlatePaintEntry",colors,"НОМЕР","",action:OpenPicker);
+                var inheritedIcon = entry.transform.Find("Image");
+                if (inheritedIcon) inheritedIcon.gameObject.SetActive(false);
                 entry.isStaickPos=true;
                 sampleRoot=(RectTransform)entry.transform.Find("ECT.GlassSamples");
                 categorySamples=sampleRoot.GetComponentsInChildren<Image>(true);

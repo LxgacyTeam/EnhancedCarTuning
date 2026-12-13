@@ -67,7 +67,7 @@ namespace EnhancedCarTuning.Appearance.Glass
                 }
             }
             var items = node.SelectSingleNode("Items");
-            if (items == null || items.ChildNodes.Count > 32) return false;
+            if (items == null) return false;
             foreach (XmlNode child in items.ChildNodes)
             {
                 if (!(child is XmlElement item) || item.Name != "Item") return false;

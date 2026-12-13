@@ -41,7 +41,7 @@ namespace EnhancedCarTuning.Appearance.Parts
             else if(Has(n,"Karkas")||Has(n,"HAM_Bamper"))part=BodyElement.Cage;
             else if(Has(n,"_Kengurin")||Token(n,"_Bam")||Has(n,"GMC_Bamper"))part=BodyElement.Bullbar;
             else if(Has(n,"_Hood_Top")||Has(n,"_Win_Top"))part=BodyElement.Sunroof;
-            else if(Has(n,"_Roof"))part=BodyElement.Roof;
+            else if(Has(n,"_Roof")||string.Equals(n,"GazelCanopy",StringComparison.Ordinal))part=BodyElement.Roof;
             else if(Has(n,"_Grill")||Has(n,"_Grid")||Simple(n,"Grill")||Simple(n,"Grid"))part=BodyElement.Grille;
             else if(Simple(n,"Hood"))part=BodyElement.Hood;
             else if(Token(n,"GMC_Door"))part=BodyElement.SideDoor;

@@ -31,7 +31,7 @@ namespace EnhancedCarTuning.UI
             staging.transform.SetParent(garage.transform, false);
         }
 
-        internal Sprite Sprite(string name) => sprites.FirstOrDefault(s => s && s.name == name);
+        internal Sprite Sprite(string name) => string.IsNullOrEmpty(name) ? null : sprites.FirstOrDefault(s => s && s.name == name);
 
         internal MenuButtonGroup Button(string name, Transform parent, string label, string icon, RectTransform content = null, Action action = null)
         {

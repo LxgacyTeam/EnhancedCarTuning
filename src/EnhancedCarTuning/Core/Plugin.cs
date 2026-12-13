@@ -1,4 +1,4 @@
-﻿using EnhancedCarTuning.TuneUp.Engine;
+using EnhancedCarTuning.TuneUp.Engine;
 using BepInEx;
 using BepInEx.Bootstrap;
 using EnhancedCarTuning.Configuration;
@@ -13,7 +13,7 @@ using EnhancedCarTuning.Appearance.Police;
 
 namespace EnhancedCarTuning
 {
-    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.0")]
+    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.5")]
     [BepInDependency("com.bigcitylegacy.baseplugin", "1.4.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -39,9 +39,14 @@ namespace EnhancedCarTuning
             {
                 TuningGraphicsSettings.Register();
                 PatchInstaller.Install(harmony);
+                if (!NetManager.isServer && !NetManagerTools.isCommandLineArgHaveServerStr())
+                {
+                    try { System.IO.Directory.CreateDirectory(SvgVinylCatalog.Folder); }
+                    catch (System.Exception error) { Warn("Cannot create the SVG folder: " + error.Message); }
+                }
                 if (!NetManager.isServer) Camera.onPreCull += Appearance.Plates.PlateState.PreparePreview;
                 if (!NetManager.isServer) gameObject.AddComponent<Appearance.Plates.PlateDebugMenu>().Initialize(Config);
-                Logger.LogInfo("EnhancedCarTuning loaded: TUNE-UP, wheels, body-part paint, text vinyls, license plates, symmetry and synchronized police equipment.");
+                Logger.LogInfo("EnhancedCarTuning loaded: TUNE-UP, wheels, body-part paint, SVG and text vinyls, license plates, symmetry and synchronized police equipment.");
                 if (NetManager.isServer || NetManagerTools.isCommandLineArgHaveServerStr())
                     LegacyServerConsole.LogAfterConsoleInit(
                         "EnhancedCarTuning started; vehicle tuning synchronization is active on this server.", LogType.Log);
@@ -54,11 +59,12 @@ namespace EnhancedCarTuning
         }
 
         internal static void Warn(string message) { if (instance) instance.Logger.LogWarning(message); }
+        internal static void LogInfo(string message) { if (instance) instance.Logger.LogInfo(message); }
         private float nextCacheTrim;
         private void Update()
         {
             if (Time.unscaledTime < nextCacheTrim) return;
-            nextCacheTrim = Time.unscaledTime + 10; TextVinylTextures.Trim(); VinylRenderTextures.Trim();
+            nextCacheTrim = Time.unscaledTime + 10; TextVinylTextures.Trim(); VinylRenderTextures.Trim(); SvgVinylCatalog.Trim();
         }
 
         private void OnDestroy()

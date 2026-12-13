@@ -70,7 +70,7 @@ namespace EnhancedCarTuning.Appearance.UI
                 }
                 foreach(var part in BodyElementNames.Specials)
                 {
-                    var p=part;var button=Button(factory,"ECT.Other."+part,left,BodyElementNames.Label(part),()=>{session.Toggle(p);Refresh();});
+                    var p=part;var button=Button(factory,"ECT.Other."+part,left,session.State.Label(part),()=>{session.Toggle(p);Refresh();});
                     Prepare(button,TextAnchor.MiddleRight);rows.Add(new Row{Part=part,Button=button});AddToggleArrow(button);
                 }
                 if(police!=null)
@@ -124,7 +124,7 @@ namespace EnhancedCarTuning.Appearance.UI
                 bool available=(mask&(1<<(int)row.Part))!=0;row.Button.gameObject.SetActive(available);if(!available)continue;
                 bool enabled=session.State.IsVisible(row.Part);row.Button.nowButtonDissabe=!session.CanEdit;
                 if(row.Check){Place((RectTransform)row.Button.transform,12,106+visible++*108,388,100);row.Check.text=enabled?"☑":"☐";row.Marker.gameObject.SetActive(enabled);}
-                else{NativeMenuFactory.SetLabel(row.Button,BodyElementNames.Label(row.Part)+"\n"+(enabled?"YES":"NO"));leftRows.Add(row.Button);}
+                else{NativeMenuFactory.SetLabel(row.Button,session.State.Label(row.Part)+"\n"+(enabled?"YES":"NO"));leftRows.Add(row.Button);}
             }
             if(policeButton){policeButton.gameObject.SetActive(police.State.Supported);policeButton.nowButtonDissabe=!police.CanEdit;NativeMenuFactory.SetLabel(policeButton,"POLICE\n"+(police.State.Active?"YES":"NO"));if(police.State.Supported)leftRows.Insert(showPlates?2:1,policeButton);}
             bool showBed=session.State.Beds.Length>1;bed.gameObject.SetActive(showBed);bed.nowButtonDissabe=!session.CanEdit;if(showBed){bedValue.text=session.State.CurrentBed==0?ECTLocalization.T("НЕТ"):session.State.CurrentBed.ToString();leftRows.Add(bed);}
