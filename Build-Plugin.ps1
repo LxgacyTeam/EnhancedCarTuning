@@ -11,7 +11,6 @@ foreach($target in $(if($Platform -eq 'Both'){@('Windows','Linux')}else{@($Platf
     New-Item -ItemType Directory -Force -Path $destination | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot "src/EnhancedCarTuning/bin/Release/$target/EnhancedCarTuning.dll") -Destination $destination -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot "src/EnhancedCarTuning.Resources/bin/Release/$target/EnhancedCarTuning.Resources.dll") -Destination $destination -Force
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README_PLATES_RU.txt') -Destination $package -Force
     Compress-Archive -Path (Join-Path $package '*') -DestinationPath (Join-Path $PSScriptRoot ("dist/EnhancedCarTuning-"+$target.ToLowerInvariant()+'.zip')) -Force
     Write-Output "Built: $package"
 }
