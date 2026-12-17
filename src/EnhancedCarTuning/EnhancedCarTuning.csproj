@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>EnhancedCarTuning</AssemblyName>
     <RootNamespace>EnhancedCarTuning</RootNamespace>
-    <Version>1.2.5</Version>
+    <Version>1.2.0</Version>
     <Authors>LxgacyTeam</Authors>
     <OutputPath>bin\$(Configuration)\$(ResourcesPlatform)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -25,9 +25,11 @@
   </PropertyGroup>
 	
   <ItemGroup>
+    <ProjectReference Include="../../../RuntimeGizmos/RuntimeGizmos.csproj" />
     <PackageReference Include="Svg" Version="3.4.8" />
-    <PackageReference Include="ExCSS" Version="4.2.3" ExcludeAssets="all" />
-    <ProjectReference Include="..\..\vendor\ExCSS\ExCSS.Framework.csproj" />
+    <!-- Resolve SVG.NET at build time, then ship the CLR 4 asset for Mono players without netstandard.dll. -->
+    <PackageReference Include="ExCSS" Version="4.2.3" GeneratePathProperty="true" ExcludeAssets="runtime" />
+    <None Include="$(PkgExCSS)/lib/net48/ExCSS.dll" Link="ExCSS.dll" CopyToOutputDirectory="Always" />
     <ProjectReference Include="..\EnhancedCarTuning.Resources\EnhancedCarTuning.Resources.csproj" />
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
     <Reference Include="System.Drawing" />
@@ -64,7 +66,7 @@
       <PluginOutputDir Condition="'$(PluginOutputDir)' == ''">$(GameDir)/BepInEx/plugins/EnhancedCarTuning</PluginOutputDir>
     </PropertyGroup>
     <ItemGroup>
-      <PluginFile Include="$(TargetPath);$(ResourcesDll)" />
+      <PluginFile Include="$(TargetPath);$(ResourcesDll);$(TargetDir)RuntimeGizmos.dll" />
       <PluginFile Include="$(TargetDir)Svg.dll;$(TargetDir)ExCSS.dll;$(TargetDir)System.Buffers.dll;$(TargetDir)System.Memory.dll;$(TargetDir)System.Numerics.Vectors.dll;$(TargetDir)System.Runtime.CompilerServices.Unsafe.dll" />
       <PluginLicense Include="$(MSBuildProjectDirectory)/../../docs/THIRD-PARTY-NOTICES/*" />
     </ItemGroup>

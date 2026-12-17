@@ -73,13 +73,13 @@ namespace EnhancedCarTuning.Appearance.Plates
         private void Open()
         {
             var car=SelectedCar();if(!car){Plugin.Warn("Plate DEBUG: select a car in the garage or its vehicle preview first.");return;}
-            state=PlateState.Ensure(car);before=state.Model.Clone();draft=before.Clone();appearance=state.Active.Clone();parents=state.ParentPaths();if(!draft.Configured){draft.Configured=true;draft.mounts=new[]{state.Fallback("front"),state.Fallback("rear")};}side=0;filter="";parentPage=0;
+            state=PlateState.Ensure(car);before=state.Model.Clone();draft=before.Clone();appearance=state.Active.Clone();parents=state.ParentPaths();side=0;filter="";parentPage=0;
             // Start from the visible format, including a player's square override.
             // Moving it must never silently replace it with the model's long default.
             if(appearance.Front.Shape>=0)draft.front.shape=appearance.Front.Shape;
             if(appearance.Rear.Shape>=0)draft.rear.shape=appearance.Rear.Shape;
             window=new LegacyUIWindow("ECT DEBUG · Номерные знаки",new Rect(300,120,680,832),new LegacyUIWindowOptions { ShowCloseButton=true,ClampToScreen=true });
-            open=true;current=this;status="Настройка модели: "+draft.id+" · в DEBUG показаны оба номера";SyncFields();Preview();
+            open=true;current=this;status="Настройка модели: "+draft.id+" · в DEBUG показаны заданные номера";SyncFields();Preview();
         }
         private void SyncFields()
         { var c=side==0?draft.front:draft.rear;for(int i=0;i<7;i++)fields[i]=(i<3?c.offset[i]:i<6?c.angles[i-3]:c.scale).ToString("0.####",CultureInfo.InvariantCulture); }
@@ -167,14 +167,19 @@ namespace EnhancedCarTuning.Appearance.Plates
             }
             if(LegacyUI.Button(new Rect(0,412,w,30),"Формат по умолчанию: "+(calibration.shape==0?"Длинный":"Квадратный"))){calibration.shape=1-calibration.shape;changed=true;}
             var mount=draft.mounts.FirstOrDefault(m=>m.side==sideName);string binding=mount?.parentPath??"";
-            LegacyUI.Label(new Rect(0,451,w,26),"Деталь: "+(binding.Length==0?"Корень модели":binding));
+            if (mount == null)
+            {
+                if (LegacyUI.Button(new Rect(0,451,w,26),"Добавить крепление в корне модели"))
+                { state.Reparent(draft,sideName,""); changed=true; }
+            }
+            else LegacyUI.Label(new Rect(0,451,w,26),"Деталь: "+(binding.Length==0?"Корень модели":binding));
             GUI.SetNextControlName("ECT.PlateDebug.Filter");
             string query=LegacyUI.TextField(new Rect(0,480,w,28),filter);if(query!=filter){filter=query;parentPage=0;}
             var matches=parents.Where(p=>p.IndexOf(filter,StringComparison.OrdinalIgnoreCase)>=0).ToArray();int pages=Math.Max(1,(matches.Length+3)/4);parentPage=Mathf.Clamp(parentPage,0,pages-1);
             for(int i=0;i<4;i++)
             {
                 int index=parentPage*4+i;if(index>=matches.Length)break;string path=matches[index];
-                if(LegacyUI.TabButton(new Rect(0,515+i*30,w,28),path.Length==0?"Корень модели":path,path==binding))
+                if(LegacyUI.TabButton(new Rect(0,515+i*30,w,28),path.Length==0?"Корень модели":path,mount!=null&&path==binding))
                 {state.Reparent(draft,sideName,path);changed=true;}
             }
             if(LegacyUI.Button(new Rect(0,640,80,28),"◀"))parentPage=Math.Max(0,parentPage-1);

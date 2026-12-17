@@ -12,10 +12,17 @@ namespace EnhancedCarTuning.Appearance.Plates
     {
         public string side,parentPath,sourcePath;
         public float[] position,rotation,scale,carPosition,carRotation,carScale;
+        [JsonIgnore] internal Transform RigMarker;
+        internal Vector3 LocalPosition => PlateDefaults.V(string.IsNullOrEmpty(parentPath) ? carPosition : position, Vector3.zero);
+        internal Quaternion LocalRotation => PlateDefaults.Q(string.IsNullOrEmpty(parentPath) ? carRotation : rotation);
+        internal Vector3 LocalScale => PlateDefaults.V(string.IsNullOrEmpty(parentPath) ? carScale : scale, Vector3.one);
+        internal Matrix4x4 Pose => Matrix4x4.TRS(LocalPosition, LocalRotation, LocalScale);
+        internal Matrix4x4 CarPose => Matrix4x4.TRS(PlateDefaults.V(carPosition, Vector3.zero),
+            PlateDefaults.Q(carRotation), PlateDefaults.V(carScale, Vector3.one));
         private static float[] Copy(float[] value)=>value==null?null:(float[])value.Clone();
-        public PlateMount Clone()=>new PlateMount {side=side,parentPath=parentPath,sourcePath=sourcePath,position=Copy(position),rotation=Copy(rotation),scale=Copy(scale),carPosition=Copy(carPosition),carRotation=Copy(carRotation),carScale=Copy(carScale)};
+        public PlateMount Clone()=>new PlateMount {side=side,parentPath=parentPath,sourcePath=sourcePath,position=Copy(position),rotation=Copy(rotation),scale=Copy(scale),carPosition=Copy(carPosition),carRotation=Copy(carRotation),carScale=Copy(carScale),RigMarker=RigMarker};
         private static bool Same(float[] a,float[] b)=>ReferenceEquals(a,b)||a!=null&&b!=null&&a.SequenceEqual(b);
-        internal bool SamePose(PlateMount other)=>other!=null&&side==other.side&&parentPath==other.parentPath&&sourcePath==other.sourcePath&&Same(position,other.position)&&Same(rotation,other.rotation)&&Same(scale,other.scale)&&Same(carPosition,other.carPosition)&&Same(carRotation,other.carRotation)&&Same(carScale,other.carScale);
+        internal bool SamePose(PlateMount other)=>other!=null&&RigMarker==other.RigMarker&&side==other.side&&parentPath==other.parentPath&&sourcePath==other.sourcePath&&Same(position,other.position)&&Same(rotation,other.rotation)&&Same(scale,other.scale)&&Same(carPosition,other.carPosition)&&Same(carRotation,other.carRotation)&&Same(carScale,other.carScale);
     }
     [Serializable] public sealed class PlateCalibration
     {
@@ -31,10 +38,9 @@ namespace EnhancedCarTuning.Appearance.Plates
     {
         public string id;
         [JsonIgnore] internal bool Configured=true;
-        [JsonIgnore] internal bool AllowBoundsFallback;
         public PlateMount[] mounts=new PlateMount[0];
         public PlateCalibration front=new PlateCalibration(),rear=new PlateCalibration();
-        public PlateModel Clone() => new PlateModel {id=id,Configured=Configured,AllowBoundsFallback=AllowBoundsFallback,mounts=mounts.Select(m=>m.Clone()).ToArray(),front=front.Clone(),rear=rear.Clone()};
+        public PlateModel Clone() => new PlateModel {id=id,Configured=Configured,mounts=mounts.Select(m=>m.Clone()).ToArray(),front=front.Clone(),rear=rear.Clone()};
     }
     [Serializable] public sealed class PlateDefaultsFile
     { public int schemaVersion=1; public List<PlateModel> cars=new List<PlateModel>(); }
@@ -55,7 +61,7 @@ namespace EnhancedCarTuning.Appearance.Plates
                 if(model==null || string.IsNullOrEmpty(model.id) || !ids.Add(model.id) || model.front==null || model.rear==null || !model.front.Valid || !model.rear.Valid || model.mounts==null || model.mounts.Length>8)
                     throw new InvalidDataException("Invalid plate model defaults.");
                 foreach(var m in model.mounts)
-                    if(m==null || (m.side!="front"&&m.side!="rear") || !ArrayValid(m.carPosition,3) || !ArrayValid(m.carRotation,4) || !ArrayValid(m.position,3) || !ArrayValid(m.rotation,4) || !ArrayValid(m.scale,3))
+                    if(m==null || (m.side!="front"&&m.side!="rear") || !ArrayValid(m.carPosition,3) || !ArrayValid(m.carRotation,4) || !ArrayValid(m.position,3) || !ArrayValid(m.rotation,4) || !ArrayValid(m.scale,3) || (m.carScale!=null&&!ArrayValid(m.carScale,3)))
                         throw new InvalidDataException("Invalid plate mount.");
             }
             return file;
@@ -74,14 +80,17 @@ namespace EnhancedCarTuning.Appearance.Plates
             Load();string id=Core.CarIdentity.Name(car);
             var model=current.cars.FirstOrDefault(c=>c.id.Equals(id,StringComparison.OrdinalIgnoreCase));
             if(model==null&&id.Equals("Subaru",StringComparison.OrdinalIgnoreCase))model=current.cars.FirstOrDefault(c=>c.id.Equals("Impreza",StringComparison.OrdinalIgnoreCase));
-            if(model!=null) { var copy=model.Clone();copy.id=id;copy.AllowBoundsFallback=true;return copy; }
+            if(model!=null) { var copy=model.Clone();copy.id=id;return copy; }
             var rig=PlateRig.Read(car,id);return rig ?? new PlateModel { id=id,Configured=false };
         }
         internal static void SaveModel(PlateModel model)
         {
             Load(); if(readOnly) throw new InvalidOperationException("Correct or move the invalid plate-defaults.json and restart the game before saving.");
             var next=Parse(JsonConvert.SerializeObject(current));
-            next.cars.RemoveAll(c=>c.id.Equals(model.id,StringComparison.OrdinalIgnoreCase)); next.cars.Add(model.Clone());
+            next.cars.RemoveAll(c=>c.id.Equals(model.id,StringComparison.OrdinalIgnoreCase));
+            var saved = model.Clone();
+            foreach (var mount in saved.mounts) mount.RigMarker = null;
+            next.cars.Add(saved);
             next.cars=next.cars.OrderBy(c=>c.id,StringComparer.Ordinal).ToList();
             string json=JsonConvert.SerializeObject(next,Formatting.Indented); Parse(json);
             Directory.CreateDirectory(Path.GetDirectoryName(ConfigPath)); string temp=ConfigPath+".tmp"; File.WriteAllText(temp,json);

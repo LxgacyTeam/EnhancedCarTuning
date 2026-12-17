@@ -30,7 +30,7 @@ namespace EnhancedCarTuning.Appearance.Vinyls
         private static readonly List<Entry> rendered = new List<Entry>();
         private static readonly List<Entry> previews = new List<Entry>();
         private static List<Entry> files;
-        internal static string Folder => Path.Combine(Paths.GameRootPath, "BigCityLegacy", "Vinyls", "SVG");
+        internal static string Folder => Path.Combine(Paths.GameRootPath, "BigCityLegacy", "svg_vinyls");
 
         internal static IReadOnlyList<Entry> Refresh()
         {

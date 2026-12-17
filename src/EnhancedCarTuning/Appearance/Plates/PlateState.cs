@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,182 +10,319 @@ namespace EnhancedCarTuning.Appearance.Plates
     {
         internal CarControl Car { get; private set; }
         internal PlateModel Model { get; private set; }
-        internal PlateSettings Active { get; private set; }=new PlateSettings();
-        internal PlateSettings Committed { get; private set; }=new PlateSettings();
+        internal PlateSettings Active { get; private set; } = new PlateSettings();
+        internal PlateSettings Committed { get; private set; } = new PlateSettings();
         internal bool SerializePreview;
-        internal bool Supported => Model!=null && Model.Configured;
-        private readonly List<PlateDisplay> plates=new List<PlateDisplay>();
-        private readonly Dictionary<Renderer,bool> stockRenderers=new Dictionary<Renderer,bool>();
-        private readonly Dictionary<MeshFilter,StockMask> masks=new Dictionary<MeshFilter,StockMask>();
-        private readonly HashSet<int> inspected=new HashSet<int>();
-        private float nextScan,nextRefresh,retryAt;private bool failed,refreshing,bindingsDirty=true;private string modelIdentity;
-        internal PlateDisplay DisplayFor(string side)=>plates.FirstOrDefault(p=>p&&p.Mount.side==side);
+        internal bool Supported => Model != null && Model.Configured && Model.mounts.Length > 0;
+        private readonly List<PlateDisplay> plates = new List<PlateDisplay>();
+        private readonly Dictionary<Renderer, bool> stockRenderers = new Dictionary<Renderer, bool>();
+        private readonly Dictionary<string, Matrix4x4> rigPreviews = new Dictionary<string, Matrix4x4>();
+        private float nextRefresh, retryAt;
+        private bool failed, refreshing, bindingsDirty = true;
+        private string modelIdentity;
+
+        private Transform View => Car.tr_view ? Car.tr_view : Car.transform;
+        internal PlateDisplay DisplayFor(string side) => plates.FirstOrDefault(plate => plate && plate.Mount.side == side);
+
         internal static PlateState Ensure(CarControl car)
         {
-            if(!car)return null;
-            var state=car.GetComponent<PlateState>()??car.gameObject.AddComponent<PlateState>();
-            if(!state.Car) { state.Car=car;state.modelIdentity=Core.CarIdentity.Name(car);state.Model=PlateDefaults.For(car); }
+            if (!car) return null;
+            var state = car.GetComponent<PlateState>() ?? car.gameObject.AddComponent<PlateState>();
+            if (!state.Car)
+            {
+                state.Car = car;
+                state.modelIdentity = Core.CarIdentity.Name(car);
+                state.Model = PlateDefaults.For(car);
+            }
             state.RefreshNow();
             return state;
         }
-        internal void Preview(PlateSettings value) { Active=value.Clone();nextRefresh=0;RefreshNow(); }
-        internal void Commit(PlateSettings value) { Preview(value);Committed=value.Clone(); }
+
+        internal void Preview(PlateSettings value) { Active = value.Clone(); nextRefresh = 0; RefreshNow(); }
+        internal void Commit(PlateSettings value) { Preview(value); Committed = value.Clone(); }
+
         internal void SetModel(PlateModel model)
         {
-            var next=model.Clone();bool mountsChanged=Model==null||Model.mounts.Length!=next.mounts.Length;
-            if(!mountsChanged)for(int i=0;i<next.mounts.Length;i++)if(!Model.mounts[i].SamePose(next.mounts[i])){mountsChanged=true;break;}
-            Model=next;nextRefresh=0;failed=false;
-            if(mountsChanged)
-            {
-                for(int i=plates.Count-1;i>=0;i--)
-                {
-                    var plate=plates[i];if(!plate){plates.RemoveAt(i);continue;}
-                    var mount=next.mounts.FirstOrDefault(m=>m.side==plate.Mount.side&&m.sourcePath==plate.Mount.sourcePath);
-                    if(mount==null&&next.AllowBoundsFallback&&!next.mounts.Any(m=>m.side==plate.Mount.side)&&Car.bounds.size.z>=.1f)mount=Fallback(plate.Mount.side);
-                    if(mount==null||mount.sourcePath!=plate.Mount.sourcePath){plate.gameObject.SetActive(false);ObjectTools.Destroy(plate.gameObject);plates.RemoveAt(i);continue;}
-                    if(!plate.Mount.SamePose(mount))plate.BindMount(this,mount);
-                }
-                inspected.Clear();nextScan=0;
-            }
+            var next = model.Clone();
+            if (Model == null || Model.Configured != next.Configured || Model.mounts.Length != next.mounts.Length ||
+                Model.mounts.Where((mount, index) => !mount.SamePose(next.mounts[index])).Any())
+                bindingsDirty = true;
+            Model = next;
+            nextRefresh = 0;
+            failed = false;
             RefreshNow();
         }
-        internal PlateMount Fallback(string side)
+
+        private Transform ResolvePath(string path)
         {
-            var b=Car.bounds; var p=new Vector3(b.center.x,b.center.y-.12f,side=="front"?b.max.z+.012f:b.min.z-.012f);var q=Quaternion.Euler(0,side=="front"?0:180,0);
-            return new PlateMount { side=side,parentPath="",sourcePath="",position=new[]{p.x,p.y,p.z},rotation=new[]{q.x,q.y,q.z,q.w},scale=new[]{1f,1f,1f},carPosition=new[]{p.x,p.y,p.z},carRotation=new[]{q.x,q.y,q.z,q.w},carScale=new[]{1f,1f,1f} };
+            if (string.IsNullOrEmpty(path)) return null;
+            var target = Car.transform.Find(path);
+            return target ? target : View.Find(path);
         }
-        private void CreateMissingPlates()
+
+        internal Transform FindSourceParent(string path) => string.IsNullOrEmpty(path) ? View : ResolvePath(path);
+
+        internal static Transform[] GetUnboundDisplays(CarControl car)
         {
-            for(int i=plates.Count-1;i>=0;i--)
-                if(!plates[i]||!plates[i].IsInitialized){if(plates[i])ObjectTools.Destroy(plates[i].gameObject);plates.RemoveAt(i);}
-            foreach(string side in new[]{"front","rear"})
+            var state = Ensure(car);
+            if (!state) return Array.Empty<Transform>();
+            var markers = car.GetComponentsInChildren<Transform>(true);
+            return state.plates.Where(plate => plate && !plate.Mount.RigMarker &&
+                !markers.Any(marker => MarkerSide(marker) == plate.Mount.side)).Select(plate => plate.transform).ToArray();
+        }
+
+        private static string MarkerSide(Transform target)
+        {
+            if (target.name == "LCTK.Plate.Front.0" || target.name == "LCTK.Plate.Front.1") return "front";
+            if (target.name == "LCTK.Plate.Rear.0" || target.name == "LCTK.Plate.Rear.1") return "rear";
+            return null;
+        }
+
+        internal static void SetRigPreview(CarControl car, Transform target, Matrix4x4? delta)
+        {
+            var state = car.GetComponent<PlateState>();
+            if (!state || !target || state.Model == null) return;
+            var exact = state.plates.FirstOrDefault(plate => plate &&
+                (plate.transform == target || plate.Mount.RigMarker == target));
+            string side = MarkerSide(target);
+            foreach (var plate in state.plates)
             {
-                var mounts=Model.mounts.Where(m=>m.side==side).ToArray();
-                if(mounts.Length==0){if(!Model.AllowBoundsFallback||Car.bounds.size.z<.1f)continue;mounts=new[]{Fallback(side)};}
-                foreach(var mount in mounts)
-                {
-                    if(plates.Any(p=>p.Mount.side==side&&p.Mount.sourcePath==mount.sourcePath))continue;
-                    var plate=new GameObject("ECT_"+side+"_plate").AddComponent<PlateDisplay>();plates.Add(plate);plate.Initialize(this,mount);nextScan=0;
-                }
+                if (!plate || !plate.IsInitialized ||
+                    (exact ? exact != plate : side == null || plate.Mount.side != side)) continue;
+                string key = PreviewKey(plate.Mount);
+                if (delta.HasValue) state.rigPreviews[key] = delta.Value;
+                else state.rigPreviews.Remove(key);
+                state.RefreshDisplay(plate);
             }
         }
-        internal Transform FindSourceParent(string path)
+
+        private static string PreviewKey(PlateMount mount) => mount.side + "\n" + mount.sourcePath;
+
+        private void RefreshDisplay(PlateDisplay plate)
         {
-            var view=Car.tr_view?Car.tr_view:Car.transform;if(string.IsNullOrEmpty(path))return view;
-            foreach(var root in new[]{Car.transform,view}) { var exact=root.Find(path);if(exact)return exact; }
-            string last=path.Split('/').Last();
-            var nodes=Car.GetComponentsInChildren<Transform>(true).Where(t=>!t.GetComponentInParent<PlateDisplay>()).ToArray();
-            return nodes.FirstOrDefault(t=>t.name==last) ?? nodes.FirstOrDefault(t=>PartSuffix(t.name)==PartSuffix(last)&&!t.name.EndsWith("_lod",StringComparison.OrdinalIgnoreCase)) ?? (Car.view_LOD1?Car.view_LOD1:view);
+            Matrix4x4? local = null;
+            if (rigPreviews.TryGetValue(PreviewKey(plate.Mount), out var delta))
+            {
+                var parent = plate.transform.parent;
+                var toView = View.worldToLocalMatrix * parent.localToWorldMatrix;
+                local = toView.inverse * delta * toView;
+            }
+            bool front = plate.Mount.side == "front";
+            plate.Refresh(front ? Active.Front : Active.Rear, front ? Model.front : Model.rear, local);
         }
-        private static string PartSuffix(string name)
-        { foreach(string token in new[]{"Bamper_","Bumper_","Hood_","Door_","Meshes","LOD1"}) {int at=name.IndexOf(token,StringComparison.OrdinalIgnoreCase);if(at>=0)return name.Substring(at).Replace("Bumper_","Bamper_");}return name; }
+
+        internal static void RefreshRigPose(CarControl car, Transform marker)
+        {
+            var state = car.GetComponent<PlateState>();
+            if (!state || state.Model == null) return;
+            var mount = state.Model.mounts.FirstOrDefault(item => item.RigMarker && item.RigMarker == marker);
+            if (mount == null) return;
+            var parent = state.FindSourceParent(mount.parentPath);
+            if (!parent) return;
+            state.StorePose(mount, mount.parentPath, parent, marker.localToWorldMatrix);
+            if (marker.parent == parent)
+            {
+                mount.position = Vector(marker.localPosition);
+                mount.rotation = Rotation(marker.localRotation);
+                mount.scale = Vector(marker.localScale);
+            }
+            foreach (var plate in state.plates)
+            {
+                if (!plate || !plate.IsInitialized || plate.Mount.RigMarker != marker) continue;
+                bool front = mount.side == "front";
+                plate.BindMount(mount, parent);
+                plate.Refresh(front ? state.Active.Front : state.Active.Rear, front ? state.Model.front : state.Model.rear);
+            }
+        }
+
+        private void UpdateBindings()
+        {
+            var retained = new HashSet<PlateDisplay>();
+            var originals = new HashSet<Renderer>();
+            foreach (var mount in Model.mounts)
+            {
+                var parent = FindSourceParent(mount.parentPath);
+                if (!parent) continue;
+
+                var plate = plates.FirstOrDefault(item => item && item.IsInitialized && !retained.Contains(item) &&
+                    item.Mount.side == mount.side && item.Mount.sourcePath == mount.sourcePath);
+                if (plate) plate.BindMount(mount, parent);
+                else
+                {
+                    plate = new GameObject("ECT_" + mount.side + "_plate").AddComponent<PlateDisplay>();
+                    plates.Add(plate);
+                    plate.Initialize(mount, parent);
+                }
+                retained.Add(plate);
+
+                // The catalog can explicitly name a separate vanilla plate object.
+                // Body renderers and meshes are never inspected or changed.
+                var original = ResolvePath(mount.sourcePath);
+                if (original && original.name == "Base Car Number")
+                    foreach (var renderer in original.GetComponentsInChildren<Renderer>(true))
+                        if (!renderer.GetComponentInParent<PlateDisplay>()) originals.Add(renderer);
+            }
+
+            for (int i = plates.Count - 1; i >= 0; i--)
+            {
+                var plate = plates[i];
+                if (retained.Contains(plate)) continue;
+                HideAndDestroy(plate);
+                plates.RemoveAt(i);
+            }
+            foreach (var entry in stockRenderers.ToArray())
+            {
+                if (entry.Key && originals.Contains(entry.Key)) continue;
+                if (entry.Key) entry.Key.enabled = entry.Value;
+                stockRenderers.Remove(entry.Key);
+            }
+            foreach (var renderer in originals)
+            {
+                if (!stockRenderers.ContainsKey(renderer)) stockRenderers.Add(renderer, renderer.enabled);
+                renderer.enabled = false;
+            }
+        }
+
         internal string PathOf(Transform target)
         {
-            if(target==Car.transform)return "";
-            var names=new List<string>();while(target&&target!=Car.transform){names.Add(target.name);target=target.parent;}names.Reverse();return string.Join("/",names);
+            var names = new List<string>();
+            for (; target && target != Car.transform; target = target.parent) names.Add(target.name);
+            names.Reverse();
+            return string.Join("/", names);
         }
-        internal string[] ParentPaths() => new[]{""}.Concat(Car.GetComponentsInChildren<Transform>(true)
-            .Where(t=>t!=Car.transform&&!t.GetComponentInParent<PlateDisplay>()&&(t.GetComponent<Renderer>()||t.GetComponent<CarDetail>()||t.GetComponent<MeshLoadFromResources>()))
-            .Select(PathOf).Distinct().OrderBy(p=>p,StringComparer.Ordinal)).ToArray();
-        internal void Reparent(PlateModel draft,string side,string path)
+
+        internal string[] ParentPaths() => new[] { "" }.Concat(Car.GetComponentsInChildren<Transform>(true)
+            .Where(item => item != Car.transform && !item.GetComponentInParent<PlateDisplay>() &&
+                (item.GetComponent<Renderer>() || item.GetComponent<CarDetail>() || item.GetComponent<MeshLoadFromResources>()))
+            .Select(PathOf).Distinct().OrderBy(path => path, StringComparer.Ordinal)).ToArray();
+
+        internal void Reparent(PlateModel draft, string side, string path)
         {
-            // Convert the uncalibrated mounting pose through world space. Keep the
-            // calibration unchanged so switching the detail never moves the plate.
-            var selected=draft.mounts.Where(m=>m.side==side).ToArray();
-            if(selected.Length==0){selected=new[]{Fallback(side)};draft.mounts=draft.mounts.Concat(selected).ToArray();}
-            var parent=FindSourceParent(path);
-            foreach(var m in selected)
+            var parent = FindSourceParent(path);
+            if (!parent) return;
+            var mounts = draft.mounts.Where(mount => mount.side == side).ToArray();
+            if (mounts.Length == 0)
             {
-                var previous=FindSourceParent(m.parentPath);
-                var existing=plates.FirstOrDefault(p=>p&&p.Mount.side==side&&p.Mount.sourcePath==m.sourcePath);
-                bool hasLocalPose=!string.IsNullOrEmpty(m.parentPath)&&previous.name==m.parentPath.Substring(m.parentPath.LastIndexOf('/')+1);
-                Matrix4x4 world=existing?existing.StockWorldMatrix:hasLocalPose?previous.localToWorldMatrix*Matrix4x4.TRS(PlateDefaults.V(m.position,Vector3.zero),PlateDefaults.Q(m.rotation),PlateDefaults.V(m.scale,Vector3.one)):
-                    (Car.tr_view?Car.tr_view:Car.transform).localToWorldMatrix*Matrix4x4.TRS(PlateDefaults.V(m.carPosition,Vector3.zero),PlateDefaults.Q(m.carRotation),Vector3.one);
-                var local=parent.worldToLocalMatrix*world;var p=local.GetColumn(3);var q=local.rotation;var s=local.lossyScale;
-                m.parentPath=path;m.position=new[]{p.x,p.y,p.z};m.rotation=new[]{q.x,q.y,q.z,q.w};m.scale=new[]{s.x,s.y,s.z};
-                var view=Car.tr_view?Car.tr_view:Car.transform;var carLocal=view.worldToLocalMatrix*world;var cp=carLocal.GetColumn(3);var cq=carLocal.rotation;var cs=carLocal.lossyScale;
-                m.carPosition=new[]{cp.x,cp.y,cp.z};m.carRotation=new[]{cq.x,cq.y,cq.z,cq.w};m.carScale=new[]{cs.x,cs.y,cs.z};
+                // A new mount is created only on explicit request in DEBUG.
+                var mount = new PlateMount { side = side, sourcePath = "" };
+                var rotation = Quaternion.Euler(0, side == "front" ? 0 : 180, 0);
+                StorePose(mount, path, parent, parent.localToWorldMatrix * Matrix4x4.Rotate(rotation));
+                draft.Configured = true;
+                draft.mounts = draft.mounts.Concat(new[] { mount }).ToArray();
+                return;
+            }
+
+            foreach (var mount in mounts)
+            {
+                // Preserve world pose when switching parts. The stored car-space
+                // pose can repair a broken attachment explicitly in DEBUG.
+                var previous = FindSourceParent(mount.parentPath);
+                var world = previous
+                    ? previous.localToWorldMatrix * mount.Pose
+                    : View.localToWorldMatrix * mount.CarPose;
+                StorePose(mount, path, parent, world);
+                mount.RigMarker = null;
             }
         }
+
+        private void StorePose(PlateMount mount, string path, Transform parent, Matrix4x4 world)
+        {
+            mount.parentPath = path;
+            var local = parent.worldToLocalMatrix * world;
+            mount.position = Vector(local.GetColumn(3));
+            mount.rotation = Rotation(local.rotation);
+            mount.scale = Vector(local.lossyScale);
+            var carLocal = View.worldToLocalMatrix * world;
+            mount.carPosition = Vector(carLocal.GetColumn(3));
+            mount.carRotation = Rotation(carLocal.rotation);
+            mount.carScale = Vector(carLocal.lossyScale);
+        }
+
+        private static float[] Vector(Vector3 value) => new[] { value.x, value.y, value.z };
+        private static float[] Rotation(Quaternion value) => new[] { value.x, value.y, value.z, value.w };
+
         internal static void PreparePreview(Camera camera)
         {
-            var preview=EditCar_Preview.me;
-            if(preview&&preview.cam==camera&&preview.car)
-            {var state=Ensure(preview.car);state.nextRefresh=0;state.RefreshNow();}
+            var preview = EditCar_Preview.me;
+            if (!preview || preview.cam != camera || !preview.car) return;
+            var state = Ensure(preview.car);
+            state.nextRefresh = 0;
+            state.RefreshNow();
         }
-        internal void GeometryChanged() { bindingsDirty=true;nextRefresh=nextScan=0; }
+
+        internal void GeometryChanged() { bindingsDirty = true; nextRefresh = 0; }
+
         private void SyncIdentity()
         {
-            string identity=Core.CarIdentity.Name(Car);if(identity==modelIdentity)return;
-            Suspend();modelIdentity=identity;Model=PlateDefaults.For(Car);Active=new PlateSettings();Committed=new PlateSettings();SerializePreview=false;failed=false;bindingsDirty=true;
+            string identity = Core.CarIdentity.Name(Car);
+            if (identity == modelIdentity) return;
+            ResetForPool();
+            modelIdentity = identity;
+            Model = PlateDefaults.For(Car);
         }
-        internal void RefreshNow(bool rebind=false)
+
+        internal void RefreshNow(bool rebind = false)
         {
-            if(refreshing||!Car||!enabled||!gameObject.activeInHierarchy||NetManager.isServer)return;
+            if (refreshing || !Car || !enabled || !gameObject.activeInHierarchy || NetManager.isServer) return;
             SyncIdentity();
-            if(!Supported){if(plates.Count>0||masks.Count>0||stockRenderers.Count>0)Suspend();return;}
-            if(!Car.tr_view||!Car.view_LOD1||Model==null)return;
-            if(rebind)GeometryChanged();
-            float now=Time.unscaledTime;
-            if(failed&&now<retryAt)return;
-            if(!bindingsDirty&&now<nextRefresh&&!plates.Any(p=>!p||!p.IsInitialized))return;
-            refreshing=true;
+            if (!Supported)
+            {
+                if (plates.Count > 0 || stockRenderers.Count > 0) Suspend();
+                return;
+            }
+            if (!Car.tr_view || !Car.view_LOD1) return;
+            if (rebind) GeometryChanged();
+            float now = Time.unscaledTime;
+            if (failed && now < retryAt) return;
+            if (!bindingsDirty && now < nextRefresh) return;
+            refreshing = true;
             try
             {
-                if(bindingsDirty)
-                {
-                    foreach(var plate in plates)if(plate&&plate.IsInitialized)plate.Rebind(this);
-                }
-                CreateMissingPlates();
-                foreach(var plate in plates)plate.Refresh(plate.Mount.side=="front"?Active.Front:Active.Rear,plate.Mount.side=="front"?Model.front:Model.rear);
-                if(now>=nextScan)
-                {
-                    nextScan=now+2;
-                    foreach(var root in Car.GetComponentsInChildren<Transform>(true).Where(t=>t.name=="Base Car Number"&&!t.GetComponentInParent<PlateDisplay>()))
-                        foreach(var renderer in root.GetComponentsInChildren<Renderer>(true))
-                        {if(renderer.GetComponentInParent<PlateDisplay>())continue;if(!stockRenderers.ContainsKey(renderer))stockRenderers[renderer]=renderer.enabled;renderer.enabled=false;}
-                    MaskOriginalPlates();
-                }
-                bindingsDirty=false;failed=false;nextRefresh=now+.1f;
+                if (bindingsDirty || plates.Any(plate => !plate || !plate.IsInitialized)) UpdateBindings();
+                foreach (var plate in plates) RefreshDisplay(plate);
+                bindingsDirty = failed = false;
+                nextRefresh = now + .1f;
             }
-            catch(Exception e)
+            catch (Exception error)
             {
-                bool first=!failed;Suspend();failed=true;retryAt=now+1;bindingsDirty=true;
-                if(first)Plugin.Warn("Plate rendering postponed for "+Core.CarIdentity.Name(Car)+"; will retry: "+e);
+                if (!failed) Plugin.Warn("Plate rendering postponed for " + modelIdentity + "; will retry: " + error);
+                Suspend();
+                failed = bindingsDirty = true;
+                retryAt = now + 1f;
             }
-            finally { refreshing=false; }
+            finally { refreshing = false; }
         }
-        private void LateUpdate() { RefreshNow(); }
-        private void MaskOriginalPlates()
+
+        private static void HideAndDestroy(PlateDisplay plate)
         {
-            foreach(var filter in Car.GetComponentsInChildren<MeshFilter>(true))
-            {
-                if(!filter || filter.GetComponentInParent<PlateDisplay>())continue;
-                var renderer=filter.GetComponent<Renderer>();if(renderer&&stockRenderers.ContainsKey(renderer))continue;
-                var mesh=filter.sharedMesh;if(!mesh||!mesh.isReadable)continue;
-                masks.TryGetValue(filter,out var existing);
-                if(existing!=null)
-                {
-                    if(mesh==existing.Modified || existing.Derived.Contains(mesh))continue;
-                    if(existing.Modified&&mesh.name.StartsWith(existing.Modified.name,StringComparison.Ordinal)){existing.Derived.Add(mesh);continue;}
-                }
-                int key=unchecked(mesh.GetInstanceID()*397^filter.GetInstanceID());if(!inspected.Add(key))continue;
-                try { var changed=StockMask.Create(filter,plates);if(changed!=null){existing?.Release();masks[filter]=changed;} }
-                catch(Exception e) { Plugin.Warn("Cannot mask stock plate on "+filter.name+": "+e.Message); }
-            }
+            if (!plate) return;
+            plate.gameObject.SetActive(false);
+            ObjectTools.Destroy(plate.gameObject);
         }
+
         private void Suspend()
         {
-            foreach(var plate in plates)if(plate){plate.gameObject.SetActive(false);ObjectTools.Destroy(plate.gameObject);}plates.Clear();
-            RestoreMasks();
-            foreach(var pair in stockRenderers)if(pair.Key)pair.Key.enabled=pair.Value;stockRenderers.Clear();nextScan=0;
+            foreach (var plate in plates) HideAndDestroy(plate);
+            plates.Clear();
+            foreach (var entry in stockRenderers)
+                if (entry.Key) entry.Key.enabled = entry.Value;
+            stockRenderers.Clear();
         }
-        private void RestoreMasks() { foreach(var pair in masks)pair.Value.Restore(pair.Key);masks.Clear();inspected.Clear(); }
-        internal void ResetForPool() { Suspend();Active=new PlateSettings();Committed=new PlateSettings();SerializePreview=false;failed=false;bindingsDirty=true;nextRefresh=0; }
-        private void OnEnable() { if(Car){GeometryChanged();RefreshNow();} }
-        // The garage also disables a car simply to hide its preview. A subsequent
-        // native XML load replaces the appearance when a pooled car changes owner.
-        private void OnDisable() { Suspend();SerializePreview=false;bindingsDirty=true;nextRefresh=0;failed=false; }
+
+        internal void ResetForPool()
+        {
+            rigPreviews.Clear();
+            Suspend();
+            Active = new PlateSettings();
+            Committed = new PlateSettings();
+            SerializePreview = failed = false;
+            GeometryChanged();
+        }
+
+        private void LateUpdate() { RefreshNow(); }
+        private void OnEnable() { if (Car) { GeometryChanged(); RefreshNow(); } }
+        // A garage hide preserves appearance. XML supplies the pooled car's next owner.
+        private void OnDisable() { Suspend(); SerializePreview = failed = false; GeometryChanged(); }
         private void OnDestroy() { Suspend(); }
     }
 }

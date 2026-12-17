@@ -6,7 +6,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "parentPath": "View/LOD1/240_SX_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -150,7 +150,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Rock2_Bamper_Front",
+          "parentPath": "View/LOD1/Rock2_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Rock2_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -259,7 +259,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Gaz_24_Bamper_Front",
+          "parentPath": "View/LOD1/Gaz_24_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Gaz_24_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -296,7 +296,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Gaz_24_Hood_Back",
+          "parentPath": "View/LOD1/Gaz_24_Hood_Back",
           "sourcePath": "LOD1/Meshes/Gaz_24_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -368,7 +368,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/BMW_X5_Bamper_Front",
+          "parentPath": "View/LOD1/BMW_X5_Bamper_Front",
           "sourcePath": "LOD1/Meshes/BMW_X5_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -405,7 +405,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/BMW_X5_Hood_Back",
+          "parentPath": "View/LOD1/BMW_X5_Hood_Back",
           "sourcePath": "LOD1/Meshes/BMW_X5_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -477,7 +477,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Buggy_Telo",
+          "parentPath": "View/LOD1/Buggy_Telo",
           "sourcePath": "LOD1/Meshes/Buggy_Telo/Base Car Number",
           "position": [
             0.0,
@@ -549,7 +549,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/C300_Bamper_Back",
+          "parentPath": "View/LOD1/C300_Bamper_Back",
           "sourcePath": "LOD1/Meshes/C300_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -586,7 +586,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/C300_Bamper_Front",
+          "parentPath": "View/LOD1/C300_Bamper_Front",
           "sourcePath": "LOD1/Meshes/C300_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -658,7 +658,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Camaro_Bamper_Back",
+          "parentPath": "View/LOD1/Camaro_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Camaro_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -802,7 +802,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/240_SX_Bamper_Front",
+          "parentPath": "View/LOD1/240_SX_Bamper_Front",
           "sourcePath": "LOD1/Meshes/240_SX_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -874,7 +874,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Escalade_Telo",
+          "parentPath": "View/LOD1/Escalade_Telo",
           "sourcePath": "LOD1/Meshes/Escalade_Telo/Base Car Number",
           "position": [
             0.0,
@@ -911,7 +911,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Escalade_Hood_Back",
+          "parentPath": "View/LOD1/Escalade_Hood_Back",
           "sourcePath": "LOD1/Meshes/Escalade_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -983,7 +983,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/F550_Bamper_Back",
+          "parentPath": "View/LOD1/F550_Bamper_Back",
           "sourcePath": "LOD1/Meshes/F550_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -1020,7 +1020,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/F550_Bamper_Front",
+          "parentPath": "View/LOD1/F550_Bamper_Front",
           "sourcePath": "LOD1/Meshes/F550_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1092,7 +1092,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Fiat_Bamper_Back",
+          "parentPath": "View/LOD1/Fiat_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Fiat_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -1129,7 +1129,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Fiat_Bamper_Front",
+          "parentPath": "View/LOD1/Fiat_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Fiat_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1201,7 +1201,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Focus_Bamper_Back",
+          "parentPath": "View/LOD1/Focus_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Focus_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -1238,7 +1238,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Focus_Bamper_Front",
+          "parentPath": "View/LOD1/Focus_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Focus_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1310,7 +1310,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Ford_Bamper_Front",
+          "parentPath": "View/LOD1/Ford_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Ford_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1453,7 +1453,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/GMC_Bamper_Front",
+          "parentPath": "View/LOD1/GMC_Bamper_Front",
           "sourcePath": "LOD1/Meshes/GMC_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1562,7 +1562,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Gaz_21_Bamper_Front",
+          "parentPath": "View/LOD1/Gaz_21_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Gaz_21_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1671,7 +1671,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Gaz_24_Bamper_Front",
+          "parentPath": "View/LOD1/Gaz_24_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Gaz_24_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1708,7 +1708,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Gaz_24_Telo",
+          "parentPath": "View/LOD1/Gaz_24_Telo",
           "sourcePath": "LOD1/Meshes/Gaz_24_Telo/Base Car Number",
           "position": [
             0.0,
@@ -1780,7 +1780,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Gaz_24_Bamper_Front",
+          "parentPath": "View/LOD1/Gaz_24_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Gaz_24_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1817,7 +1817,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Gaz_24_Telo",
+          "parentPath": "View/LOD1/Gaz_24_Telo",
           "sourcePath": "LOD1/Meshes/Gaz_24_Telo/Base Car Number",
           "position": [
             0.0,
@@ -1889,7 +1889,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "parentPath": "View/LOD1/Bamper_Front",
           "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -1926,7 +1926,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Dno",
+          "parentPath": "View/LOD1/Dno",
           "sourcePath": "LOD1/Meshes/Dno/Base Car Number",
           "position": [
             -0.719,
@@ -1998,7 +1998,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Bamper_Back",
+          "parentPath": "View/LOD1/Bamper_Back",
           "sourcePath": "LOD1/Meshes/Bamper_Back/Base Car Number",
           "position": [
             -0.749,
@@ -2035,7 +2035,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "parentPath": "View/LOD1/Bamper_Front",
           "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2107,7 +2107,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Golf_Bamper_Front",
+          "parentPath": "View/LOD1/Golf_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Golf_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2144,7 +2144,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Golf_Hood_Back",
+          "parentPath": "View/LOD1/Golf_Hood_Back",
           "sourcePath": "LOD1/Meshes/Golf_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -2216,7 +2216,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/HAM_Bamper_Back",
+          "parentPath": "View/LOD1/HAM_Bamper_Back",
           "sourcePath": "LOD1/Meshes/HAM_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -2253,7 +2253,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/HAM_Bamper_Front",
+          "parentPath": "View/LOD1/HAM_Bamper_Front",
           "sourcePath": "LOD1/Meshes/HAM_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2325,7 +2325,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Subaru_Bamper_Front",
+          "parentPath": "View/LOD1/Subaru_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Subaru_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2362,7 +2362,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Subaru_Hood_Back",
+          "parentPath": "View/LOD1/Subaru_Hood_Back",
           "sourcePath": "LOD1/Meshes/Subaru_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -2434,7 +2434,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Jeep_Wran_Bamper_Front",
+          "parentPath": "View/LOD1/Jeep_Wran_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Jeep_Wran_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2506,7 +2506,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Kamaz_5320_Bamper_Front",
+          "parentPath": "View/LOD1/Kamaz_5320_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Kamaz_5320_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2684,7 +2684,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Vesta_Bamper_Front",
+          "parentPath": "View/LOD1/Vesta_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Vesta_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -2721,7 +2721,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Vesta_Hood_Back",
+          "parentPath": "View/LOD1/Vesta_Hood_Back",
           "sourcePath": "LOD1/Meshes/Vesta_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -2793,7 +2793,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Lambo_Reventon_Bamper_Back",
+          "parentPath": "View/LOD1/Lambo_Reventon_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Lambo_Reventon_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -2974,7 +2974,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/LandCruiser_Bamper_Front",
+          "parentPath": "View/LOD1/LandCruiser_Bamper_Front",
           "sourcePath": "LOD1/Meshes/LandCruiser_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3011,7 +3011,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/LandCruiser_Hood_Back",
+          "parentPath": "View/LOD1/LandCruiser_Hood_Back",
           "sourcePath": "LOD1/Meshes/LandCruiser_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -3083,7 +3083,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Lexi_Bamper_Front",
+          "parentPath": "View/LOD1/Lexi_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Lexi_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3120,7 +3120,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Lexi_Hood_Back",
+          "parentPath": "View/LOD1/Lexi_Hood_Back",
           "sourcePath": "LOD1/Meshes/Lexi_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -3192,7 +3192,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/LexusGS350_Bamper_Back",
+          "parentPath": "View/LOD1/LexusGS350_Bamper_Back",
           "sourcePath": "LOD1/Meshes/LexusGS350_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -3229,7 +3229,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/LexusGS350_Bamper_Front",
+          "parentPath": "View/LOD1/LexusGS350_Bamper_Front",
           "sourcePath": "LOD1/Meshes/LexusGS350_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3301,7 +3301,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Mazda_Bamper_Back",
+          "parentPath": "View/LOD1/Mazda_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Mazda_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -3338,7 +3338,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes",
+          "parentPath": "View/LOD1",
           "sourcePath": "LOD1/Meshes/Base Car Number",
           "position": [
             0.0,
@@ -3410,7 +3410,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Bamper_Back",
+          "parentPath": "View/LOD1/MercedesGG_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -3447,7 +3447,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Bamper_Front",
+          "parentPath": "View/LOD1/MercedesGG_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3519,7 +3519,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/MercedesSLS2011_Bamper_Back",
+          "parentPath": "View/LOD1/MercedesSLS2011_Bamper_Back",
           "sourcePath": "LOD1/Meshes/MercedesSLS2011_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -3556,7 +3556,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front",
+          "parentPath": "View/LOD1/MercedesSLS2011_Bamper_Front",
           "sourcePath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3737,7 +3737,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Mercedes_600_Bamper_Front",
+          "parentPath": "View/LOD1/Mercedes_600_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Mercedes_600_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3774,7 +3774,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Mercedes_600_Hood_Back",
+          "parentPath": "View/LOD1/Mercedes_600_Hood_Back",
           "sourcePath": "LOD1/Meshes/Mercedes_600_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -3955,7 +3955,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/MiniCooper2009_Bamper_Front",
+          "parentPath": "View/LOD1/MiniCooper2009_Bamper_Front",
           "sourcePath": "LOD1/Meshes/MiniCooper2009_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -3992,7 +3992,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/MiniCooper2009_Hood_Back",
+          "parentPath": "View/LOD1/MiniCooper2009_Hood_Back",
           "sourcePath": "LOD1/Meshes/MiniCooper2009_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -4064,7 +4064,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Muscle_Bamper_Back",
+          "parentPath": "View/LOD1/Muscle_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Muscle_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -4101,7 +4101,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Muscle_Bamper_Front",
+          "parentPath": "View/LOD1/Muscle_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Muscle_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4173,7 +4173,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Niva_Bamper_Front",
+          "parentPath": "View/LOD1/Niva_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Niva_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4210,7 +4210,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Niva_Hood_Back",
+          "parentPath": "View/LOD1/Niva_Hood_Back",
           "sourcePath": "LOD1/Meshes/Niva_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -4282,7 +4282,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Panamera_Bamper_Back",
+          "parentPath": "View/LOD1/Panamera_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Panamera_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -4319,7 +4319,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Panamera_Bamper_Front",
+          "parentPath": "View/LOD1/Panamera_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Panamera_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4391,7 +4391,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Rock2_Bamper_Back",
+          "parentPath": "View/LOD1/Rock2_Bamper_Back",
           "sourcePath": "LOD1/Meshes/Rock2_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -4428,7 +4428,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Rock2_Bamper_Front",
+          "parentPath": "View/LOD1/Rock2_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Rock2_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4500,7 +4500,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Q7_Telo_Bamper_Front",
+          "parentPath": "View/LOD1/Q7_Telo_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Q7_Telo_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4537,7 +4537,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Q7_Telo_Hood_Back",
+          "parentPath": "View/LOD1/Q7_Telo_Hood_Back",
           "sourcePath": "LOD1/Meshes/Q7_Telo_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -4609,7 +4609,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/R8_Bamper_Back",
+          "parentPath": "View/LOD1/R8_Bamper_Back",
           "sourcePath": "LOD1/Meshes/R8_Bamper_Back/Base Car Number",
           "position": [
             0.0,
@@ -4646,7 +4646,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/R8_Bamper_Front",
+          "parentPath": "View/LOD1/R8_Bamper_Front",
           "sourcePath": "LOD1/Meshes/R8_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4718,7 +4718,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Rover_Bamper_Front",
+          "parentPath": "View/LOD1/Rover_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Rover_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4755,7 +4755,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Rover_Hood_Back",
+          "parentPath": "View/LOD1/Rover_Hood_Back",
           "sourcePath": "LOD1/Meshes/Rover_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -4827,7 +4827,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Rover_Bamper_Front",
+          "parentPath": "View/LOD1/Rover_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Rover_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -4864,7 +4864,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Rover_Hood_Back",
+          "parentPath": "View/LOD1/Rover_Hood_Back",
           "sourcePath": "LOD1/Meshes/Rover_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -4936,7 +4936,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Sky_Bamper_Front",
+          "parentPath": "View/LOD1/Sky_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Sky_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5045,7 +5045,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Supra_Bamper_Front",
+          "parentPath": "View/LOD1/Supra_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Supra_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5263,7 +5263,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Rock_Bamper_Front",
+          "parentPath": "View/LOD1/Rock_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Rock_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5300,7 +5300,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Rock_Hood_Back",
+          "parentPath": "View/LOD1/Rock_Hood_Back",
           "sourcePath": "LOD1/Meshes/Rock_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -5624,7 +5624,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/TruckMedium_Bamper_Front",
+          "parentPath": "View/LOD1/TruckMedium_Bamper_Front",
           "sourcePath": "LOD1/Meshes/TruckMedium_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5661,7 +5661,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/TruckMedium_Dno",
+          "parentPath": "View/LOD1/TruckMedium_Dno",
           "sourcePath": "LOD1/Meshes/TruckMedium_Dno/Base Car Number",
           "position": [
             0.0,
@@ -5733,7 +5733,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/TruckTow_Bamper_Front",
+          "parentPath": "View/LOD1/TruckTow_Bamper_Front",
           "sourcePath": "LOD1/Meshes/TruckTow_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5805,7 +5805,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/UAZ_Bamper_Front",
+          "parentPath": "View/LOD1/UAZ_Bamper_Front",
           "sourcePath": "LOD1/Meshes/UAZ_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5877,7 +5877,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/GMC_Bamper_Back",
+          "parentPath": "View/LOD1/GMC_Bamper_Back",
           "sourcePath": "LOD1/Meshes/GMC_Bamper_Back/Base Car Number",
           "position": [
             -0.431,
@@ -5914,7 +5914,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/GMC_Bamper_Front",
+          "parentPath": "View/LOD1/GMC_Bamper_Front",
           "sourcePath": "LOD1/Meshes/GMC_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -5986,7 +5986,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Vaz2104_Bamper_Front",
+          "parentPath": "View/LOD1/Vaz2104_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Vaz2104_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -6023,7 +6023,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Vaz2104_Hood_Back",
+          "parentPath": "View/LOD1/Vaz2104_Hood_Back",
           "sourcePath": "LOD1/Meshes/Vaz2104_Hood_Back/Base Car Number",
           "position": [
             0.0,
@@ -6095,7 +6095,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Vaz2104_Bamper_Front",
+          "parentPath": "View/LOD1/Vaz2104_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Vaz2104_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -6132,7 +6132,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Vaz2104_Telo",
+          "parentPath": "View/LOD1/Vaz2104_Telo",
           "sourcePath": "LOD1/Meshes/Vaz2104_Telo/Base Car Number",
           "position": [
             0.0,
@@ -6204,7 +6204,7 @@
       "mounts": [
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Vaz2106_Telo",
+          "parentPath": "View/LOD1/Vaz2106_Telo",
           "sourcePath": "LOD1/Meshes/Vaz2106_Telo/Base Car Number",
           "position": [
             0.0,
@@ -6241,7 +6241,7 @@
         },
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Vaz2106_Bamper_Front",
+          "parentPath": "View/LOD1/Vaz2106_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Vaz2106_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -6313,7 +6313,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Vaz2108_Bamper_Front",
+          "parentPath": "View/LOD1/Vaz2108_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Vaz2108_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -6350,7 +6350,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Vaz2108_Telo",
+          "parentPath": "View/LOD1/Vaz2108_Telo",
           "sourcePath": "LOD1/Meshes/Vaz2108_Telo/Base Car Number",
           "position": [
             0.0,
@@ -6422,7 +6422,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Vaz2108_Bamper_Front",
+          "parentPath": "View/LOD1/Vaz2108_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Vaz2108_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -6459,7 +6459,7 @@
         },
         {
           "side": "rear",
-          "parentPath": "LOD1/Meshes/Vaz2108_Telo",
+          "parentPath": "View/LOD1/Vaz2108_Telo",
           "sourcePath": "LOD1/Meshes/Vaz2108_Telo/Base Car Number",
           "position": [
             2.51494348E-05,
@@ -6531,7 +6531,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Lada_Bamper_Front",
+          "parentPath": "View/LOD1/Lada_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Lada_Bamper_Front/Base Car Number",
           "position": [
             0.0,
@@ -6640,7 +6640,7 @@
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Zil_Bamper_Front",
+          "parentPath": "View/LOD1/Zil_Bamper_Front",
           "sourcePath": "LOD1/Meshes/Zil_Bamper_Front/Base Car Number",
           "position": [
             0.0,
