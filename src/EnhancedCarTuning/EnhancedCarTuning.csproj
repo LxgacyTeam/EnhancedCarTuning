@@ -19,13 +19,16 @@
   <PropertyGroup>
     <BigCityLegacyDll Condition="'$(BigCityLegacyDll)' == ''">$(GameDir)\BepInEx\plugins\BigCityLegacy\BigCityLegacy.dll</BigCityLegacyDll>
     <BigCityLegacyDll Condition="!Exists('$(BigCityLegacyDll)') and Exists('$(GameDir)\BepInEx\plugins\BigCityLegacy.dll')">$(GameDir)\BepInEx\plugins\BigCityLegacy.dll</BigCityLegacyDll>
-    <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == ''">$(GameDir)\BepInEx\plugins\BigCityLegacy\LegacyUIFramework.dll</LegacyUIFrameworkDll>
+    <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == '' and Exists('$(GameDir)/BepInEx/plugins/_SharedLibs/LegacyUIFramework.dll')">$(GameDir)/BepInEx/plugins/_SharedLibs/LegacyUIFramework.dll</LegacyUIFrameworkDll>
+    <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == ''">$(GameDir)/BepInEx/plugins/BigCityLegacy/LegacyUIFramework.dll</LegacyUIFrameworkDll>
+    <PluginInstallRoot Condition="'$(PluginInstallRoot)' == ''">$(GameDir)</PluginInstallRoot>
 	<ResourcesDll Condition="'$(ResourcesDll)' == ''">$(OutputPath)\EnhancedCarTuning.Resources.dll</ResourcesDll>
 	<CopyToPlugins Condition="'$(CopyToPlugins)' == ''">false</CopyToPlugins>
   </PropertyGroup>
 	
   <ItemGroup>
-    <ProjectReference Include="../../../RuntimeGizmos/RuntimeGizmos.csproj" />
+	<PackageReference Include="LegacyTeam.RuntimeGizmos" Version="1.0.0" />
+    <EmbeddedResource Include="../../docs/THIRD-PARTY-NOTICES/ExCSS.txt" LogicalName="EnhancedCarTuning.LICENSE.ExCSS.txt" />
     <PackageReference Include="Svg" Version="3.4.8" />
     <!-- Resolve SVG.NET at build time, then ship the CLR 4 asset for Mono players without netstandard.dll. -->
     <PackageReference Include="ExCSS" Version="4.2.3" GeneratePathProperty="true" ExcludeAssets="runtime" />
@@ -61,7 +64,14 @@
     <Error Condition="!Exists('$(BepInExDir)\BepInEx.dll')" Text="Install BepInEx 5 in the game directory before building." />
   </Target>
 
-  <Target Name="StagePlugin" AfterTargets="Build" Condition="'$(PluginOutputDir)' != '' or '$(CopyToPlugins)' == 'true'">
+  <Target Name="CopyPluginToGame" AfterTargets="Build" Condition="'$(CopyToPlugins)' == 'true'">
+    <Copy SourceFiles="$(TargetPath);$(ResourcesDll);$(TargetDir)ExCSS.dll;$(TargetDir)Svg.dll"
+          DestinationFolder="$(PluginInstallRoot)/BepInEx/plugins/EnhancedCarTuning" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)RuntimeGizmos.dll"
+          DestinationFolder="$(PluginInstallRoot)/BepInEx/plugins/_SharedLibs" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="StagePlugin" AfterTargets="Build" Condition="'$(PluginOutputDir)' != '' and '$(CopyToPlugins)' != 'true'">
     <PropertyGroup>
       <PluginOutputDir Condition="'$(PluginOutputDir)' == ''">$(GameDir)/BepInEx/plugins/EnhancedCarTuning</PluginOutputDir>
     </PropertyGroup>

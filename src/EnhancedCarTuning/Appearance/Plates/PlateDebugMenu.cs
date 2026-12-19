@@ -15,8 +15,21 @@ namespace EnhancedCarTuning.Appearance.Plates
         private ConfigFile config;private DateTime configStamp;private float nextConfigCheck;
         private LegacyUIWindow window;
         private PlateState state;private PlateModel before,draft;private PlateSettings appearance;
-        private string[] parents;private string filter="",status="";private int side,parentPage;private bool open,previewPending;
-        private readonly string[] fields=new string[7];
+        private string[] parents, matchingParents;
+        private string filter = "", saveStatus = "";
+        private int side;
+        private bool open, previewPending;
+        private readonly LegacyUIScrollView parentScroll = new LegacyUIScrollView(Rect.zero)
+        {
+            ShowHorizontalScrollbar = false,
+            Padding = 4f
+        };
+        private static readonly string[] FieldLabels =
+        {
+            "X · влево / вправо, м", "Y · вверх / вниз, м", "Z · вперёд / назад, м",
+            "Наклон X, °", "Поворот Y, °", "Вращение Z, °", "Масштаб"
+        };
+        private readonly string[] fields = new string[FieldLabels.Length];
         private readonly PlateMoveTool move=new PlateMoveTool();
         private readonly Vector3[] corners=new Vector3[4];
         private Rect panelBounds=new Rect(288,72,704,892);
@@ -73,13 +86,17 @@ namespace EnhancedCarTuning.Appearance.Plates
         private void Open()
         {
             var car=SelectedCar();if(!car){Plugin.Warn("Plate DEBUG: select a car in the garage or its vehicle preview first.");return;}
-            state=PlateState.Ensure(car);before=state.Model.Clone();draft=before.Clone();appearance=state.Active.Clone();parents=state.ParentPaths();side=0;filter="";parentPage=0;
+            state=PlateState.Ensure(car);before=state.Model.Clone();draft=before.Clone();appearance=state.Active.Clone();
+            parents = matchingParents = state.ParentPaths();
+            side = 0;
+            filter = saveStatus = "";
+            parentScroll.ScrollPosition = Vector2.zero;
             // Start from the visible format, including a player's square override.
             // Moving it must never silently replace it with the model's long default.
             if(appearance.Front.Shape>=0)draft.front.shape=appearance.Front.Shape;
             if(appearance.Rear.Shape>=0)draft.rear.shape=appearance.Rear.Shape;
             window=new LegacyUIWindow("ECT DEBUG · Номерные знаки",new Rect(300,120,680,832),new LegacyUIWindowOptions { ShowCloseButton=true,ClampToScreen=true });
-            open=true;current=this;status="Настройка модели: "+draft.id+" · в DEBUG показаны заданные номера";SyncFields();Preview();
+            open=true;current=this;SyncFields();Preview();
         }
         private void SyncFields()
         { var c=side==0?draft.front:draft.rear;for(int i=0;i<7;i++)fields[i]=(i<3?c.offset[i]:i<6?c.angles[i-3]:c.scale).ToString("0.####",CultureInfo.InvariantCulture); }
@@ -127,7 +144,6 @@ namespace EnhancedCarTuning.Appearance.Plates
                     if(e.type==EventType.MouseDown&&!panelBounds.Contains(e.mousePosition))GUI.FocusControl(null);
                     if(move.Handle(e,camera,viewport,SelectedDisplay,side==0?draft.front:draft.rear,panelBounds.Contains(e.mousePosition),typing))
                     {SyncFields();previewPending=true;}
-                    move.Draw(camera,viewport,SelectedDisplay);
                 }
                 if(Event.current.type==EventType.KeyDown&&Event.current.keyCode==KeyCode.Escape)
                 {Close();Event.current.Use();return;}
@@ -148,22 +164,40 @@ namespace EnhancedCarTuning.Appearance.Plates
         }
         private void DrawContents(Rect area)
         {
-            float w=area.width;LegacyUI.Label(new Rect(0,0,w,26),"Модель из гаража: "+draft.id);
-            if(LegacyUI.TabButton(new Rect(0,32,w/2-4,32),"Передний номер",side==0)){side=0;SyncFields();}
-            if(LegacyUI.TabButton(new Rect(w/2+4,32,w/2-4,32),"Задний номер",side==1)){side=1;SyncFields();}
+            float w = area.width;
+            LegacyUI.Label(new Rect(0, 0, w * .65f, 26), "Модель из гаража: " + draft.id);
+            LegacyUI.Label(new Rect(w * .65f, 0, w * .35f, 26), saveStatus);
+            if (LegacyUI.TabButton(new Rect(0, 32, w / 2 - 4, 32), "Передний номер", side == 0) && side != 0)
+                SelectSide(0);
+            if (LegacyUI.TabButton(new Rect(w / 2 + 4, 32, w / 2 - 4, 32), "Задний номер", side == 1) && side != 1)
+                SelectSide(1);
             var calibration=side==0?draft.front:draft.rear;string sideName=side==0?"front":"rear";bool changed=false;
             bool enabled=LegacyUI.Toggle(new Rect(0,74,w,28),calibration.enabled,"Показывать этот номер по умолчанию");if(enabled!=calibration.enabled){calibration.enabled=enabled;changed=true;}
-            string[] labels={"X · влево / вправо, м","Y · вверх / вниз, м","Z · вперёд / назад, м","Наклон X, °","Поворот Y, °","Вращение Z, °","Масштаб"};
-            for(int i=0;i<7;i++)
+            for (int i = 0; i < fields.Length; i++)
             {
-                float y=110+i*42;float value=i<3?calibration.offset[i]:i<6?calibration.angles[i-3]:calibration.scale;
-                float min=i<3?-2:i<6?-180:.4f,max=i<3?2:i<6?180:1.8f;
-                LegacyUI.Label(new Rect(0,y,205,28),labels[i]);
-                float next=LegacyUI.HorizontalSlider(new Rect(210,y+3,w-314,24),value,min,max);
-                GUI.SetNextControlName("ECT.PlateDebug.Value"+i);
-                string text=LegacyUI.TextField(new Rect(w-96,y,96,28),fields[i]);fields[i]=text;
-                if(float.TryParse(text.Replace(',','.'),NumberStyles.Float,CultureInfo.InvariantCulture,out float typed)&&!float.IsNaN(typed)&&!float.IsInfinity(typed)&&typed>=min&&typed<=max&&Math.Abs(typed-value)>.00001f)next=typed;
-                if(Math.Abs(next-value)>.00001f){if(i<3)calibration.offset[i]=next;else if(i<6)calibration.angles[i-3]=next;else calibration.scale=next;if(next!=typed)fields[i]=next.ToString("0.####",CultureInfo.InvariantCulture);changed=true;}
+                float y = 110 + i * 42;
+                float value = i < 3 ? calibration.offset[i] : i < 6 ? calibration.angles[i - 3] : calibration.scale;
+                float max = i < 3 ? PlateCalibration.MaxOffset : i < 6 ? PlateCalibration.MaxAngle : PlateCalibration.MaxScale;
+                float min = i < 6 ? -max : PlateCalibration.MinScale;
+                LegacyUI.Label(new Rect(0, y, 205, 28), FieldLabels[i]);
+                float next = LegacyUI.HorizontalSlider(new Rect(210, y + 3, w - 314, 24), value, min, max);
+
+                GUI.SetNextControlName("ECT.PlateDebug.Value" + i);
+                string text = LegacyUI.TextField(new Rect(w - 96, y, 96, 28), fields[i]);
+                if (text != fields[i])
+                {
+                    fields[i] = text;
+                    if (float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out float typed) &&
+                        typed >= min && typed <= max) next = typed;
+                }
+                else if (next != value)
+                    fields[i] = next.ToString("0.####", CultureInfo.InvariantCulture);
+
+                if (next == value) continue;
+                if (i < 3) calibration.offset[i] = next;
+                else if (i < 6) calibration.angles[i - 3] = next;
+                else calibration.scale = next;
+                changed = true;
             }
             if(LegacyUI.Button(new Rect(0,412,w,30),"Формат по умолчанию: "+(calibration.shape==0?"Длинный":"Квадратный"))){calibration.shape=1-calibration.shape;changed=true;}
             var mount=draft.mounts.FirstOrDefault(m=>m.side==sideName);string binding=mount?.parentPath??"";
@@ -174,31 +208,63 @@ namespace EnhancedCarTuning.Appearance.Plates
             }
             else LegacyUI.Label(new Rect(0,451,w,26),"Деталь: "+(binding.Length==0?"Корень модели":binding));
             GUI.SetNextControlName("ECT.PlateDebug.Filter");
-            string query=LegacyUI.TextField(new Rect(0,480,w,28),filter);if(query!=filter){filter=query;parentPage=0;}
-            var matches=parents.Where(p=>p.IndexOf(filter,StringComparison.OrdinalIgnoreCase)>=0).ToArray();int pages=Math.Max(1,(matches.Length+3)/4);parentPage=Mathf.Clamp(parentPage,0,pages-1);
-            for(int i=0;i<4;i++)
+            string query = LegacyUI.TextField(new Rect(0, 480, w, 28), filter);
+            if (query != filter)
             {
-                int index=parentPage*4+i;if(index>=matches.Length)break;string path=matches[index];
-                if(LegacyUI.TabButton(new Rect(0,515+i*30,w,28),path.Length==0?"Корень модели":path,mount!=null&&path==binding))
-                {state.Reparent(draft,sideName,path);changed=true;}
+                filter = query;
+                matchingParents = parents.Where(path => ParentLabel(path).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+                parentScroll.ScrollPosition = Vector2.zero;
             }
-            if(LegacyUI.Button(new Rect(0,640,80,28),"◀"))parentPage=Math.Max(0,parentPage-1);
-            LegacyUI.Label(new Rect(88,640,w-176,28),"Детали · "+(parentPage+1)+" / "+pages);
-            if(LegacyUI.Button(new Rect(w-80,640,80,28),"▶"))parentPage=Math.Min(pages-1,parentPage+1);
-            // OnGUI can run several times in one frame. Apply only the final
-            // draft in Update, before the next vehicle render.
-            if(changed)previewPending=true;
-            if(LegacyUI.GreenButton(new Rect(0,678,w,34),"Сохранить / экспортировать единый конфиг всех авто"))
+
+            // Declare the fixed controls before the list, whose row count changes while typing.
+            float saveY = area.yMax - 34f;
+            if (LegacyUI.GreenButton(new Rect(0, saveY, w, 34), "Сохранить / экспортировать единый конфиг всех авто"))
             {
                 try
                 {
                     PlateDefaults.SaveModel(draft);before=draft.Clone();
                     foreach(var car in UnityEngine.Resources.FindObjectsOfTypeAll<PlateState>())if(car!=state&&car.Car&&Core.CarIdentity.Name(car.Car)==draft.id)car.SetModel(draft);
-                    status="Сохранено: "+PlateDefaults.ConfigPath;
+                    saveStatus = "Сохранено";
+                    Plugin.LogInfo("Plate defaults saved: " + PlateDefaults.ConfigPath);
                 }
-                catch(Exception e){status="Ошибка: "+e.Message;Plugin.Warn(status);}
+                catch (Exception e)
+                {
+                    saveStatus = "Ошибка сохранения · см. лог";
+                    Plugin.Warn("Cannot save plate defaults: " + e.Message);
+                }
             }
-            LegacyUI.MiniHint(new Rect(0,720,w,44),status);
+
+            const float listY = 515f;
+            const float rowHeight = 30f;
+            parentScroll.ViewRect = new Rect(0, listY, w, Mathf.Max(0f, saveY - listY - 8f));
+            float contentWidth = w - parentScroll.ScrollbarSize - parentScroll.ScrollbarSpacing;
+            float contentHeight = Mathf.Max(1, matchingParents.Length) * rowHeight + 2f * parentScroll.Padding;
+            parentScroll.ContentRect = new Rect(0, 0, contentWidth, contentHeight);
+            parentScroll.Draw(content =>
+            {
+                if (matchingParents.Length == 0)
+                    LegacyUI.Label(new Rect(content.x, content.y, content.width, 28), "Детали не найдены");
+                for (int i = 0; i < matchingParents.Length; i++)
+                {
+                    string path = matchingParents[i];
+                    var rect = new Rect(content.x, content.y + i * rowHeight, content.width, 28);
+                    if (!LegacyUI.TabButton(rect, ParentLabel(path), mount != null && path == binding)) continue;
+                    state.Reparent(draft, sideName, path);
+                    changed = true;
+                }
+            });
+
+            // Apply the final draft in Update, before the next vehicle render.
+            if (changed) previewPending = true;
+        }
+
+        private static string ParentLabel(string path) => path.Length == 0 ? "Корень модели" : path;
+
+        private void SelectSide(int value)
+        {
+            GUI.FocusControl(null);
+            side = value;
+            SyncFields();
         }
         private void Close()
         { move.Finish(true);if(state){state.Preview(appearance);state.SetModel(before);RenderPreview();}open=false;previewPending=false;window?.Close();state=null;draft=null;before=null;if(current==this)current=null; }

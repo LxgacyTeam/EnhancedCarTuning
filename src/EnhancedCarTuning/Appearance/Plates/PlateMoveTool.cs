@@ -16,7 +16,6 @@ namespace EnhancedCarTuning.Appearance.Plates
         private PlateCalibration target;
         private Matrix4x4 basis;
         private Vector3 pivot;
-        internal const string Help="G — двигать · X/Y/Z — ось крепления · Shift — точнее · Ctrl — шаг 1 см\nЛКМ/Enter — принять · ПКМ/Esc — отменить · стрелки можно тянуть мышью";
 
         internal void Begin(PlateCalibration calibration, PlateDisplay plate, Vector2 mouse)
         {
@@ -36,8 +35,11 @@ namespace EnhancedCarTuning.Appearance.Plates
             keyboardMove = false;
             target = null;
         }
-        internal static void SetOffset(PlateCalibration calibration,Vector3 value)
-        {calibration.offset[0]=Mathf.Clamp(value.x,-2,2);calibration.offset[1]=Mathf.Clamp(value.y,-2,2);calibration.offset[2]=Mathf.Clamp(value.z,-2,2);}
+        internal static void SetOffset(PlateCalibration calibration, Vector3 value)
+        {
+            for (int i = 0; i < calibration.offset.Length; i++)
+                calibration.offset[i] = Mathf.Clamp(value[i], -PlateCalibration.MaxOffset, PlateCalibration.MaxOffset);
+        }
 
         internal static Vector3 PointerDelta(Camera camera,Rect viewport,Vector3 origin,Matrix4x4 axes,int axis,Vector2 from,Vector2 to)
         {
@@ -116,10 +118,5 @@ namespace EnhancedCarTuning.Appearance.Plates
             return true;
         }
 
-        internal void Draw(Camera camera, Rect viewport, PlateDisplay plate)
-        {
-            if (Event.current.type != EventType.Repaint || !plate) return;
-            GUI.Box(new Rect(viewport.x + 12, viewport.yMax - 76, Mathf.Min(650, viewport.width - 24), 64), Help);
-        }
     }
 }

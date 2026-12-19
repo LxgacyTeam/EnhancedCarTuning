@@ -26,12 +26,18 @@ namespace EnhancedCarTuning.Appearance.Plates
     }
     [Serializable] public sealed class PlateCalibration
     {
+        internal const float MaxOffset = 10f;
+        internal const float MaxAngle = 360f;
+        internal const float MinScale = 0.1f;
+        internal const float MaxScale = 5f;
+
         public float[] offset=new float[3],angles=new float[3];
         public float scale=1;
         public int shape;
         public bool enabled=true;
         public PlateCalibration Clone() => new PlateCalibration { offset=(float[])offset.Clone(),angles=(float[])angles.Clone(),scale=scale,shape=shape,enabled=enabled };
-        internal bool Valid => ValidArray(offset,2) && ValidArray(angles,180) && !float.IsNaN(scale) && scale>=.4f && scale<=1.8f && shape>=0 && shape<=1;
+        internal bool Valid => ValidArray(offset, MaxOffset) && ValidArray(angles, MaxAngle) &&
+            scale >= MinScale && scale <= MaxScale && shape >= 0 && shape <= 1;
         private static bool ValidArray(float[] a,float limit) => a!=null && a.Length==3 && a.All(x=>!float.IsNaN(x)&&!float.IsInfinity(x)&&Mathf.Abs(x)<=limit);
     }
     [Serializable] public sealed class PlateModel

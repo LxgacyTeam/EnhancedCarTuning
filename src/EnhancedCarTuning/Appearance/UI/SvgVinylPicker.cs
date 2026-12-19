@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using EnhancedCarTuning.Appearance.Vinyls;
 using EnhancedCarTuning.Localization;
+using EnhancedCarTuning.Resources;
 using EnhancedCarTuning.UI;
 using UnityEngine;
 using UnityEngine.Events;
@@ -38,6 +40,11 @@ namespace EnhancedCarTuning.Appearance.UI
         private Graphic standard, uploaded;
         private Text status;
         private Font font;
+        private SvgTile addTile;
+        private Texture2D addTexture;
+        private bool resizeStockBar;
+        private RectTransform bar;
+        private Vector2 stockBarSize, stockBarPosition;
         private bool showingUploaded;
         private bool initialized;
         private bool? pendingTab;
@@ -54,6 +61,15 @@ namespace EnhancedCarTuning.Appearance.UI
             if (!font) font = UnityEngine.Resources.GetBuiltinResource<Font>("Arial.ttf");
             scroll = root.GetComponent<MenuSroll_Area>();
             if (scroll && scroll.scroll_root != stockGrid) scroll = null;
+            if (scroll && scroll.bar)
+            {
+                bar = (RectTransform)scroll.bar.transform;
+                stockBarSize = bar.sizeDelta;
+                stockBarPosition = bar.anchoredPosition;
+                resizeStockBar = scroll.resizeBar;
+                scroll.resizeBar = false;
+                FitScrollbar();
+            }
             viewport = CreateRect("ECT.VinylViewport", root);
             viewport.anchorMin = Vector2.zero;
             viewport.anchorMax = Vector2.one;
@@ -66,6 +82,25 @@ namespace EnhancedCarTuning.Appearance.UI
             NativeMenuFactory.CopyRect(stockGrid, uploadedGrid);
             uploadedGrid.anchoredPosition = Vector2.zero;
             uploadedGrid.gameObject.SetActive(false);
+            addTile = NewSvgTile("Add SVG", OpenFolder);
+            var bytes = ResourceContainer.Read("add-vinyl-icon.png");
+            if (bytes != null)
+            {
+                addTexture = new Texture2D(2, 2, TextureFormat.ARGB32, false);
+                if (addTexture.LoadImage(bytes))
+                {
+                    // Match transparent texels to the black edge of the plus icon.
+                    var pixels = addTexture.GetPixels32();
+                    for (int i = 0; i < pixels.Length; i++)
+                        if (pixels[i].a == 0) pixels[i] = new Color32(0, 0, 0, 0);
+                    addTexture.SetPixels32(pixels);
+                    addTexture.Apply(false, true);
+                    addTile.Preview.texture = addTexture;
+                }
+            }
+            if (!addTile.Preview.texture)
+                NewLabel(TopRect("Plus", addTile.Rect, 0, 1, 0, 76), 64).text = "+";
+            addTile.Rect.gameObject.SetActive(true);
 
             toolbar = TopRect("ECT.VinylTabs", root, 0, 1, 0, HeaderHeight);
             var background = toolbar.gameObject.AddComponent<Image>();
@@ -73,9 +108,11 @@ namespace EnhancedCarTuning.Appearance.UI
             background.raycastTarget = false;
             standard = NewTab("Standard", "Стандартные", "Standard", 0, .17f, false);
             uploaded = NewTab("Uploaded", "Загруженные", "Uploaded", .17f, .34f, true);
-            status = NewLabel(TopRect("ECT.SvgStatus", root, 0, .45f, HeaderHeight + 4, 56), 25);
+            status = NewLabel(TopRect("ECT.SvgStatus", root, .35f, .66f, 4, 52), 25);
+            status.transform.SetAsLastSibling();
             status.gameObject.SetActive(false);
             toolbar.SetAsLastSibling();
+            status.transform.SetAsLastSibling();
             initialized = true;
             SetTab(false);
         }
@@ -182,7 +219,11 @@ namespace EnhancedCarTuning.Appearance.UI
         {
             for (int i = 0; i < files.Count; i++)
             {
-                if (i == svgTiles.Count) svgTiles.Add(NewSvgTile(i));
+                if (i == svgTiles.Count)
+                {
+                    int slot = i;
+                    svgTiles.Add(NewSvgTile("SVG." + i, () => Select(slot)));
+                }
                 var tile = svgTiles[i];
                 tile.Info = files[i].Info;
                 tile.Rect.name = files[i].Label;
@@ -203,9 +244,9 @@ namespace EnhancedCarTuning.Appearance.UI
             if (svgTiles.Count > 0) UpdatePreviews();
         }
 
-        private SvgTile NewSvgTile(int index)
+        private SvgTile NewSvgTile(string name, Action action)
         {
-            var rect = CreateRect("SVG." + index, uploadedGrid);
+            var rect = CreateRect(name, uploadedGrid);
             rect.gameObject.SetActive(false);
             var background = rect.gameObject.AddComponent<RawImage>();
             var normal = garage.paintSpriteSrc.panel;
@@ -220,7 +261,7 @@ namespace EnhancedCarTuning.Appearance.UI
             previewRect.anchorMin = previewRect.anchorMax = new Vector2(.5f, .5f);
             var preview = previewRect.gameObject.AddComponent<RawImage>();
             preview.raycastTarget = false;
-            var button = AddButton(rect, () => Select(index));
+            var button = AddButton(rect, action);
             button.maskArea = gridMask;
             return new SvgTile { Rect = rect, Button = button, Preview = preview };
         }
@@ -235,23 +276,24 @@ namespace EnhancedCarTuning.Appearance.UI
             columns = Mathf.Max(1, Mathf.FloorToInt(width / size.x));
             float gap = (width - size.x * columns) / (columns + 1);
             rowHeight = size.y + gap;
-            for (int i = 0; i < svgTiles.Count; i++)
+            for (int i = 0; i <= svgTiles.Count; i++)
             {
-                var rect = svgTiles[i].Rect;
+                var rect = i == 0 ? addTile.Rect : svgTiles[i - 1].Rect;
                 rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
                 rect.pivot = new Vector2(0, 1);
                 rect.sizeDelta = size;
                 rect.anchoredPosition = new Vector2(gap + (i % columns) * (size.x + gap),
                     -HeaderHeight - (i / columns) * rowHeight);
             }
+            addTile.Preview.rectTransform.sizeDelta = Vector2.one * Mathf.Min(size.x, size.y) * .68f;
         }
 
         private void UpdatePreviews()
         {
             if (columns == 0 || rowHeight <= 0) return;
             float offset = uploadedGrid.anchoredPosition.y;
-            int first = Mathf.Max(0, Mathf.FloorToInt(offset / rowHeight) - 1) * columns;
-            int last = Mathf.Min(svgTiles.Count, (Mathf.CeilToInt((offset + root.rect.height) / rowHeight) + 1) * columns);
+            int first = Mathf.Max(0, (Mathf.FloorToInt(offset / rowHeight) - 1) * columns - 1);
+            int last = Mathf.Min(svgTiles.Count, (Mathf.CeilToInt((offset + root.rect.height) / rowHeight) + 1) * columns - 1);
             int budget = 2;
             for (int i = first; i < last; i++)
             {
@@ -269,6 +311,7 @@ namespace EnhancedCarTuning.Appearance.UI
         private void LateUpdate()
         {
             if (!initialized) return;
+            FitScrollbar();
             // Keep the new grid and its input handlers out of the tab click's release frame.
             if (pendingTab.HasValue && Time.frameCount != requestedFrame)
             {
@@ -279,6 +322,28 @@ namespace EnhancedCarTuning.Appearance.UI
             if (!showingUploaded) return;
             if (!Mathf.Approximately(laidOutWidth, root.rect.width)) LayoutGrid();
             UpdatePreviews();
+        }
+
+        private void FitScrollbar()
+        {
+            if (!bar) return;
+            float height = (resizeStockBar ? root.rect.height : stockBarSize.y) - HeaderHeight;
+            bar.sizeDelta = new Vector2(stockBarSize.x, Mathf.Max(0f, height));
+            bar.anchoredPosition = stockBarPosition - Vector2.up * HeaderHeight * bar.pivot.y;
+        }
+
+        private void OpenFolder()
+        {
+            try
+            {
+                Directory.CreateDirectory(SvgVinylCatalog.Folder);
+                LegacyHelpers.OpenFolder(SvgVinylCatalog.Folder);
+            }
+            catch (Exception error)
+            {
+                Plugin.Warn("Cannot open SVG folder: " + error.Message);
+                ShowStatus(ECTLocalization.IsRussian ? "Не удалось открыть папку SVG" : "Cannot open SVG folder");
+            }
         }
 
         internal bool IsHeaderPress()
@@ -346,6 +411,14 @@ namespace EnhancedCarTuning.Appearance.UI
             if (toolbar)
                 foreach (var button in toolbar.GetComponentsInChildren<MenuButtonEvent>(true)) RemoveButton(button);
             foreach (var tile in svgTiles) RemoveButton(tile.Button);
+            if (addTile != null) RemoveButton(addTile.Button);
+            if (addTexture) Destroy(addTexture);
+            if (bar)
+            {
+                if (scroll) scroll.resizeBar = resizeStockBar;
+                bar.sizeDelta = stockBarSize;
+                bar.anchoredPosition = stockBarPosition;
+            }
             if (viewport) Destroy(viewport.gameObject);
             if (toolbar) Destroy(toolbar.gameObject);
             if (uploadedGrid) Destroy(uploadedGrid.gameObject);
