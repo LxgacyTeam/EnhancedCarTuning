@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Linq;
 using System.IO;
@@ -11,7 +11,6 @@ namespace EnhancedCarTuning.Appearance.Plates
     internal sealed class PlateDebugMenu : MonoBehaviour
     {
         private ConfigEntry<bool> enabledSetting;
-        private ConfigEntry<KeyboardShortcut> shortcut;
         private ConfigFile config;private DateTime configStamp;private float nextConfigCheck;
         private LegacyUIWindow window;
         private PlateState state;private PlateModel before,draft;private PlateSettings appearance;
@@ -44,19 +43,19 @@ namespace EnhancedCarTuning.Appearance.Plates
             Camera camera;Rect viewport;
             return current.TryViewport(out camera,out viewport)&&current.move.Hit(camera,viewport,current.SelectedDisplay,point)>=-1;
         }
-        internal void Initialize(ConfigFile config)
+        internal KeyboardShortcut Initialize(ConfigFile config)
         {
             this.config=config;
             enabledSetting=config.Bind("PlateDebug","Enabled",false,"Enable the developer plate mount editor in the garage or vehicle preview. Position controls are never added to the player UI.");
-            shortcut=config.Bind("PlateDebug","Shortcut",new KeyboardShortcut(KeyCode.F9),"Keyboard shortcut for the developer plate editor.");
+            var shortcut = config.Bind("PlateDebug", "Shortcut", new KeyboardShortcut(KeyCode.F9)).Value;
             configStamp=File.Exists(config.ConfigFilePath)?File.GetLastWriteTimeUtc(config.ConfigFilePath):DateTime.MinValue;
+            return shortcut;
         }
         private void Update()
         {
             if(enabledSetting==null)return;
             ReloadConfigIfChanged();
             if(open&&(!enabledSetting.Value||!state||SelectedCar()!=state.Car))Close();
-            if(shortcut.Value.IsDown())Toggle();
             if(open&&previewPending)Preview();
         }
         private void ReloadConfigIfChanged()

@@ -40,6 +40,43 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "",
+          "sourcePath": "",
+          "position": [
+            -1.83055181E-05,
+            -9.605657E-06,
+            4.73016844E-05
+          ],
+          "rotation": [
+            8.64849858E-13,
+            1.0,
+            1.08390241E-11,
+            -4.264021E-08
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.00000012
+          ],
+          "carPosition": [
+            -1.83055181E-05,
+            -9.605657E-06,
+            4.73016844E-05
+          ],
+          "carRotation": [
+            8.64849858E-13,
+            1.0,
+            1.08390241E-11,
+            -4.264021E-08
+          ],
+          "carScale": [
+            1.0,
+            1.0,
+            1.00000012
+          ]
         }
       ],
       "front": {
@@ -59,66 +96,9 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          -0.1835,
-          -0.1413
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": false
-      }
-    },
-    {
-      "id": "Ambulance",
-      "mounts": [
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/Ambulance_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Ambulance_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.165,
-            2.941
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.165,
-            2.941
-          ],
-          "carRotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
+          -3.330036E-08,
+          0.15718545,
+          2.0852592
         ],
         "angles": [
           0.0,
@@ -128,21 +108,6 @@
         "scale": 1.0,
         "shape": 0,
         "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": false
       }
     },
     {
@@ -443,9 +408,9 @@
       ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          -0.0266
+          -2.854037E-10,
+          1.04746516E-06,
+          -0.0234038215
         ],
         "angles": [
           0.0,
@@ -511,6 +476,43 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "",
+          "sourcePath": "",
+          "position": [
+            -5.196435E-05,
+            7.059554E-06,
+            9.955067E-06
+          ],
+          "rotation": [
+            -2.04531912E-11,
+            1.0,
+            -2.64724465E-10,
+            -4.265759E-08
+          ],
+          "scale": [
+            1.00000036,
+            1.00000012,
+            1.00000024
+          ],
+          "carPosition": [
+            -5.196435E-05,
+            7.059554E-06,
+            9.955067E-06
+          ],
+          "carRotation": [
+            -2.04531912E-11,
+            1.0,
+            -2.64724465E-10,
+            -4.265759E-08
+          ],
+          "carScale": [
+            1.00000036,
+            1.00000012,
+            1.00000024
+          ]
         }
       ],
       "front": {
@@ -530,9 +532,9 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          -1.9531339E-07,
+          0.403237283,
+          1.98148179
         ],
         "angles": [
           0.0,
@@ -541,7 +543,7 @@
         ],
         "scale": 1.0,
         "shape": 0,
-        "enabled": false
+        "enabled": true
       }
     },
     {
@@ -692,13 +694,50 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "front",
+          "parentPath": "View/LOD1/Camaro_Bamper_Front",
+          "sourcePath": "",
+          "position": [
+            7.635979E-05,
+            4.33067271E-06,
+            -8.323611E-05
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.00000012,
+            1.00000012
+          ],
+          "carPosition": [
+            7.635979E-05,
+            4.33067271E-06,
+            -8.323611E-05
+          ],
+          "carRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "carScale": [
+            1.0,
+            1.00000012,
+            1.00000012
+          ]
         }
       ],
       "front": {
         "offset": [
-          0.0,
-          -0.2928,
-          -0.0479
+          -2.844909E-08,
+          0.00456484035,
+          2.40292144
         ],
         "angles": [
           0.0,
@@ -723,78 +762,6 @@
         "scale": 1.0,
         "shape": 0,
         "enabled": true
-      }
-    },
-    {
-      "id": "CayenTU",
-      "mounts": [
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/CayenTU_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/CayenTU_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.059,
-            2.293
-          ],
-          "rotation": [
-            0.04953907,
-            -2.98023224E-08,
-            3.7252903E-09,
-            0.998772264
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.059,
-            2.293
-          ],
-          "carRotation": [
-            0.04953907,
-            -2.98023224E-08,
-            3.7252903E-09,
-            0.998772264
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": false
       }
     },
     {
@@ -836,6 +803,43 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/240_SX_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            -8.04511437E-05,
+            5.89073261E-06,
+            4.369482E-05
+          ],
+          "rotation": [
+            -3.20332563E-12,
+            1.0,
+            -4.01767439E-11,
+            -4.26405826E-08
+          ],
+          "scale": [
+            1.00000036,
+            1.00000012,
+            1.00000036
+          ],
+          "carPosition": [
+            -8.04511437E-05,
+            5.89073261E-06,
+            4.369482E-05
+          ],
+          "carRotation": [
+            -3.20332563E-12,
+            1.0,
+            -4.01767439E-11,
+            -4.26405826E-08
+          ],
+          "carScale": [
+            1.00000036,
+            1.00000012,
+            1.00000036
+          ]
         }
       ],
       "front": {
@@ -855,18 +859,18 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          1.20401992E-07,
+          0.493839949,
+          2.24916625
         ],
         "angles": [
-          0.0,
+          -13.3333254,
           0.0,
           0.0
         ],
         "scale": 1.0,
-        "shape": 0,
-        "enabled": false
+        "shape": 1,
+        "enabled": true
       }
     },
     {
@@ -1652,17 +1656,17 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          -0.1441,
-          -0.1375
+          3.621856E-08,
+          -0.155782759,
+          -0.139021486
         ],
         "angles": [
-          0.0,
+          -11.111105,
           0.0,
           0.0
         ],
         "scale": 1.0,
-        "shape": 0,
+        "shape": 1,
         "enabled": true
       }
     },
@@ -2468,13 +2472,50 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Jeep_Wran_Bamper_Back",
+          "sourcePath": "",
+          "position": [
+            1.29888795E-05,
+            1.64722235E-06,
+            7.400852E-06
+          ],
+          "rotation": [
+            1.208228E-12,
+            1.0,
+            3.2031322E-12,
+            -4.57958222E-08
+          ],
+          "scale": [
+            1.000001,
+            1.0,
+            1.00000072
+          ],
+          "carPosition": [
+            1.29888795E-05,
+            1.64722235E-06,
+            7.400852E-06
+          ],
+          "carRotation": [
+            1.208228E-12,
+            1.0,
+            3.2031322E-12,
+            -4.57958222E-08
+          ],
+          "carScale": [
+            1.000001,
+            1.0,
+            1.00000072
+          ]
         }
       ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          4.27984581E-08,
+          1.99136139E-06,
+          -0.0183922
         ],
         "angles": [
           0.0,
@@ -2487,9 +2528,9 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          -0.008468213,
+          0.192590445,
+          2.20984769
         ],
         "angles": [
           0.0,
@@ -2498,7 +2539,7 @@
         ],
         "scale": 1.0,
         "shape": 0,
-        "enabled": false
+        "enabled": true
       }
     },
     {
@@ -2540,13 +2581,50 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "",
+          "sourcePath": "",
+          "position": [
+            -0.000275226776,
+            2.83198933E-05,
+            0.00048418605
+          ],
+          "rotation": [
+            -3.56292686E-12,
+            1.0,
+            -4.469379E-11,
+            -4.2640675E-08
+          ],
+          "scale": [
+            1.00000036,
+            1.0,
+            1.00000036
+          ],
+          "carPosition": [
+            -0.000275226776,
+            2.83198933E-05,
+            0.00048418605
+          ],
+          "carRotation": [
+            -3.56292686E-12,
+            1.0,
+            -4.469379E-11,
+            -4.2640675E-08
+          ],
+          "carScale": [
+            1.00000036,
+            1.0,
+            1.00000036
+          ]
         }
       ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          -8.6335E-08,
+          0.0168951154,
+          1.05118811
         ],
         "angles": [
           0.0,
@@ -2559,9 +2637,9 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          -0.0151699819,
+          0.165927514,
+          2.15757561
         ],
         "angles": [
           0.0,
@@ -2570,20 +2648,20 @@
         ],
         "scale": 1.0,
         "shape": 0,
-        "enabled": false
+        "enabled": true
       }
     },
     {
-      "id": "Kamaz_5320_FIreCar",
+      "id": "Lada_Priora",
       "mounts": [
         {
           "side": "front",
-          "parentPath": "LOD1/Meshes/Kamaz_5320_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Kamaz_5320_Bamper_Front/Base Car Number",
+          "parentPath": "View/LOD1/Priora_Bamper_Front",
+          "sourcePath": "",
           "position": [
-            0.0,
-            0.13,
-            3.095
+            -3.1949523E-05,
+            9.281223E-06,
+            -6.62220646E-06
           ],
           "rotation": [
             0.0,
@@ -2592,33 +2670,70 @@
             1.0
           ],
           "scale": [
+            1.00000024,
             1.0,
-            1.0,
-            1.0
+            1.00000012
           ],
           "carPosition": [
-            -1.61953048E-10,
-            0.13,
-            3.095
+            -3.1949523E-05,
+            9.281223E-06,
+            -6.62220646E-06
           ],
           "carRotation": [
             0.0,
             0.0,
-            6.22896346E-10,
+            0.0,
             1.0
           ],
           "carScale": [
+            1.00000024,
             1.0,
+            1.00000012
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/Priora_Hood_Back",
+          "sourcePath": "",
+          "position": [
+            -3.1949523E-05,
+            9.281223E-06,
+            -6.62220646E-06
+          ],
+          "rotation": [
+            -1.97161731E-13,
             1.0,
-            1.0
+            -2.47052379E-12,
+            -4.26401847E-08
+          ],
+          "scale": [
+            1.00000024,
+            1.0,
+            1.00000012
+          ],
+          "carPosition": [
+            -3.1949523E-05,
+            9.281223E-06,
+            -6.62220646E-06
+          ],
+          "carRotation": [
+            -1.97161731E-13,
+            1.0,
+            -2.47052379E-12,
+            -4.26401847E-08
+          ],
+          "carScale": [
+            1.00000024,
+            1.0,
+            1.00000012
           ]
         }
       ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          0.00111218239,
+          0.135026351,
+          2.32515478
         ],
         "angles": [
           0.0,
@@ -2631,52 +2746,18 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          -0.00205119583,
+          0.45100683,
+          2.23595023
         ],
         "angles": [
-          0.0,
+          -11.111105,
           0.0,
           0.0
         ],
         "scale": 1.0,
         "shape": 0,
-        "enabled": false
-      }
-    },
-    {
-      "id": "Lada_Priora",
-      "mounts": [],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": false
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": false
+        "enabled": true
       }
     },
     {
@@ -2827,122 +2908,50 @@
             1.0,
             1.0
           ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": false
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      }
-    },
-    {
-      "id": "Lambo_Urus",
-      "mounts": [
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.036,
-            2.733
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.036,
-            2.733
-          ],
-          "carRotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
         },
         {
-          "side": "rear",
-          "parentPath": "LOD1/Meshes/Hood_Back",
-          "sourcePath": "LOD1/Meshes/Hood_Back/Base Car Number",
+          "side": "front",
+          "parentPath": "View/LOD1/Lambo_Reventon_Bamper_Front",
+          "sourcePath": "",
           "position": [
-            0.0,
-            0.462,
-            -2.317
+            -3.37727979E-05,
+            -4.697872E-06,
+            -5.23509152E-06
           ],
           "rotation": [
-            -5.87897464E-09,
-            0.997956753,
-            0.06389311,
-            -2.98023259E-08
+            0.0,
+            0.0,
+            0.0,
+            1.0
           ],
           "scale": [
+            1.00000012,
             1.0,
-            1.0,
-            1.0
+            1.00000012
           ],
           "carPosition": [
-            0.0,
-            0.462,
-            -2.317
+            -3.37727979E-05,
+            -4.697872E-06,
+            -5.23509152E-06
           ],
           "carRotation": [
-            -5.87897464E-09,
-            0.997956753,
-            0.06389311,
-            -2.98023259E-08
+            0.0,
+            0.0,
+            0.0,
+            1.0
           ],
           "carScale": [
+            1.00000012,
             1.0,
-            1.0,
-            1.0
+            1.00000012
           ]
         }
       ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          3.82641119E-08,
+          -6.34963442E-07,
+          2.51583338
         ],
         "angles": [
           0.0,
@@ -3624,115 +3633,6 @@
       }
     },
     {
-      "id": "MercedesSW222",
-      "mounts": [
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/MercedesSLS2011_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.128,
-            2.465
-          ],
-          "rotation": [
-            0.0494274162,
-            2.98023188E-08,
-            2.32830616E-10,
-            0.998777747
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.128,
-            2.465
-          ],
-          "carRotation": [
-            0.0494274162,
-            2.98023188E-08,
-            2.32830616E-10,
-            0.998777747
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "side": "rear",
-          "parentPath": "LOD1/Meshes/MercedesSLS2011_Hood_Back",
-          "sourcePath": "LOD1/Meshes/MercedesSLS2011_Hood_Back/Base Car Number",
-          "position": [
-            0.0,
-            0.493,
-            -2.653
-          ],
-          "rotation": [
-            -3.259629E-09,
-            0.9977468,
-            0.067091696,
-            -8.940697E-08
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.493,
-            -2.653
-          ],
-          "carRotation": [
-            -3.259629E-09,
-            0.9977468,
-            0.067091696,
-            -8.940697E-08
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      }
-    },
-    {
       "id": "Mercedes_600",
       "mounts": [
         {
@@ -3812,118 +3712,9 @@
       ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      }
-    },
-    {
-      "id": "Mercedes_Spinneer",
-      "mounts": [
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/Ambulance_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Ambulance_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            -0.106,
-            2.913
-          ],
-          "rotation": [
-            0.0128815612,
-            0.0,
-            0.0,
-            0.99991703
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            -0.106,
-            2.913
-          ],
-          "carRotation": [
-            0.0128815612,
-            0.0,
-            0.0,
-            0.99991703
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "side": "rear",
-          "parentPath": "LOD1/Meshes/Ambulance_Door_Back_L",
-          "sourcePath": "LOD1/Meshes/Ambulance_Door_Back_L/Base Car Number",
-          "position": [
-            -0.396,
-            0.118,
-            -2.937
-          ],
-          "rotation": [
-            0.00176651636,
-            0.9982277,
-            0.0437311567,
-            -0.0403233357
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            -0.396,
-            0.118,
-            -2.937
-          ],
-          "carRotation": [
-            0.00176651636,
-            0.9982277,
-            0.0437311567,
-            -0.0403233357
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
+          6.40926956E-08,
+          0.006790159,
+          -0.0225382075
         ],
         "angles": [
           0.0,
@@ -5036,8 +4827,8 @@
           0.0
         ],
         "scale": 1.0,
-        "shape": 0,
-        "enabled": false
+        "shape": 1,
+        "enabled": true
       }
     },
     {
@@ -5146,115 +4937,6 @@
         ],
         "scale": 1.0,
         "shape": 1,
-        "enabled": false
-      }
-    },
-    {
-      "id": "Supra_2020",
-      "mounts": [
-        {
-          "side": "rear",
-          "parentPath": "LOD1/Meshes/Supra_2020_Bamper_Back",
-          "sourcePath": "LOD1/Meshes/Supra_2020_Bamper_Back/Base Car Number",
-          "position": [
-            0.0,
-            0.253,
-            -2.105
-          ],
-          "rotation": [
-            -4.889443E-09,
-            0.996673465,
-            0.08149801,
-            -5.96046377E-08
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.253,
-            -2.105
-          ],
-          "carRotation": [
-            -4.889443E-09,
-            0.996673465,
-            0.08149801,
-            -5.96046377E-08
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/Supra_2020_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Supra_2020_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.124,
-            2.2
-          ],
-          "rotation": [
-            0.0302150287,
-            -2.98023224E-08,
-            1.16415322E-10,
-            0.9995434
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.124,
-            2.2
-          ],
-          "carRotation": [
-            0.0302150287,
-            -2.98023224E-08,
-            1.16415322E-10,
-            0.9995434
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
         "enabled": true
       }
     },
@@ -5368,231 +5050,88 @@
       }
     },
     {
-      "id": "Tesla_Cybertruck",
-      "mounts": [
-        {
-          "side": "rear",
-          "parentPath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Back",
-          "sourcePath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Back/Base Car Number",
-          "position": [
-            0.0,
-            0.159,
-            -2.906
-          ],
-          "rotation": [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.159,
-            -2.906
-          ],
-          "carRotation": [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Tesla_Cybertruck_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.08,
-            2.56
-          ],
-          "rotation": [
-            0.07966976,
-            -5.960466E-08,
-            3.725291E-09,
-            0.996821344
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.08,
-            2.56
-          ],
-          "carRotation": [
-            0.07966976,
-            -5.960466E-08,
-            3.725291E-09,
-            0.996821344
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      }
-    },
-    {
-      "id": "Tesla_X",
-      "mounts": [
-        {
-          "side": "front",
-          "parentPath": "LOD1/Meshes/Tesla_X_Bamper_Front",
-          "sourcePath": "LOD1/Meshes/Tesla_X_Bamper_Front/Base Car Number",
-          "position": [
-            0.0,
-            0.074,
-            2.507
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.074,
-            2.507
-          ],
-          "carRotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "side": "rear",
-          "parentPath": "LOD1/Meshes/Tesla_X_Hood_Back",
-          "sourcePath": "LOD1/Meshes/Tesla_X_Hood_Back/Base Car Number",
-          "position": [
-            0.0,
-            0.533,
-            -2.427
-          ],
-          "rotation": [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "carPosition": [
-            0.0,
-            0.533,
-            -2.427
-          ],
-          "carRotation": [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          "carScale": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      ],
-      "front": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      },
-      "rear": {
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angles": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scale": 1.0,
-        "shape": 0,
-        "enabled": true
-      }
-    },
-    {
       "id": "Traktor",
-      "mounts": [],
+      "mounts": [
+        {
+          "side": "front",
+          "parentPath": "",
+          "sourcePath": "",
+          "position": [
+            -5.65362939E-07,
+            7.663753E-06,
+            -2.92482255E-05
+          ],
+          "rotation": [
+            5.551115E-16,
+            0.0,
+            -5.551115E-17,
+            1.0
+          ],
+          "scale": [
+            1.0000006,
+            1.0,
+            1.0000006
+          ],
+          "carPosition": [
+            -5.65362939E-07,
+            7.663753E-06,
+            -2.92482255E-05
+          ],
+          "carRotation": [
+            5.551115E-16,
+            0.0,
+            -5.551115E-17,
+            1.0
+          ],
+          "carScale": [
+            1.0000006,
+            1.0,
+            1.0000006
+          ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "",
+          "sourcePath": "",
+          "position": [
+            -5.65362939E-07,
+            7.663753E-06,
+            -2.92482255E-05
+          ],
+          "rotation": [
+            -6.53205962E-12,
+            1.0,
+            -8.211154E-11,
+            -4.26418438E-08
+          ],
+          "scale": [
+            1.00000072,
+            1.0,
+            1.0000006
+          ],
+          "carPosition": [
+            -5.65362939E-07,
+            7.663753E-06,
+            -2.92482255E-05
+          ],
+          "carRotation": [
+            -6.53205962E-12,
+            1.0,
+            -8.211154E-11,
+            -4.26418438E-08
+          ],
+          "carScale": [
+            1.00000072,
+            1.0,
+            1.0000006
+          ]
+        }
+      ],
       "front": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          0.00536259729,
+          -0.08023247,
+          1.75658441
         ],
         "angles": [
           0.0,
@@ -5601,22 +5140,22 @@
         ],
         "scale": 1.0,
         "shape": 0,
-        "enabled": false
+        "enabled": true
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          -0.254761428,
+          0.8247353,
+          1.73901975
         ],
         "angles": [
+          -11.111105,
           0.0,
-          0.0,
-          0.0
+          -11.111105
         ],
         "scale": 1.0,
-        "shape": 0,
-        "enabled": false
+        "shape": 1,
+        "enabled": true
       }
     },
     {
@@ -5767,6 +5306,43 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "",
+          "sourcePath": "",
+          "position": [
+            -3.643316E-05,
+            9.659503E-06,
+            -5.23430135E-05
+          ],
+          "rotation": [
+            -4.490519E-12,
+            1.0,
+            -5.63567942E-11,
+            -4.26409734E-08
+          ],
+          "scale": [
+            1.00000024,
+            1.0,
+            1.00000012
+          ],
+          "carPosition": [
+            -3.643316E-05,
+            9.659503E-06,
+            -5.23430135E-05
+          ],
+          "carRotation": [
+            -4.490519E-12,
+            1.0,
+            -5.63567942E-11,
+            -4.26409734E-08
+          ],
+          "carScale": [
+            1.00000024,
+            1.0,
+            1.00000012
+          ]
         }
       ],
       "front": {
@@ -5786,9 +5362,9 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          0.0,
-          0.0
+          0.853952169,
+          1.19874752,
+          0.116600581
         ],
         "angles": [
           0.0,
@@ -5796,8 +5372,8 @@
           0.0
         ],
         "scale": 1.0,
-        "shape": 0,
-        "enabled": false
+        "shape": 1,
+        "enabled": true
       }
     },
     {
@@ -5839,6 +5415,43 @@
             1.0,
             1.0
           ]
+        },
+        {
+          "side": "rear",
+          "parentPath": "View/LOD1/UAZ_Hood_Back",
+          "sourcePath": "",
+          "position": [
+            -3.27774274E-07,
+            -9.703763E-07,
+            -6.527352E-06
+          ],
+          "rotation": [
+            -1.10188213E-11,
+            1.0,
+            -1.39313089E-10,
+            -4.26450022E-08
+          ],
+          "scale": [
+            1.00000024,
+            1.0,
+            1.00000036
+          ],
+          "carPosition": [
+            -3.27774274E-07,
+            -9.703763E-07,
+            -6.527352E-06
+          ],
+          "carRotation": [
+            -1.10188213E-11,
+            1.0,
+            -1.39313089E-10,
+            -4.26450022E-08
+          ],
+          "carScale": [
+            1.00000024,
+            1.0,
+            1.00000036
+          ]
         }
       ],
       "front": {
@@ -5858,9 +5471,9 @@
       },
       "rear": {
         "offset": [
-          0.0,
-          -0.3081,
-          -0.395299226
+          -5.257888E-08,
+          0.157961935,
+          1.93099844
         ],
         "angles": [
           7.7778,
@@ -5868,7 +5481,7 @@
           0.0
         ],
         "scale": 1.0,
-        "shape": 0,
+        "shape": 1,
         "enabled": true
       }
     },

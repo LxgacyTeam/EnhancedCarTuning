@@ -21,6 +21,8 @@
 * Tire profile adjustment for stock wheels and new rims
 * Window and front/rear light tint
 * Decals on windows
+* Using custom SVG images as vinyls
+* Installing license plates with a choice of shape and font
 * Separate settings for the front and rear axles
 * Text decals with font selection
 * Color picker HEX display, copying and entry

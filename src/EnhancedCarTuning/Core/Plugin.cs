@@ -1,3 +1,4 @@
+using BigCityLegacy.Api;
 using EnhancedCarTuning.TuneUp.Engine;
 using BepInEx;
 using BepInEx.Bootstrap;
@@ -13,16 +14,29 @@ using EnhancedCarTuning.Appearance.Police;
 
 namespace EnhancedCarTuning
 {
-    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.0")]
+    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.1")]
     [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
-    public sealed class Plugin : BaseUnityPlugin
+    [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOptional)]
+    [LegacyPluginActivation(RequiresRestart = true)]
+    public sealed class Plugin : BaseUnityPlugin, ILegacyPluginActivation
     {
+        private ILegacyPluginContext api;
+        private BepInEx.Configuration.ConfigEntry<bool> activation;
+        private bool active;
+        public bool IsEnabled => active;
+        public void Enable() => activation.Value = true;
+        public void Disable() => activation.Value = false;
+
         public const string Id = "com.bigcitylegacy.enhancedcartuning";
         private static Plugin instance;
         private Harmony harmony;
 
         private void Awake()
         {
+            api = LegacyPluginApi.CreateContext(this);
+            activation = api.Settings.Bind("Activation", "Enabled", true);
+            if (!activation.Value) return;
+
             instance = this;
             if (Application.version != "9.4")
             {
@@ -45,7 +59,15 @@ namespace EnhancedCarTuning
                     catch (System.Exception error) { Warn("Cannot create the SVG folder: " + error.Message); }
                 }
                 if (!NetManager.isServer) Camera.onPreCull += Appearance.Plates.PlateState.PreparePreview;
-                if (!NetManager.isServer) gameObject.AddComponent<Appearance.Plates.PlateDebugMenu>().Initialize(Config);
+                if (!api.IsDedicatedServer)
+                {
+                    var plateMenu = gameObject.AddComponent<Appearance.Plates.PlateDebugMenu>();
+                    var shortcut = plateMenu.Initialize(Config);
+                    var keys = new System.Collections.Generic.List<KeyCode>(shortcut.Modifiers) { shortcut.MainKey };
+                    api.UI.RegisterHotkey("plate-editor", "License plate editor", plateMenu.Toggle,
+                        keys.Count <= 3 && !keys.Contains(KeyCode.None) ? keys.ToArray() : new[] { KeyCode.F9 });
+                }
+                active = true;
                 Logger.LogInfo("EnhancedCarTuning loaded: TUNE-UP, wheels, body-part paint, SVG and text vinyls, license plates, symmetry and synchronized police equipment.");
                 if (NetManager.isServer || NetManagerTools.isCommandLineArgHaveServerStr())
                     LegacyServerConsole.LogAfterConsoleInit(
@@ -63,12 +85,15 @@ namespace EnhancedCarTuning
         private float nextCacheTrim;
         private void Update()
         {
+            if (!active) return;
             if (Time.unscaledTime < nextCacheTrim) return;
             nextCacheTrim = Time.unscaledTime + 10; TextVinylTextures.Trim(); VinylRenderTextures.Trim(); SvgVinylCatalog.Trim();
         }
 
         private void OnDestroy()
         {
+            api?.Dispose();
+            if (!active && harmony == null) return;
             Camera.onPreCull -= Appearance.Plates.PlateState.PreparePreview;
             foreach (var panel in UnityEngine.Resources.FindObjectsOfTypeAll<GarageTuningPanel>())
             { panel.Cancel(); Destroy(panel); }
