@@ -14,7 +14,7 @@ using EnhancedCarTuning.Appearance.Police;
 
 namespace EnhancedCarTuning
 {
-    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.1")]
+    [BepInPlugin(Id, "EnhancedCarTuning", "1.2.0")]
     [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
     [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOptional)]
     [LegacyPluginActivation(RequiresRestart = true)]
