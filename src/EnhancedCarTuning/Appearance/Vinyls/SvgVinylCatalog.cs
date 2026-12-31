@@ -41,7 +41,6 @@ namespace EnhancedCarTuning.Appearance.Vinyls
                 if (!string.Equals(Path.GetExtension(path), ".svg", StringComparison.OrdinalIgnoreCase)) continue;
                 try
                 {
-                    if (new FileInfo(path).Length > SvgVinylXml.AssetBytes) throw new InvalidDataException("SVG exceeds 128 KiB.");
                     string source = File.ReadAllText(path, new UTF8Encoding(false, true));
                     SvgRaster.Validate(source);
                     Entry definition = Register(SvgVinylXml.Reference(source), source);

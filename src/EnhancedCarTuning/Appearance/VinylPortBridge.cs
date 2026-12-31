@@ -15,7 +15,7 @@ namespace EnhancedCarTuning
             if (!garage || !garage.car) throw new InvalidOperationException("No garage car");
             var document = new System.Xml.XmlDocument { XmlResolver = null };
             using (var reader = System.Xml.XmlReader.Create(new System.IO.StringReader(xml), new System.Xml.XmlReaderSettings {
-                DtdProcessing = System.Xml.DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 2 * 1024 * 1024 })) document.Load(reader);
+                DtdProcessing = System.Xml.DtdProcessing.Prohibit, XmlResolver = null })) document.Load(reader);
             var panel = garage.GetComponent<GarageTuningPanel>();
             panel?.FlushVinyls(); panel?.FlushBodyPaint();
             garage.CarPaint_Finish();

@@ -51,7 +51,7 @@ namespace EnhancedCarTuning.Appearance.Police
             {
                 var document = new XmlDocument { XmlResolver = null };
                 var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit,
-                    XmlResolver = null, MaxCharactersInDocument = 2 * 1024 * 1024 };
+                    XmlResolver = null };
                 using (var input = new StringReader(xml))
                 using (var reader = XmlReader.Create(input, settings)) document.Load(reader);
                 return TryRead(document.DocumentElement, out enabled, out siren);

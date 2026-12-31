@@ -52,7 +52,7 @@ namespace EnhancedCarTuning.Appearance.Plates
             {
                 var doc = new XmlDocument { XmlResolver = null };
                 using (var input = new StringReader(xml))
-                using (var reader = XmlReader.Create(input,new XmlReaderSettings { XmlResolver=null,DtdProcessing=DtdProcessing.Prohibit,MaxCharactersInDocument=2*1024*1024 })) doc.Load(reader);
+                using (var reader = XmlReader.Create(input,new XmlReaderSettings { XmlResolver=null,DtdProcessing=DtdProcessing.Prohibit })) doc.Load(reader);
                 return TryRead(doc.DocumentElement,out value);
             }
             catch (XmlException) { return false; }

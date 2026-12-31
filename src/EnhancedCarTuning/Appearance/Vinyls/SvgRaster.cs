@@ -22,7 +22,6 @@ namespace LegacyTeam.SvgVinyl
 
     public static class SvgRaster
     {
-        public const int MaxBytes = SvgVinylXml.AssetBytes;
         public const int MaxElements = 12000;
         public const string Revision = "svg-prototype-2";
         private const string SavedVinylRevision = "svg-prototype-1";

@@ -12,7 +12,12 @@ namespace EnhancedCarTuning.Patches
         {
             var state = __instance.GetComponent<BodyPaintState>();
             if (!state) return;
-            if (isSave) state.ApplyBase(state.SerializePreview ? state.Active : state.Committed);
+            if (isSave)
+            {
+                // Measuring CarXml in the editor must not overwrite live paint previews.
+                if (!Appearance.UI.VinylSizeTracker.Measuring)
+                    state.ApplyBase(state.SerializePreview ? state.Active : state.Committed);
+            }
             else state.ResetForPool(); // A previous Body override must not alter the native XML being loaded.
         }
         private static void Postfix(CarMaterial __instance, XmlElement _el, bool isSave)

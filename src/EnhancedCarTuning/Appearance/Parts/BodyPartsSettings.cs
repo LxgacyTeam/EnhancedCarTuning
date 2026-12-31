@@ -31,7 +31,7 @@ namespace EnhancedCarTuning.Appearance.Parts
             try
             {
                 var doc=new XmlDocument{XmlResolver=null};
-                var options=new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=2*1024*1024};
+                var options=new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null};
                 using(var input=new StringReader(text))using(var reader=XmlReader.Create(input,options))doc.Load(reader);
                 return TryRead(doc.DocumentElement,out settings);
             }

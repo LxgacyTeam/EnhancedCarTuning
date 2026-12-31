@@ -9,8 +9,6 @@ namespace EnhancedCarTuning.Appearance.Vinyls
 {
     internal static class SvgVinylXml
     {
-        public const int AssetBytes = 128 * 1024;
-        public const int DocumentBytes = 1024 * 1024;
         public const string Node = "SvgAssets";
         public const string Prefix = "bcl-svg:";
         private const string Layers = "CarPaint/Items/Item | EnhancedGlassPaint/Items/Item";
@@ -20,11 +18,11 @@ namespace EnhancedCarTuning.Appearance.Vinyls
 
         public static XmlDocument ReadSvg(string source)
         {
-            if (string.IsNullOrEmpty(source) || Utf8.GetByteCount(source) > AssetBytes)
-                throw new InvalidDataException("SVG exceeds 128 KiB or is empty.");
+            if (string.IsNullOrEmpty(source))
+                throw new InvalidDataException("SVG is empty.");
             // Older vector editors write a DOCTYPE. Ignore it with no resolver or entity definitions.
             var settings = new XmlReaderSettings { XmlResolver = null, DtdProcessing = DtdProcessing.Ignore,
-                MaxCharactersInDocument = AssetBytes, IgnoreProcessingInstructions = true };
+                IgnoreProcessingInstructions = true };
             using (var input = new StringReader(source))
             using (var reader = XmlReader.Create(input, settings))
                 while (reader.Read())

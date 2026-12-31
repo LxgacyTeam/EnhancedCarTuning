@@ -14,7 +14,7 @@ namespace EnhancedCarTuning.Networking
             {
                 var document = new XmlDocument { XmlResolver = null };
                 var options = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit,
-                    XmlResolver = null, MaxCharactersInDocument = 2 * 1024 * 1024 };
+                    XmlResolver = null };
                 using (var input = new StringReader(original))
                 using (var reader = XmlReader.Create(input, options)) document.Load(reader);
                 var root = document.DocumentElement;

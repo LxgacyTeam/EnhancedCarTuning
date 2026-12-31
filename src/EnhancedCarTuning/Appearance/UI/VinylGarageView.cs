@@ -12,6 +12,22 @@ using Object = UnityEngine.Object;
 
 namespace EnhancedCarTuning.Appearance.UI
 {
+    [HarmonyLib.HarmonyPatch(typeof(CarPaintItems), "UpImage")]
+    internal static class VinylSizeTracker
+    {
+        internal static int Revision { get; private set; }
+        internal static bool Measuring { get; private set; }
+
+        private static void Postfix() { Revision++; }
+
+        internal static int Measure(CarSaveLoad save)
+        {
+            Measuring = true;
+            try { return System.Text.Encoding.UTF8.GetByteCount(save.SaveXml().OuterXml); }
+            finally { Measuring = false; }
+        }
+    }
+
     internal sealed class VinylGarageView : IDisposable
     {
         private readonly CarGarageUI garage;
@@ -28,6 +44,10 @@ namespace EnhancedCarTuning.Appearance.UI
         private MenuButtonGroup symmetry, bold, italic, font, textSurface;
         private VinylStyleCheck boldCheck, italicCheck;
         private InputField input;
+        private Text xmlSize;
+        private float nextSizeRefresh;
+        private int sizeRevision = -1;
+        private CarPaintItems measuredPaint;
         private GameObject ownEventSystem;
         private VinylInputModule ownInputModule;
         private RectTransform addRect;
@@ -54,6 +74,17 @@ namespace EnhancedCarTuning.Appearance.UI
                 throw new InvalidOperationException("Native vinyl controls not found.");
             root = NativeMenuFactory.Rect("ECT.VinylControls", menu, 1920, 1080);
             root.gameObject.SetActive(false);
+            var sizeRect = NativeMenuFactory.Rect("ECT.CarXmlSize", root, 260, 42);
+            sizeRect.anchorMin = sizeRect.anchorMax = sizeRect.pivot = Vector2.zero;
+            sizeRect.anchoredPosition = new Vector2(10, 8);
+            xmlSize = sizeRect.gameObject.AddComponent<Text>();
+            xmlSize.font = garage.paintColor.text.font;
+            xmlSize.fontSize = 24;
+            xmlSize.alignment = TextAnchor.MiddleLeft;
+            xmlSize.color = Color.white;
+            xmlSize.raycastTarget = false;
+            var shadow = sizeRect.gameObject.AddComponent<Shadow>();
+            shadow.effectDistance = new Vector2(1, -1);
             var group = root.gameObject.AddComponent<MenuGroup>(); group.alighContent = MenuGroup.AlignType.None;
             group.disable_manualy = new MenuGroup[0];
             addRect = (RectTransform)add;
@@ -297,7 +328,24 @@ namespace EnhancedCarTuning.Appearance.UI
             textSurface.gameObject.SetActive(item != null);
             textSurface.nowButtonDissabe = item == null || item.spriteInfo == null || item.spriteInfo.type == CarPaintSprites.TypeVinil.FillCollor || garage.GetComponent<GarageTuningPanel>()?.Session?.CanEdit != true;
             if (pending != null && Time.unscaledTime >= nextText) Flush();
-            if (!menu.gameObject.activeInHierarchy) Flush();
+            if (!menu.gameObject.activeInHierarchy)
+            {
+                Flush();
+                measuredPaint = null;
+            }
+            else if (garage.car && Time.unscaledTime >= nextSizeRefresh &&
+                (measuredPaint != garage.carPaint || sizeRevision != VinylSizeTracker.Revision))
+            {
+                nextSizeRefresh = Time.unscaledTime + 0.5f;
+                var save = garage.car.GetComponent<CarSaveLoad>();
+                if (save)
+                {
+                    int bytes = VinylSizeTracker.Measure(save);
+                    xmlSize.text = $"{bytes / 1024d:0.00} KB";
+                    sizeRevision = VinylSizeTracker.Revision;
+                    measuredPaint = garage.carPaint;
+                }
+            }
             if (input && input.isFocused)
             { lastInputFrame = Time.frameCount;
               var focus = garage.GetComponentInChildren<MenuFocusManager>(); if (focus && focus.curActive != null) focus.ResetActive(); }
